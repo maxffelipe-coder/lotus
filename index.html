@@ -134,6 +134,7 @@
     box-shadow:0 6px 16px rgba(0,0,0,.25); transition:transform .18s, border-color .18s;
   }
   .card:hover{transform:translateY(-3px); border-color:rgba(212,175,90,.55)}
+  .card .foto{width:100%; height:190px; object-fit:contain; background:#fff; border-radius:0; padding:10px; box-sizing:border-box}
   .card .icone{font-size:42px; line-height:1.15}
   .card .marca{font-size:11.5px; font-weight:800; letter-spacing:1.8px; text-transform:uppercase; color:var(--azul-300)}
   .card h4{font-size:16px; line-height:1.35; flex:1; color:#fff; font-weight:650}
@@ -343,41 +344,41 @@ const TAXA_ENTREGA = 8;
 // Preços aproximados de referência (podem variar por ciclo/promoção).
 const PRODUTOS = [
   // Natura
-  {marca:"Natura", nome:"Kaiak Feminino 100ml", preco:170, icone:"🌊"},
-  {marca:"Natura", nome:"Essencial Exclusivo Masculino 100ml", preco:230, icone:"🖤"},
-  {marca:"Natura", nome:"Ekos Castanha Hidratante Corporal 400ml", preco:75, icone:"🌰"},
-  {marca:"Natura", nome:"Tododia Ameixa e Flor de Baunilha Hidratante 400ml", preco:70, icone:"🍇"},
-  {marca:"Natura", nome:"Luna Desodorante Colônia 75ml", preco:165, icone:"🌙"},
-  {marca:"Natura", nome:"Homem Essence 100ml", preco:200, icone:"🌿"},
-  {marca:"Natura", nome:"Kaiak Masculino 100ml", preco:170, icone:"🌊"},
-  {marca:"Natura", nome:"Ilía Secreto Eau de Parfum 50ml", preco:190, icone:"🌺"},
-  {marca:"Natura", nome:"Ekos Maracujá Hidratante Corporal 400ml", preco:75, icone:"💛"},
-  {marca:"Natura", nome:"Séve Óleo Corporal Amêndoas Doces 200ml", preco:95, icone:"✨"},
-  {marca:"Natura", nome:"Chronos Fluido Multiprotetor FPS 50 50ml", preco:115, icone:"☀️"},
+  {marca:"Natura", nome:"Kaiak Feminino 100ml", preco:170, icone:"🌊", img:"produtos/natura-kaiak-feminino.svg"},
+  {marca:"Natura", nome:"Essencial Exclusivo Masculino 100ml", preco:230, icone:"🖤", img:"produtos/natura-essencial-exclusivo-masculino.svg"},
+  {marca:"Natura", nome:"Ekos Castanha Hidratante Corporal 400ml", preco:75, icone:"🌰", img:"produtos/natura-ekos-castanha.svg"},
+  {marca:"Natura", nome:"Tododia Ameixa e Flor de Baunilha Hidratante 400ml", preco:70, icone:"🍇", img:"produtos/natura-tododia-ameixa-baunilha.svg"},
+  {marca:"Natura", nome:"Luna Desodorante Colônia 75ml", preco:165, icone:"🌙", img:"produtos/natura-luna.svg"},
+  {marca:"Natura", nome:"Homem Essence 100ml", preco:200, icone:"🌿", img:"produtos/natura-homem-essence.svg"},
+  {marca:"Natura", nome:"Kaiak Masculino 100ml", preco:170, icone:"🌊", img:"produtos/natura-kaiak-masculino.svg"},
+  {marca:"Natura", nome:"Ilía Secreto Eau de Parfum 50ml", preco:190, icone:"🌺", img:"produtos/natura-ilia-secreto.svg"},
+  {marca:"Natura", nome:"Ekos Maracujá Hidratante Corporal 400ml", preco:75, icone:"💛", img:"produtos/natura-ekos-maracuja.svg"},
+  {marca:"Natura", nome:"Séve Óleo Corporal Amêndoas Doces 200ml", preco:95, icone:"✨", img:"produtos/natura-seve-amendoas.svg"},
+  {marca:"Natura", nome:"Chronos Fluido Multiprotetor FPS 50 50ml", preco:115, icone:"☀️", img:"produtos/natura-chronos-fluido-fps50.svg"},
   // O Boticário
-  {marca:"O Boticário", nome:"Malbec Desodorante Colônia 100ml", preco:200, icone:"🍷"},
-  {marca:"O Boticário", nome:"Floratta Red 75ml", preco:165, icone:"🌹"},
-  {marca:"O Boticário", nome:"Egeo Dolce 90ml", preco:150, icone:"🍬"},
-  {marca:"O Boticário", nome:"Nativa SPA Ameixa Hidratante 400ml", preco:80, icone:"💜"},
-  {marca:"O Boticário", nome:"Lily Eau de Parfum 75ml", preco:290, icone:"🤍"},
-  {marca:"O Boticário", nome:"Zaad Eau de Parfum 95ml", preco:300, icone:"🧭"},
-  {marca:"O Boticário", nome:"Coffee Woman Seduction 100ml", preco:210, icone:"☕"},
-  {marca:"O Boticário", nome:"Floratta Blue 75ml", preco:165, icone:"💙"},
-  {marca:"O Boticário", nome:"Quasar Classic 100ml", preco:175, icone:"🧊"},
-  {marca:"O Boticário", nome:"Nativa SPA Quinoa Hidratante Corporal 400ml", preco:85, icone:"🌾"},
-  {marca:"O Boticário", nome:"Cuide-se Bem Deleite Hidratante Corporal 400ml", preco:70, icone:"🥛"},
+  {marca:"O Boticário", nome:"Malbec Desodorante Colônia 100ml", preco:200, icone:"🍷", img:"produtos/boticario-malbec.svg"},
+  {marca:"O Boticário", nome:"Floratta Red 75ml", preco:165, icone:"🌹", img:"produtos/boticario-floratta-red.svg"},
+  {marca:"O Boticário", nome:"Egeo Dolce 90ml", preco:150, icone:"🍬", img:"produtos/boticario-egeo-dolce.svg"},
+  {marca:"O Boticário", nome:"Nativa SPA Ameixa Hidratante 400ml", preco:80, icone:"💜", img:"produtos/boticario-nativa-spa-ameixa.svg"},
+  {marca:"O Boticário", nome:"Lily Eau de Parfum 75ml", preco:290, icone:"🤍", img:"produtos/boticario-lily.svg"},
+  {marca:"O Boticário", nome:"Zaad Eau de Parfum 95ml", preco:300, icone:"🧭", img:"produtos/boticario-zaad.svg"},
+  {marca:"O Boticário", nome:"Coffee Woman Seduction 100ml", preco:210, icone:"☕", img:"produtos/boticario-coffee-woman-seduction.svg"},
+  {marca:"O Boticário", nome:"Floratta Blue 75ml", preco:165, icone:"💙", img:"produtos/boticario-floratta-blue.svg"},
+  {marca:"O Boticário", nome:"Quasar Classic 100ml", preco:175, icone:"🧊", img:"produtos/boticario-quasar-classic.svg"},
+  {marca:"O Boticário", nome:"Nativa SPA Quinoa Hidratante Corporal 400ml", preco:85, icone:"🌾", img:"produtos/boticario-nativa-spa-quinoa.svg"},
+  {marca:"O Boticário", nome:"Cuide-se Bem Deleite Hidratante Corporal 400ml", preco:70, icone:"🥛", img:"produtos/boticario-cuide-se-bem-deleite.svg"},
   // Avon
-  {marca:"Avon", nome:"Far Away Eau de Parfum 50ml", preco:90, icone:"✨"},
-  {marca:"Avon", nome:"Pur Blanca Colônia 75ml", preco:60, icone:"🕊️"},
-  {marca:"Avon", nome:"Renew Ultimate Creme Facial 50g", preco:110, icone:"💎"},
-  {marca:"Avon", nome:"Musk Marine Colônia 75ml", preco:55, icone:"🌊"},
-  {marca:"Avon", nome:"Batom Ultra Matte (cores variadas)", preco:35, icone:"💄"},
-  {marca:"Avon", nome:"Advance Techniques Óleo de Argan 30ml", preco:40, icone:"💧"},
-  {marca:"Avon", nome:"Imari Original Colônia 50ml", preco:70, icone:"🌸"},
-  {marca:"Avon", nome:"300 km/h Nitro Colônia 100ml", preco:90, icone:"🏁"},
-  {marca:"Avon", nome:"Renew Vitamina C Sérum Facial 30ml", preco:110, icone:"🍊"},
-  {marca:"Avon", nome:"Segno Eau de Parfum 100ml", preco:130, icone:"🖤"},
-  {marca:"Avon", nome:"Avon Care Hidratante Corporal 400ml", preco:35, icone:"🧴"}
+  {marca:"Avon", nome:"Far Away Eau de Parfum 50ml", preco:90, icone:"✨", img:"produtos/avon-far-away.svg"},
+  {marca:"Avon", nome:"Pur Blanca Colônia 75ml", preco:60, icone:"🕊️", img:"produtos/avon-pur-blanca.svg"},
+  {marca:"Avon", nome:"Renew Ultimate Creme Facial 50g", preco:110, icone:"💎", img:"produtos/avon-renew-ultimate.svg"},
+  {marca:"Avon", nome:"Musk Marine Colônia 75ml", preco:55, icone:"🌊", img:"produtos/avon-musk-marine.svg"},
+  {marca:"Avon", nome:"Batom Ultra Matte (cores variadas)", preco:35, icone:"💄", img:"produtos/avon-batom-ultra-matte.svg"},
+  {marca:"Avon", nome:"Advance Techniques Óleo de Argan 30ml", preco:40, icone:"💧", img:"produtos/avon-advance-techniques-argan.svg"},
+  {marca:"Avon", nome:"Imari Original Colônia 50ml", preco:70, icone:"🌸", img:"produtos/avon-imari-original.svg"},
+  {marca:"Avon", nome:"300 km/h Nitro Colônia 100ml", preco:90, icone:"🏁", img:"produtos/avon-300kmh-nitro.svg"},
+  {marca:"Avon", nome:"Renew Vitamina C Sérum Facial 30ml", preco:110, icone:"🍊", img:"produtos/avon-renew-vitamina-c.svg"},
+  {marca:"Avon", nome:"Segno Eau de Parfum 100ml", preco:130, icone:"🖤", img:"produtos/avon-segno.svg"},
+  {marca:"Avon", nome:"Avon Care Hidratante Corporal 400ml", preco:35, icone:"🧴", img:"produtos/avon-care-hidratante.svg"}
 ];
 
 const carrinho = new Map(); // índice -> quantidade
@@ -389,7 +390,7 @@ PRODUTOS.forEach((p,i)=>{
   card.className = "card";
   card.dataset.marca = p.marca;
   card.innerHTML = `
-    <div class="icone">${p.icone}</div>
+    <img class="foto" src="${p.img}" alt="${p.nome} — ${p.marca}" loading="lazy">
     <div class="marca">${p.marca}</div>
     <h4>${p.nome}</h4>
     <div class="preco">≈ ${fmt(p.preco)}</div>
