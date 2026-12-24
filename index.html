@@ -120,8 +120,9 @@
   main{max-width:1060px; margin:0 auto; padding:24px 34px 130px}
   .titulo-secao{display:flex; align-items:center; gap:14px; margin:8px 0 16px; flex-wrap:wrap}
   .titulo-secao h3{font-size:23px; color:#fff}
-  .titulo-secao .logo-marca{height:52px; width:auto; max-width:230px; object-fit:contain; border-radius:0}
-  .titulo-secao .logo-marca.alta{height:68px}
+  .titulo-secao .logo-marca{height:64px; width:auto; max-width:min(320px,80vw); object-fit:contain; border-radius:0}
+  .titulo-secao .logo-marca.alta{height:84px}
+  .so-leitor{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
   .titulo-secao span{color:var(--texto-suave); font-size:14px}
   .titulo-secao::after{content:""; flex:1; height:1px; background:linear-gradient(90deg,var(--card-borda),transparent)}
 
@@ -419,18 +420,25 @@ function abrirAba(aba){
       card.classList.toggle("oculto", aba!=="inicio" && card.dataset.marca!==aba);
     });
     const [titulo,sub,logo] = TITULOS[aba];
-    document.getElementById("titulo-vitrine").textContent = titulo;
-    document.getElementById("sub-vitrine").textContent = sub;
+    const tituloEl = document.getElementById("titulo-vitrine");
+    const subEl = document.getElementById("sub-vitrine");
+    tituloEl.textContent = titulo;
+    subEl.textContent = sub;
     const logoEl = document.getElementById("logo-vitrine");
     if(logo){
+      /* Marca com logo: no centro fica só a logo, sem o nome em texto */
       logoEl.src = logo[0];
       logoEl.alt = logo[1];
       logoEl.className = "logo-marca" + (logo[2] ? " " + logo[2] : "");
       logoEl.hidden = false;
+      tituloEl.classList.add("so-leitor");
+      subEl.classList.add("oculto");
     } else {
       logoEl.hidden = true;
       logoEl.removeAttribute("src");
       logoEl.alt = "";
+      tituloEl.classList.remove("so-leitor");
+      subEl.classList.remove("oculto");
     }
   }
   window.scrollTo({top:0, behavior:"smooth"});
