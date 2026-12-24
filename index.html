@@ -190,6 +190,17 @@
   section.afiliados .flor{margin-top:18px}
   section.afiliados .flor img{height:54px;width:auto;opacity:.85}
 
+
+  .card .promo-ate{font-size:12px;font-weight:800;color:#c62828}
+  .preco-linha{border:1px solid var(--borda);border-radius:16px;padding:14px;margin:12px 0;background:#fffdf8}
+  .preco-linha .cab{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+  .preco-linha .atual{font-weight:850}
+  .preco-linha .promo-ativa{color:#c62828;font-weight:800;font-size:13px}
+  .preco-linha .campos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 12px}
+  @media(max-width:640px){.preco-linha .campos{grid-template-columns:1fr}}
+  .preco-linha input[type=datetime-local]{width:100%;padding:13px 16px;border:1.5px solid var(--borda);border-radius:14px;font-size:16px;background:#fff;color:var(--texto);font-family:inherit}
+  .preco-linha .botoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .preco-linha .botoes button{border:0;border-radius:999px;padding:11px 18px;font-size:14px;font-weight:800;cursor:pointer}
   footer{max-width:1180px;margin:0 auto;padding:0 20px 46px;color:var(--texto-suave);
     font-size:13.5px;line-height:1.6;text-align:center}
 
@@ -428,11 +439,42 @@ let produtosAdmin = [];
 try{ produtosAdmin = JSON.parse(localStorage.getItem(CHAVE_ADMIN) || "[]"); }catch(e){ produtosAdmin = []; }
 if(!Array.isArray(produtosAdmin)) produtosAdmin = [];
 const escapar = t => String(t ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const precoFinal = p => p.desconto > 0 ? p.preco * (1 - p.desconto/100) : p.preco;
+
+// ===== Ajustes de preço do administrador (salvos neste aparelho) =====
+const CHAVE_PRECOS = "lotus_precos";
+let ajustesPrecos = {};
+try{ ajustesPrecos = JSON.parse(localStorage.getItem(CHAVE_PRECOS) || "{}"); }catch(e){ ajustesPrecos = {}; }
+if(!ajustesPrecos || typeof ajustesPrecos !== "object" || Array.isArray(ajustesPrecos)) ajustesPrecos = {};
+function salvarPrecos(){
+  try{ localStorage.setItem(CHAVE_PRECOS, JSON.stringify(ajustesPrecos)); }
+  catch(e){ alert("Não foi possível salvar os preços neste aparelho (memória cheia?)."); }
+}
+function formatarDataHora(iso){
+  const d = new Date(iso);
+  if(isNaN(d)) return "";
+  return d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"}) + " " +
+         d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+}
+// Aplica novo preço permanente e/ou promoção por tempo limitado ao produto.
+function aplicarAjustePreco(p){
+  const aj = ajustesPrecos[p.id] || {};
+  const precoCatalogo = Number(p.preco) || 0;
+  const precoBase = Number(aj.precoNovo) > 0 ? Number(aj.precoNovo) : precoCatalogo;
+  const comDescontoCadastro = p.desconto > 0 ? precoBase * (1 - p.desconto/100) : precoBase;
+  const promoFim = aj.promoFim || null;
+  const promoAtiva = Number(aj.promoPreco) > 0 && promoFim && new Date(promoFim).getTime() > Date.now();
+  const precoVigente = promoAtiva ? Number(aj.promoPreco) : comDescontoCadastro;
+  const descontoPct = promoAtiva && comDescontoCadastro > 0
+    ? Math.max(0, Math.round((1 - precoVigente/comDescontoCadastro) * 100)) : 0;
+  return {...p, precoCatalogo, precoBase, precoAntigo: comDescontoCadastro,
+          precoVigente, promoAtiva, promoFim, descontoPct,
+          precoAlterado: Number(aj.precoNovo) > 0};
+}
+const precoFinal = p => (p.precoVigente !== undefined ? p.precoVigente : (p.desconto > 0 ? p.preco * (1 - p.desconto/100) : p.preco));
 function todosProdutos(){
   return [
-    ...PRODUTOS.map((p,i)=>({...p, id:"base-"+i, desconto:0, estoque:null})),
-    ...produtosAdmin.map(p=>({...p, id:"adm-"+p.id}))
+    ...PRODUTOS.map((p,i)=>aplicarAjustePreco({...p, id:"base-"+i, desconto:0, estoque:null})),
+    ...produtosAdmin.map(p=>aplicarAjustePreco({...p, id:"adm-"+p.id}))
   ];
 }
 function produtoPorId(id){ return todosProdutos().find(p=>p.id===id); }
@@ -452,10 +494,12 @@ function construirCards(){
       <div class="marca">${escapar(p.marca)}</div>
       <h4>${escapar(p.nome)}</h4>
       ${detalhes ? `<div class="detalhe">${escapar(detalhes)}</div>` : ""}
-      ${p.desconto > 0 ? `<div><span class="selo-desconto">-${p.desconto}%</span></div>
-      <div class="preco-antigo">${fmt(p.preco)}</div>` : ""}
-      <div class="preco">${(p.id.startsWith("adm-") || p.teste) ? "" : "≈ "}${fmt(precoFinal(p))}</div>
-      <div class="ref">${p.teste ? escapar(p.descricao) : (esgotado ? "esgotado no momento" : (p.id.startsWith("adm-") ? "em estoque na loja" : "preço de referência — confirme no pedido"))}</div>
+      ${p.promoAtiva ? `<div><span class="selo-desconto">-${p.descontoPct}%</span></div>
+      <div class="preco-antigo">${fmt(p.precoAntigo)}</div>` : (p.desconto > 0 ? `<div><span class="selo-desconto">-${p.desconto}%</span></div>
+      <div class="preco-antigo">${fmt(p.precoBase)}</div>` : "")}
+      <div class="preco">${(p.id.startsWith("adm-") || p.teste || p.precoAlterado || p.promoAtiva) ? "" : "≈ "}${fmt(precoFinal(p))}</div>
+      ${p.promoAtiva ? `<div class="promo-ate">🔥 Promoção até ${formatarDataHora(p.promoFim)}</div>` : ""}
+      <div class="ref">${p.teste ? escapar(p.descricao) : (esgotado ? "esgotado no momento" : (p.promoAtiva ? "preço promocional por tempo limitado" : (p.precoAlterado ? "preço atualizado pela loja" : (p.id.startsWith("adm-") ? "em estoque na loja" : "preço de referência — confirme no pedido"))))}</div>
       <button type="button" ${esgotado ? "disabled" : ""}>${esgotado ? "Esgotado" : "Adicionar"}</button>`;
     if(!esgotado) card.querySelector("button").addEventListener("click",()=>{
       carrinho.set(p.id,(carrinho.get(p.id)||0)+1);
@@ -632,7 +676,7 @@ function enviarPedidoWhatsApp(){
     if(!p) return;
     subtotal += precoFinal(p)*qtd;
     const det = [p.ml,p.peso].filter(Boolean).join(", ");
-    linhas.push(`• ${qtd}x ${p.nome}${det ? " ("+det+")" : ""} (${p.marca}) — ${fmt(precoFinal(p)*qtd)}${p.desconto>0 ? " (com "+p.desconto+"% de desconto)" : ""}`);
+    linhas.push(`• ${qtd}x ${p.nome}${det ? " ("+det+")" : ""} (${p.marca}) — ${fmt(precoFinal(p)*qtd)}${p.promoAtiva ? " (promoção até "+formatarDataHora(p.promoFim)+")" : (p.desconto>0 ? " (com "+p.desconto+"% de desconto)" : "")}`);
   });
   linhas.push("", `Subtotal: ${fmt(subtotal)}`);
   const taxaMsg = taxaAtual();
@@ -662,6 +706,31 @@ function enviarPedidoWhatsApp(){
 }
 document.getElementById("enviar").addEventListener("click", enviarPedidoWhatsApp);
 document.getElementById("pix-ja-paguei").addEventListener("click", enviarPedidoWhatsApp);
+
+// Promoção vencida volta sozinha ao preço normal; alterações do ADM em outra
+// aba deste mesmo aparelho aparecem aqui sem precisar recarregar.
+let assinaturaPromos = JSON.stringify(todosProdutos().map(p=>[p.id,p.promoAtiva,p.precoVigente]));
+function revalidarPrecos(){
+  const nova = JSON.stringify(todosProdutos().map(p=>[p.id,p.promoAtiva,p.precoVigente]));
+  if(nova !== assinaturaPromos){
+    assinaturaPromos = nova;
+    construirCards();
+    aplicarFiltro();
+    atualizar();
+  }
+}
+setInterval(revalidarPrecos, 30000);
+window.addEventListener("storage", e=>{
+  if(e.key === CHAVE_PRECOS){
+    try{ ajustesPrecos = JSON.parse(e.newValue || "{}"); }catch(err){ ajustesPrecos = {}; }
+    revalidarPrecos();
+  }
+  if(e.key === CHAVE_ADMIN){
+    try{ produtosAdmin = JSON.parse(e.newValue || "[]"); }catch(err){ produtosAdmin = []; }
+    construirCards(); aplicarFiltro(); atualizar();
+  }
+});
+
 
 // QR Code generator — Kazuhiko Arase (MIT license), embutido na pagina
 var QRMode = {

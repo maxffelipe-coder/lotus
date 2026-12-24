@@ -131,6 +131,17 @@
   .lista-admin .acoes button{border:1px solid var(--borda);background:#fff;border-radius:999px;padding:8px 13px;font-size:13px;font-weight:750}
   .lista-admin .acoes .excluir{color:#c62828}
 
+
+  .card .promo-ate{font-size:12px;font-weight:800;color:#c62828}
+  .preco-linha{border:1px solid var(--borda);border-radius:16px;padding:14px;margin:12px 0;background:#fffdf8}
+  .preco-linha .cab{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+  .preco-linha .atual{font-weight:850}
+  .preco-linha .promo-ativa{color:#c62828;font-weight:800;font-size:13px}
+  .preco-linha .campos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 12px}
+  @media(max-width:640px){.preco-linha .campos{grid-template-columns:1fr}}
+  .preco-linha input[type=datetime-local]{width:100%;padding:13px 16px;border:1.5px solid var(--borda);border-radius:14px;font-size:16px;background:#fff;color:var(--texto);font-family:inherit}
+  .preco-linha .botoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .preco-linha .botoes button{border:0;border-radius:999px;padding:11px 18px;font-size:14px;font-weight:800;cursor:pointer}
   footer{max-width:1180px;margin:0 auto;padding:0 20px 46px;color:var(--texto-suave);
     font-size:13.5px;line-height:1.6;text-align:center}
 
@@ -249,6 +260,14 @@
       </div>
     </form>
 
+
+    <h3 style="margin-top:34px;font-size:20px">💲 Edição de preços e promoções</h3>
+    <p class="sub">Altere o preço de qualquer material ou coloque em <strong>promoção por tempo limitado</strong>. Ao salvar, a alteração é transmitida para a <strong>página da cliente neste aparelho</strong> — promoção vencida volta sozinha ao preço normal.</p>
+    <p class="aviso-admin">📱 <strong>Importante:</strong> como o site ainda não tem banco de dados online, as alterações de preço aparecem para a cliente <strong>neste mesmo aparelho</strong>. Para <strong>todas as clientes</strong> receberem a alteração, toque em <strong>“Exportar produtos”</strong> (o arquivo já leva os preços junto) e envie para publicar no site.</p>
+    <label for="preco-busca">Buscar material para editar o preço</label>
+    <input id="preco-busca" type="text" placeholder="Ex.: Kaiak, Malbec, Renew...">
+    <div id="lista-precos"></div>
+
     <h3 style="margin-top:30px;font-size:20px">Produtos cadastrados por você</h3>
     <p class="sub" id="adm-vazio">Nenhum produto cadastrado ainda neste aparelho.</p>
     <ul class="lista-admin" id="lista-admin"></ul>
@@ -337,11 +356,42 @@ let produtosAdmin = [];
 try{ produtosAdmin = JSON.parse(localStorage.getItem(CHAVE_ADMIN) || "[]"); }catch(e){ produtosAdmin = []; }
 if(!Array.isArray(produtosAdmin)) produtosAdmin = [];
 const escapar = t => String(t ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const precoFinal = p => p.desconto > 0 ? p.preco * (1 - p.desconto/100) : p.preco;
+
+// ===== Ajustes de preço do administrador (salvos neste aparelho) =====
+const CHAVE_PRECOS = "lotus_precos";
+let ajustesPrecos = {};
+try{ ajustesPrecos = JSON.parse(localStorage.getItem(CHAVE_PRECOS) || "{}"); }catch(e){ ajustesPrecos = {}; }
+if(!ajustesPrecos || typeof ajustesPrecos !== "object" || Array.isArray(ajustesPrecos)) ajustesPrecos = {};
+function salvarPrecos(){
+  try{ localStorage.setItem(CHAVE_PRECOS, JSON.stringify(ajustesPrecos)); }
+  catch(e){ alert("Não foi possível salvar os preços neste aparelho (memória cheia?)."); }
+}
+function formatarDataHora(iso){
+  const d = new Date(iso);
+  if(isNaN(d)) return "";
+  return d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"}) + " " +
+         d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+}
+// Aplica novo preço permanente e/ou promoção por tempo limitado ao produto.
+function aplicarAjustePreco(p){
+  const aj = ajustesPrecos[p.id] || {};
+  const precoCatalogo = Number(p.preco) || 0;
+  const precoBase = Number(aj.precoNovo) > 0 ? Number(aj.precoNovo) : precoCatalogo;
+  const comDescontoCadastro = p.desconto > 0 ? precoBase * (1 - p.desconto/100) : precoBase;
+  const promoFim = aj.promoFim || null;
+  const promoAtiva = Number(aj.promoPreco) > 0 && promoFim && new Date(promoFim).getTime() > Date.now();
+  const precoVigente = promoAtiva ? Number(aj.promoPreco) : comDescontoCadastro;
+  const descontoPct = promoAtiva && comDescontoCadastro > 0
+    ? Math.max(0, Math.round((1 - precoVigente/comDescontoCadastro) * 100)) : 0;
+  return {...p, precoCatalogo, precoBase, precoAntigo: comDescontoCadastro,
+          precoVigente, promoAtiva, promoFim, descontoPct,
+          precoAlterado: Number(aj.precoNovo) > 0};
+}
+const precoFinal = p => (p.precoVigente !== undefined ? p.precoVigente : (p.desconto > 0 ? p.preco * (1 - p.desconto/100) : p.preco));
 function todosProdutos(){
   return [
-    ...PRODUTOS.map((p,i)=>({...p, id:"base-"+i, desconto:0, estoque:null})),
-    ...produtosAdmin.map(p=>({...p, id:"adm-"+p.id}))
+    ...PRODUTOS.map((p,i)=>aplicarAjustePreco({...p, id:"base-"+i, desconto:0, estoque:null})),
+    ...produtosAdmin.map(p=>aplicarAjustePreco({...p, id:"adm-"+p.id}))
   ];
 }
 function produtoPorId(id){ return todosProdutos().find(p=>p.id===id); }
@@ -361,10 +411,12 @@ function construirCards(){
       <div class="marca">${escapar(p.marca)}</div>
       <h4>${escapar(p.nome)}</h4>
       ${detalhes ? `<div class="detalhe">${escapar(detalhes)}</div>` : ""}
-      ${p.desconto > 0 ? `<div><span class="selo-desconto">-${p.desconto}%</span></div>
-      <div class="preco-antigo">${fmt(p.preco)}</div>` : ""}
-      <div class="preco">${p.id.startsWith("adm-") ? "" : "≈ "}${fmt(precoFinal(p))}</div>
-      <div class="ref">${esgotado ? "esgotado no momento" : (p.id.startsWith("adm-") ? "em estoque na loja" : "preço de referência")}</div>`;
+      ${p.promoAtiva ? `<div><span class="selo-desconto">-${p.descontoPct}%</span></div>
+      <div class="preco-antigo">${fmt(p.precoAntigo)}</div>` : (p.desconto > 0 ? `<div><span class="selo-desconto">-${p.desconto}%</span></div>
+      <div class="preco-antigo">${fmt(p.precoBase)}</div>` : "")}
+      <div class="preco">${(p.id.startsWith("adm-") || p.precoAlterado || p.promoAtiva) ? "" : "≈ "}${fmt(precoFinal(p))}</div>
+      ${p.promoAtiva ? `<div class="promo-ate">🔥 Promoção até ${formatarDataHora(p.promoFim)}</div>` : ""}
+      <div class="ref">${esgotado ? "esgotado no momento" : (p.promoAtiva ? "em promoção" : (p.precoAlterado ? "preço atualizado por você" : (p.id.startsWith("adm-") ? "em estoque na loja" : "preço de referência")))}</div>`;
     grade.appendChild(card);
   });
 }
@@ -397,7 +449,7 @@ function abrirAba(aba){
   document.getElementById("vitrine").classList.toggle("oculto", ehAdmin);
   document.getElementById("admin").classList.toggle("oculto", !ehAdmin);
   document.getElementById("banner").classList.toggle("oculto", ehAdmin);
-  if(ehAdmin) renderListaAdmin();
+  if(ehAdmin){ renderListaAdmin(); renderPrecosAdmin(); }
   if(!ehAdmin){
     const [titulo,sub,logo] = TITULOS[aba];
     const tituloEl = document.getElementById("titulo-vitrine");
@@ -448,6 +500,7 @@ function depoisDeMudarAdmin(){
   construirCards();
   aplicarFiltro();
   renderListaAdmin();
+  renderPrecosAdmin();
 }
 function renderListaAdmin(){
   const lista = document.getElementById("lista-admin");
@@ -534,8 +587,8 @@ document.getElementById("form-admin").addEventListener("submit", e=>{
   alert("Produto salvo! Ele já aparece na vitrine neste aparelho. 🪷");
 });
 document.getElementById("adm-exportar").addEventListener("click",()=>{
-  if(produtosAdmin.length===0){ alert("Nenhum produto cadastrado para exportar ainda."); return; }
-  const blob = new Blob([JSON.stringify({loja:"Lótus Cosméticos", produtos:produtosAdmin}, null, 2)], {type:"application/json"});
+  if(produtosAdmin.length===0 && Object.keys(ajustesPrecos).length===0){ alert("Nenhum produto cadastrado nem alteração de preço para exportar ainda."); return; }
+  const blob = new Blob([JSON.stringify({loja:"Lótus Cosméticos", produtos:produtosAdmin, precos:ajustesPrecos}, null, 2)], {type:"application/json"});
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = "produtos-lotus.json";
@@ -547,7 +600,7 @@ document.getElementById("adm-importar-arquivo").addEventListener("change", e=>{
   if(!arquivo) return;
   arquivo.text().then(texto=>{
     const dados = JSON.parse(texto);
-    const lista = Array.isArray(dados) ? dados : dados.produtos;
+    const lista = Array.isArray(dados) ? dados : (dados.produtos || []);
     if(!Array.isArray(lista)) throw new Error("formato");
     const validos = lista.filter(p=>p && p.nome && p.marca && Number(p.preco)>0).map(p=>({
       id: p.id || (Date.now().toString(36)+Math.random().toString(36).slice(2,7)),
@@ -558,14 +611,90 @@ document.getElementById("adm-importar-arquivo").addEventListener("change", e=>{
       img: typeof p.img==="string" && p.img.startsWith("data:image/") ? p.img : "",
       icone:"🪷"
     }));
-    if(validos.length===0) throw new Error("vazio");
-    if(!confirm(`Importar ${validos.length} produto(s)? Isso substitui os produtos cadastrados neste aparelho.`)) return;
+    const precosImportados = (dados && dados.precos && typeof dados.precos==="object" && !Array.isArray(dados.precos)) ? dados.precos : null;
+    if(validos.length===0 && !precosImportados) throw new Error("vazio");
+    if(!confirm(`Importar ${validos.length} produto(s)${precosImportados ? " e as alterações de preço" : ""}? Isso substitui os produtos cadastrados neste aparelho.`)) return;
     produtosAdmin = validos;
+    if(precosImportados){ ajustesPrecos = precosImportados; salvarPrecos(); }
     depoisDeMudarAdmin();
     alert("Produtos importados! 🪷");
   }).catch(()=>alert("Não consegui ler esse arquivo. Confira se é o arquivo exportado da Lótus (produtos-lotus.json)."));
   e.target.value = "";
 });
+
+
+// ===== Edição de preços e promoções =====
+function valorInputPreco(v){
+  const n = parseFloat(String(v ?? "").trim().replace(/\./g,"").replace(",","."));
+  return isNaN(n) ? null : n;
+}
+function paraInputDataHora(iso){
+  const d = new Date(iso);
+  if(isNaN(d)) return "";
+  const pad = n => String(n).padStart(2,"0");
+  return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+function renderPrecosAdmin(){
+  const caixa = document.getElementById("lista-precos");
+  if(!caixa) return;
+  const termo = normalizar(document.getElementById("preco-busca").value.trim());
+  caixa.innerHTML = "";
+  let mostrados = 0;
+  todosProdutos().forEach(p=>{
+    if(termo && !normalizar(p.nome + " " + p.marca).includes(termo)) return;
+    mostrados++;
+    const aj = ajustesPrecos[p.id] || {};
+    const linha = document.createElement("div");
+    linha.className = "preco-linha";
+    linha.innerHTML = `
+      <div class="cab">
+        <span><strong>${escapar(p.nome)}</strong><br><small>${escapar(p.marca)} • preço do catálogo: ${fmt(p.precoCatalogo)}</small></span>
+        <span class="atual">${fmt(precoFinal(p))}</span>
+      </div>
+      ${p.promoAtiva ? `<div class="promo-ativa">🔥 Em promoção (-${p.descontoPct}%) até ${formatarDataHora(p.promoFim)}</div>` :
+        (aj.promoPreco && aj.promoFim ? `<div class="promo-ativa" style="color:var(--texto-suave)">Promoção encerrada em ${formatarDataHora(aj.promoFim)} — preço já voltou ao normal.</div>` : "")}
+      ${p.precoAlterado ? `<div><small>Preço alterado por você: ${fmt(p.precoBase)} (catálogo: ${fmt(p.precoCatalogo)})</small></div>` : ""}
+      <div class="campos">
+        <div><label>Novo preço permanente (R$)</label>
+          <input type="number" min="0" step="0.01" inputmode="decimal" class="campo-novo" placeholder="Ex.: 149,90" value="${aj.precoNovo ?? ""}"></div>
+        <div><label>Preço promocional (R$)</label>
+          <input type="number" min="0" step="0.01" inputmode="decimal" class="campo-promo" placeholder="Ex.: 119,90" value="${aj.promoPreco ?? ""}"></div>
+        <div><label>Promoção até (data e hora)</label>
+          <input type="datetime-local" class="campo-fim" value="${aj.promoFim ? paraInputDataHora(aj.promoFim) : ""}"></div>
+      </div>
+      <div class="botoes">
+        <button type="button" class="btn-salvar salvar-preco">Salvar preço</button>
+        <button type="button" class="btn-claro restaurar-preco">Restaurar preço original</button>
+      </div>`;
+    linha.querySelector(".salvar-preco").addEventListener("click",()=>{
+      const novo = valorInputPreco(linha.querySelector(".campo-novo").value);
+      const promo = valorInputPreco(linha.querySelector(".campo-promo").value);
+      const fimTxt = linha.querySelector(".campo-fim").value;
+      if(novo !== null && !(novo > 0)){ alert("O novo preço precisa ser maior que zero."); return; }
+      if(promo !== null && !(promo > 0)){ alert("O preço promocional precisa ser maior que zero."); return; }
+      if(promo !== null && !fimTxt){ alert("Informe até quando vai a promoção (data e hora)."); return; }
+      if(promo !== null && new Date(fimTxt).getTime() <= Date.now()){ alert("O fim da promoção precisa ser uma data/hora futura."); return; }
+      if(novo === null && promo === null){ alert("Preencha o novo preço ou o preço promocional para salvar."); return; }
+      const registro = {};
+      if(novo !== null) registro.precoNovo = Math.round(novo*100)/100;
+      if(promo !== null){ registro.promoPreco = Math.round(promo*100)/100; registro.promoFim = new Date(fimTxt).toISOString(); }
+      ajustesPrecos[p.id] = registro;
+      salvarPrecos();
+      construirCards(); aplicarFiltro(); renderPrecosAdmin();
+      alert(`Preço de "${p.nome}" salvo! Já aparece na página da cliente neste aparelho. 🪷`);
+    });
+    linha.querySelector(".restaurar-preco").addEventListener("click",()=>{
+      if(!ajustesPrecos[p.id]){ alert("Este produto já está com o preço original."); return; }
+      delete ajustesPrecos[p.id];
+      salvarPrecos();
+      construirCards(); aplicarFiltro(); renderPrecosAdmin();
+      alert(`"${p.nome}" voltou ao preço original. 🪷`);
+    });
+    caixa.appendChild(linha);
+  });
+  if(mostrados===0) caixa.innerHTML = `<p class="sub">Nenhum material encontrado para essa busca. 🙂</p>`;
+}
+document.getElementById("preco-busca").addEventListener("input", renderPrecosAdmin);
 
 abrirAba("admin");
 </script>
