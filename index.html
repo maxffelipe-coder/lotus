@@ -152,6 +152,14 @@
     box-shadow:0 8px 20px rgba(50,188,173,.3)}
   .pix-copiar:hover{filter:brightness(1.07)}
   .pix-box .pix-instrucao{margin-top:14px;font-size:14.5px;line-height:1.55;color:var(--texto)}
+  .pix-passos{text-align:left;margin:18px auto 4px;max-width:430px;padding-left:22px;
+    font-size:15px;line-height:1.65;color:var(--texto)}
+  .pix-passos li{margin:4px 0}
+  .pix-ja-paguei{display:block;width:100%;margin-top:16px;border:0;border-radius:999px;padding:18px;
+    background:linear-gradient(90deg,var(--verde),var(--verde-escuro));color:#fff;
+    font-size:17.5px;font-weight:850;box-shadow:0 10px 24px rgba(31,170,85,.3);cursor:pointer}
+  .pix-ja-paguei:hover{filter:brightness(1.07)}
+  .pix-box .pix-nota{margin-top:12px;font-size:13px;line-height:1.5;color:var(--texto-suave)}
 
   /* ===== Produtos cadastrados pela loja ===== */
   .card .preco-antigo{font-size:14px;color:var(--texto-suave);text-decoration:line-through}
@@ -313,7 +321,13 @@
         <div class="pix-recebedor">Recebedor: <strong>Max Felipe da Silva</strong> • Mercado Pago</div>
         <textarea id="pix-codigo" rows="3" readonly aria-label="Código Pix copia e cola"></textarea>
         <button class="pix-copiar" id="pix-copiar" type="button">📋 Copiar código Pix</button>
-        <p class="pix-instrucao">Depois de pagar, envie o pedido pelo botão abaixo e <strong>mande o comprovante no WhatsApp</strong> junto dele. 💬</p>
+        <ol class="pix-passos">
+          <li><strong>Pague o Pix</strong> pelo QR Code ou pelo código copia e cola.</li>
+          <li>Toque no <strong>botão verde</strong> abaixo.</li>
+          <li>No WhatsApp, <strong>envie a mensagem do pedido</strong> (já vai pronta) e <strong>anexe o comprovante</strong> na conversa (ícone 📎 ou galeria).</li>
+        </ol>
+        <button class="pix-ja-paguei" id="pix-ja-paguei" type="button">✅ Já paguei — enviar pedido e comprovante no WhatsApp</button>
+        <p class="pix-nota">O site não recebe confirmação automática do banco — é o comprovante no WhatsApp que confirma o seu pagamento para a loja. 🪷</p>
       </div>
     </div>
 
@@ -582,7 +596,7 @@ document.querySelectorAll("#pagamentos button").forEach(btn=>{
   });
 });
 
-document.getElementById("enviar").addEventListener("click",()=>{
+function enviarPedidoWhatsApp(){
   if(carrinho.size===0){ alert("Adicione pelo menos um produto ao carrinho. 🙂"); return; }
   const nome = document.getElementById("nome").value.trim();
   const bairro = document.getElementById("bairro").value.trim();
@@ -614,13 +628,16 @@ document.getElementById("enviar").addEventListener("click",()=>{
   linhas.push(`Nº da casa: ${numero}`);
   if(referencia) linhas.push(`Ponto de referência: ${referencia}`);
   if(pagamentoSelecionado === "Pix"){
-    linhas.push("Pagamento: Pix (código gerado no site — aguardando comprovante)");
+    linhas.push("Pagamento: Pix — já paguei pelo código gerado no site ✅");
+    linhas.push("📎 Vou anexar o comprovante aqui na conversa.");
   } else {
     linhas.push(`Pagamento: ${pagamentoSelecionado}`);
   }
 
   window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(linhas.join("\n"))}`,"_blank");
-});
+}
+document.getElementById("enviar").addEventListener("click", enviarPedidoWhatsApp);
+document.getElementById("pix-ja-paguei").addEventListener("click", enviarPedidoWhatsApp);
 
 // QR Code generator — Kazuhiko Arase (MIT license), embutido na pagina
 var QRMode = {
@@ -1888,6 +1905,9 @@ function atualizarPix(){
   if(!caixa) return;
   const mostrar = pagamentoSelecionado === "Pix";
   caixa.hidden = !mostrar;
+  // No Pix, o envio é pelo botão "Já paguei" dentro da caixinha; esconde o genérico.
+  const botaoEnviar = document.getElementById("enviar");
+  if(botaoEnviar) botaoEnviar.hidden = mostrar;
   if(!mostrar) return;
   const vazio = totalPedidoAtual <= 0;
   document.getElementById("pix-vazio").hidden = !vazio;
