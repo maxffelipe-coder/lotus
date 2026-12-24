@@ -162,6 +162,18 @@
     align-items:center;justify-content:center;font-size:64px}
   .card button:disabled{background:#cbbfa8;cursor:not-allowed}
 
+  /* ===== Afiliados (em breve) ===== */
+  section.afiliados{background:linear-gradient(160deg,#fbf7ff,#f3ecfb);border:1px solid #e3d5f2;
+    border-radius:22px;padding:44px 28px;box-shadow:0 4px 16px rgba(150,115,200,.12);
+    max-width:680px;margin:0 auto;text-align:center}
+  section.afiliados .cadeado{font-size:56px;line-height:1;margin-bottom:14px}
+  section.afiliados .chapeu{font-size:12.5px;font-weight:800;letter-spacing:2.4px;
+    text-transform:uppercase;color:#9a7bc0;margin-bottom:8px}
+  section.afiliados h3{font-size:27px;font-weight:850;color:#5b4378;margin-bottom:12px}
+  section.afiliados p{color:#7a6a92;font-size:15.5px;line-height:1.65;max-width:480px;margin:0 auto 10px}
+  section.afiliados .flor{margin-top:18px}
+  section.afiliados .flor img{height:54px;width:auto;opacity:.85}
+
   footer{max-width:1180px;margin:0 auto;padding:0 20px 46px;color:var(--texto-suave);
     font-size:13.5px;line-height:1.6;text-align:center}
 
@@ -210,6 +222,7 @@
     <button type="button" data-aba="O Boticário">O Boticário</button>
     <button type="button" data-aba="Avon">Avon</button>
     <button type="button" data-aba="pedido">Meu Pedido</button>
+    <button type="button" data-aba="afiliados">🔒 Afiliados</button>
   </nav>
 </header>
 
@@ -300,10 +313,19 @@
 
     <button class="enviar" id="enviar" type="button">Enviar pedido pelo WhatsApp 💬</button>
   </section>
+
+  <section class="afiliados oculto" id="afiliados">
+    <div class="cadeado" aria-hidden="true">🔒</div>
+    <div class="chapeu">Programa de Afiliados</div>
+    <h3>Em breve ✨</h3>
+    <p>Estamos preparando o programa de afiliados da <strong>Lótus Cosméticos</strong>: em uma futura atualização, você poderá revender os produtos da loja com um código próprio e ganhar comissão pelas suas indicações.</p>
+    <p>Por enquanto, essa área está fechada. Fique de olho — quando abrir, avisamos por aqui! 🪷</p>
+    <div class="flor"><img src="logo-lotus-horizontal.svg" alt="Lótus Cosméticos"></div>
+  </section>
 </main>
 
 <footer>
-  Lótus Cosméticos — Bezerros/PE • Pedidos pelo WhatsApp (81) 99148-5229<br>
+  Lótus Cosméticos — Bezerros/PE<br>
   Preços de referência: confirme o valor final no pedido pelo WhatsApp.
 </footer>
 
@@ -442,10 +464,12 @@ function abrirAba(aba){
   document.querySelectorAll(".categorias button").forEach(b=>
     b.classList.toggle("ativo", b.dataset.aba===aba));
   const ehPedido = aba==="pedido";
-  document.getElementById("vitrine").classList.toggle("oculto", ehPedido);
+  const ehAfiliados = aba==="afiliados";
+  document.getElementById("vitrine").classList.toggle("oculto", ehPedido || ehAfiliados);
   document.getElementById("pedido").classList.toggle("oculto", !ehPedido);
-  document.getElementById("banner").classList.toggle("oculto", ehPedido);
-  if(!ehPedido){
+  document.getElementById("afiliados").classList.toggle("oculto", !ehAfiliados);
+  document.getElementById("banner").classList.toggle("oculto", ehPedido || ehAfiliados);
+  if(!ehPedido && !ehAfiliados){
     const [titulo,sub,logo] = TITULOS[aba];
     const tituloEl = document.getElementById("titulo-vitrine");
     const subEl = document.getElementById("sub-vitrine");
@@ -476,11 +500,11 @@ document.getElementById("topo-pedido").addEventListener("click",()=>abrirAba("pe
 document.getElementById("logo-inicio").addEventListener("click",e=>{e.preventDefault();abrirAba("inicio");});
 document.getElementById("form-busca").addEventListener("submit",e=>{
   e.preventDefault();
-  if(abaAtual==="pedido") abrirAba("inicio"); else aplicarFiltro();
+  if(abaAtual==="pedido" || abaAtual==="afiliados") abrirAba("inicio"); else aplicarFiltro();
   document.getElementById("vitrine").scrollIntoView({behavior:"smooth"});
 });
 document.getElementById("busca").addEventListener("input",()=>{
-  if(abaAtual==="pedido") abrirAba("inicio"); else aplicarFiltro();
+  if(abaAtual==="pedido" || abaAtual==="afiliados") abrirAba("inicio"); else aplicarFiltro();
 });
 
 function atualizar(){
