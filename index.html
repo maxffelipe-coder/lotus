@@ -160,7 +160,34 @@
   .qtd{display:inline-flex; align-items:center; gap:9px}
   .qtd button{width:30px; height:30px; border-radius:0; border:1px solid var(--azul-300); background:transparent; color:var(--azul-300); font-size:17px; font-weight:800; cursor:pointer}
   .vazio{color:var(--texto-suave); text-align:center; padding:18px 0; line-height:1.55}
-  .total{font-size:19px; font-weight:850; text-align:right; margin:12px 0 18px; color:var(--dourado-claro)}
+  .resumo-valores{border:1px solid var(--card-borda); background:rgba(5,15,36,.45); padding:14px 16px; margin:12px 0 6px}
+  .resumo-valores .linha{display:flex; justify-content:space-between; gap:12px; font-size:15.5px; padding:4px 0; color:var(--texto-suave)}
+  .resumo-valores .linha strong{color:var(--texto)}
+  .resumo-valores .linha.final{border-top:1px solid var(--card-borda); margin-top:8px; padding-top:10px; font-size:19px; font-weight:850; color:var(--dourado-claro)}
+  .resumo-valores .linha.final strong{color:var(--dourado-claro)}
+  .aviso-taxa{
+    display:flex; align-items:center; gap:10px; margin:10px 0 18px;
+    background:rgba(212,175,90,.14); border:1px solid rgba(212,175,90,.55);
+    color:var(--dourado-claro); padding:12px 14px; font-size:15px; font-weight:700; line-height:1.45;
+  }
+  .campos-endereco{display:grid; grid-template-columns:1fr 1fr; gap:0 14px}
+  .campos-endereco .largo{grid-column:1 / -1}
+  @media (max-width:560px){ .campos-endereco{grid-template-columns:1fr} }
+  .pagamentos{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:6px}
+  .pagamentos button{
+    display:flex; flex-direction:column; align-items:center; gap:7px;
+    background:rgba(5,15,36,.65); border:1px solid var(--card-borda); border-radius:0;
+    color:var(--texto-suave); padding:15px 6px 12px; font-size:15px; font-weight:750; cursor:pointer;
+    transition:background .18s, color .18s, border-color .18s;
+  }
+  .pagamentos button .simbolo{font-size:30px; line-height:1; height:32px; display:flex; align-items:center}
+  .pagamentos button:hover{border-color:rgba(212,175,90,.6); color:#fff}
+  .pagamentos button.selecionado{
+    background:linear-gradient(180deg, var(--azul-700), var(--azul-800));
+    border-color:var(--dourado); color:#fff;
+    box-shadow:0 6px 18px rgba(31,95,214,.35), inset 0 0 0 1px var(--dourado);
+  }
+  @media (max-width:420px){ .pagamentos button{font-size:13.5px} .pagamentos button .simbolo{font-size:26px} }
   label{display:block; font-size:14px; font-weight:700; margin:14px 0 6px; color:#fff}
   input,select,textarea{
     width:100%; padding:13px 14px; border:1px solid var(--card-borda); border-radius:0;
@@ -251,21 +278,47 @@
         <p class="sub">Confira os itens, preencha seus dados e envie. O pedido chega prontinho no WhatsApp da loja.</p>
         <ul id="itens-carrinho"></ul>
         <p class="vazio" id="carrinho-vazio">Seu carrinho está vazio.<br>Escolha uma marca nas abas e toque em “Adicionar” nos produtos que você quer. 🙂</p>
-        <p class="total" id="total" hidden>Total estimado: R$ 0,00</p>
+        <div class="resumo-valores" id="resumo-valores" hidden>
+          <div class="linha"><span>Subtotal dos produtos</span><strong id="subtotal">R$ 0,00</strong></div>
+          <div class="linha"><span>Taxa de entrega (Bezerros/PE)</span><strong>R$ 8,00</strong></div>
+          <div class="linha final"><span>Total estimado</span><strong id="total">R$ 0,00</strong></div>
+        </div>
+        <p class="aviso-taxa">🚚 Aviso: a taxa de entrega é de <strong>R$ 8,00</strong> para entregas em Bezerros/PE. Ela já entra somada no total do pedido.</p>
 
         <label for="nome">Seu nome</label>
         <input id="nome" type="text" placeholder="Ex.: Maria Silva" autocomplete="name">
 
-        <label for="endereco">Endereço de entrega em Bezerros/PE</label>
-        <textarea id="endereco" rows="2" placeholder="Rua, número, bairro e ponto de referência"></textarea>
+        <div class="campos-endereco">
+          <div>
+            <label for="bairro">Bairro</label>
+            <input id="bairro" type="text" placeholder="Ex.: Centro" autocomplete="address-level3">
+          </div>
+          <div>
+            <label for="rua">Nome da rua</label>
+            <input id="rua" type="text" placeholder="Ex.: Rua das Flores" autocomplete="street-address">
+          </div>
+          <div>
+            <label for="numero">Nº da casa</label>
+            <input id="numero" type="text" inputmode="numeric" placeholder="Ex.: 123">
+          </div>
+          <div>
+            <label for="referencia">Ponto de referência</label>
+            <input id="referencia" type="text" placeholder="Ex.: perto da praça">
+          </div>
+        </div>
 
-        <label for="pagamento">Forma de pagamento</label>
-        <select id="pagamento">
-          <option>Pix</option>
-          <option>Dinheiro na entrega</option>
-          <option>Cartão na entrega</option>
-          <option>A combinar</option>
-        </select>
+        <label>Forma de pagamento</label>
+        <div class="pagamentos" id="pagamentos" role="radiogroup" aria-label="Forma de pagamento">
+          <button type="button" role="radio" aria-checked="false" data-pagamento="Dinheiro na entrega">
+            <span class="simbolo">💵</span>Dinheiro
+          </button>
+          <button type="button" role="radio" aria-checked="true" data-pagamento="Pix" class="selecionado">
+            <span class="simbolo"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="9" width="14" height="14" rx="2.5" transform="rotate(45 16 16)" fill="none" stroke="#32bcad" stroke-width="2.6"/><rect x="12.6" y="12.6" width="6.8" height="6.8" rx="1.4" transform="rotate(45 16 16)" fill="#32bcad"/></svg></span>Pix
+          </button>
+          <button type="button" role="radio" aria-checked="false" data-pagamento="Cartão na entrega">
+            <span class="simbolo">💳</span>Cartão
+          </button>
+        </div>
 
         <button class="enviar" id="enviar" type="button">Enviar pedido pelo WhatsApp 💬</button>
       </section>
@@ -285,6 +338,7 @@
 
 <script>
 const WHATSAPP = "5581991485229";
+const TAXA_ENTREGA = 8;
 // Preços aproximados de referência (podem variar por ciclo/promoção).
 const PRODUTOS = [
   // Natura
@@ -294,6 +348,11 @@ const PRODUTOS = [
   {marca:"Natura", nome:"Tododia Ameixa e Flor de Baunilha Hidratante 400ml", preco:70, icone:"🍇"},
   {marca:"Natura", nome:"Luna Desodorante Colônia 75ml", preco:165, icone:"🌙"},
   {marca:"Natura", nome:"Homem Essence 100ml", preco:200, icone:"🌿"},
+  {marca:"Natura", nome:"Kaiak Masculino 100ml", preco:170, icone:"🌊"},
+  {marca:"Natura", nome:"Ilía Secreto Eau de Parfum 50ml", preco:190, icone:"🌺"},
+  {marca:"Natura", nome:"Ekos Maracujá Hidratante Corporal 400ml", preco:75, icone:"💛"},
+  {marca:"Natura", nome:"Séve Óleo Corporal Amêndoas Doces 200ml", preco:95, icone:"✨"},
+  {marca:"Natura", nome:"Chronos Fluido Multiprotetor FPS 50 50ml", preco:115, icone:"☀️"},
   // O Boticário
   {marca:"O Boticário", nome:"Malbec Desodorante Colônia 100ml", preco:200, icone:"🍷"},
   {marca:"O Boticário", nome:"Floratta Red 75ml", preco:165, icone:"🌹"},
@@ -301,13 +360,23 @@ const PRODUTOS = [
   {marca:"O Boticário", nome:"Nativa SPA Ameixa Hidratante 400ml", preco:80, icone:"💜"},
   {marca:"O Boticário", nome:"Lily Eau de Parfum 75ml", preco:290, icone:"🤍"},
   {marca:"O Boticário", nome:"Zaad Eau de Parfum 95ml", preco:300, icone:"🧭"},
+  {marca:"O Boticário", nome:"Coffee Woman Seduction 100ml", preco:210, icone:"☕"},
+  {marca:"O Boticário", nome:"Floratta Blue 75ml", preco:165, icone:"💙"},
+  {marca:"O Boticário", nome:"Quasar Classic 100ml", preco:175, icone:"🧊"},
+  {marca:"O Boticário", nome:"Nativa SPA Quinoa Hidratante Corporal 400ml", preco:85, icone:"🌾"},
+  {marca:"O Boticário", nome:"Cuide-se Bem Deleite Hidratante Corporal 400ml", preco:70, icone:"🥛"},
   // Avon
   {marca:"Avon", nome:"Far Away Eau de Parfum 50ml", preco:90, icone:"✨"},
   {marca:"Avon", nome:"Pur Blanca Colônia 75ml", preco:60, icone:"🕊️"},
   {marca:"Avon", nome:"Renew Ultimate Creme Facial 50g", preco:110, icone:"💎"},
   {marca:"Avon", nome:"Musk Marine Colônia 75ml", preco:55, icone:"🌊"},
   {marca:"Avon", nome:"Batom Ultra Matte (cores variadas)", preco:35, icone:"💄"},
-  {marca:"Avon", nome:"Advance Techniques Óleo de Argan 30ml", preco:40, icone:"💧"}
+  {marca:"Avon", nome:"Advance Techniques Óleo de Argan 30ml", preco:40, icone:"💧"},
+  {marca:"Avon", nome:"Imari Original Colônia 50ml", preco:70, icone:"🌸"},
+  {marca:"Avon", nome:"300 km/h Nitro Colônia 100ml", preco:90, icone:"🏁"},
+  {marca:"Avon", nome:"Renew Vitamina C Sérum Facial 30ml", preco:110, icone:"🍊"},
+  {marca:"Avon", nome:"Segno Eau de Parfum 100ml", preco:130, icone:"🖤"},
+  {marca:"Avon", nome:"Avon Care Hidratante Corporal 400ml", preco:35, icone:"🧴"}
 ];
 
 const carrinho = new Map(); // índice -> quantidade
@@ -395,35 +464,57 @@ function atualizar(){
     lista.appendChild(li);
   });
   document.getElementById("carrinho-vazio").hidden = qtdTotal>0;
-  const totalEl = document.getElementById("total");
-  totalEl.hidden = qtdTotal===0;
-  totalEl.textContent = "Total estimado: " + fmt(total);
+  document.getElementById("resumo-valores").hidden = qtdTotal===0;
+  document.getElementById("subtotal").textContent = fmt(total);
+  document.getElementById("total").textContent = fmt(total + TAXA_ENTREGA);
   document.getElementById("resumo").textContent =
-    `${qtdTotal} ${qtdTotal===1?"item":"itens"} • ${fmt(total)}`;
+    `${qtdTotal} ${qtdTotal===1?"item":"itens"} • ${fmt(qtdTotal ? total + TAXA_ENTREGA : 0)}`;
   const selo = document.getElementById("selo-qtd");
   selo.hidden = qtdTotal===0;
   selo.textContent = qtdTotal;
 }
 
+let pagamentoSelecionado = "Pix";
+document.querySelectorAll("#pagamentos button").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    pagamentoSelecionado = btn.dataset.pagamento;
+    document.querySelectorAll("#pagamentos button").forEach(b=>{
+      const ativo = b===btn;
+      b.classList.toggle("selecionado", ativo);
+      b.setAttribute("aria-checked", ativo ? "true" : "false");
+    });
+  });
+});
+
 document.getElementById("enviar").addEventListener("click",()=>{
   if(carrinho.size===0){ alert("Adicione pelo menos um produto ao carrinho. 🙂"); return; }
   const nome = document.getElementById("nome").value.trim();
-  const endereco = document.getElementById("endereco").value.trim();
-  const pagamento = document.getElementById("pagamento").value;
+  const bairro = document.getElementById("bairro").value.trim();
+  const rua = document.getElementById("rua").value.trim();
+  const numero = document.getElementById("numero").value.trim();
+  const referencia = document.getElementById("referencia").value.trim();
   if(!nome){ alert("Informe seu nome, por favor."); return; }
-  if(!endereco){ alert("Informe o endereço de entrega em Bezerros/PE."); return; }
+  if(!bairro){ alert("Informe o bairro, por favor."); return; }
+  if(!rua){ alert("Informe o nome da rua, por favor."); return; }
+  if(!numero){ alert("Informe o nº da casa, por favor."); return; }
 
-  let total = 0;
+  let subtotal = 0;
   const linhas = ["Olá, Lótus! 🪷 Quero fazer um pedido:", ""];
   carrinho.forEach((qtd,i)=>{
     const p = PRODUTOS[i];
-    total += p.preco*qtd;
+    subtotal += p.preco*qtd;
     linhas.push(`• ${qtd}x ${p.nome} (${p.marca}) — ≈ ${fmt(p.preco*qtd)}`);
   });
-  linhas.push("", `Total estimado: ${fmt(total)} (preços de referência, confirmar no pedido)`);
-  linhas.push(`Nome: ${nome}`);
-  linhas.push(`Entrega em Bezerros/PE: ${endereco}`);
-  linhas.push(`Pagamento: ${pagamento}`);
+  linhas.push("", `Subtotal: ${fmt(subtotal)}`);
+  linhas.push(`Taxa de entrega: ${fmt(TAXA_ENTREGA)}`);
+  linhas.push(`Total estimado: ${fmt(subtotal + TAXA_ENTREGA)} (preços de referência, confirmar no pedido)`);
+  linhas.push("", `Nome: ${nome}`);
+  linhas.push("Entrega em Bezerros/PE:");
+  linhas.push(`Bairro: ${bairro}`);
+  linhas.push(`Rua: ${rua}`);
+  linhas.push(`Nº da casa: ${numero}`);
+  if(referencia) linhas.push(`Ponto de referência: ${referencia}`);
+  linhas.push(`Pagamento: ${pagamentoSelecionado}`);
 
   window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(linhas.join("\n"))}`,"_blank");
 });
