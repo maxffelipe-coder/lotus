@@ -102,6 +102,8 @@
     box-shadow:0 4px 16px rgba(150,115,55,.1);max-width:760px;margin:0 auto}
   section.pedido h3{font-size:24px;font-weight:800;margin-bottom:6px}
   section.pedido .sub{color:var(--texto-suave);font-size:14.5px;margin-bottom:14px;line-height:1.5}
+  .confirmacao-envio{background:#eefaf2;border:1.5px solid #a8dfba;color:#17663a;border-radius:16px;
+    padding:15px 16px;margin:0 0 16px;font-size:15px;font-weight:700;line-height:1.55}
   #itens-carrinho{list-style:none;margin-bottom:12px}
   #itens-carrinho li{display:flex;justify-content:space-between;align-items:center;gap:10px;
     padding:11px 0;border-bottom:1px dashed var(--borda);font-size:15px}
@@ -266,6 +268,7 @@
   <section class="pedido oculto" id="pedido">
     <h3>🛍️ Meu pedido</h3>
     <p class="sub">Confira os itens, preencha seus dados e envie. O pedido chega prontinho no WhatsApp da loja.</p>
+    <div class="confirmacao-envio" id="confirmacao-envio" role="status" aria-live="polite" hidden></div>
     <ul id="itens-carrinho"></ul>
     <p class="vazio" id="carrinho-vazio">Seu carrinho está vazio.<br>Escolha uma marca acima e toque em “Adicionar” nos produtos que você quer. 🙂</p>
     <div class="resumo-valores" id="resumo-valores" hidden>
@@ -566,16 +569,17 @@ function atualizar(){
     lista.appendChild(li);
   });
   document.getElementById("carrinho-vazio").hidden = qtdTotal>0;
+  if(qtdTotal>0) document.getElementById("confirmacao-envio").hidden = true;
   document.getElementById("resumo-valores").hidden = qtdTotal===0;
   const taxa = taxaAtual();
   document.getElementById("subtotal").textContent = fmt(total);
   document.getElementById("taxa-rotulo").textContent =
     taxa===0 ? "Taxa de entrega (isenta no item teste 🧪)" : "Taxa de entrega (Bezerros/PE)";
-  document.getElementById("taxa-valor").textContent = fmt(taxa);
+  document.getElementById("taxa-valor").textContent = fmt(qtdTotal>0 ? taxa : 0);
   document.getElementById("aviso-taxa").innerHTML = taxa===0
     ? "🧪 <span>Item teste no carrinho: a <strong>taxa de entrega está isenta</strong> neste teste, então o Pix sai por exatamente <strong>R$ 0,01</strong>.</span>"
     : "🚚 <span>Aviso: a taxa de entrega é de <strong>R$ 8,00</strong> para entregas em Bezerros/PE. Ela já entra somada no total do pedido.</span>";
-  document.getElementById("total").textContent = fmt(total + taxa);
+  document.getElementById("total").textContent = fmt(qtdTotal>0 ? total + taxa : 0);
   const selo = document.getElementById("selo-qtd");
   selo.hidden = qtdTotal===0;
   selo.textContent = qtdTotal;
@@ -595,6 +599,19 @@ document.querySelectorAll("#pagamentos button").forEach(btn=>{
     atualizarPix();
   });
 });
+
+function zerarCarrinhoAposEnvio(foiPix){
+  // A mensagem já foi montada e o WhatsApp já foi aberto antes desta limpeza.
+  // Mantemos nome/endereço preenchidos para facilitar uma próxima compra.
+  carrinho.clear();
+  atualizar();
+  const confirmacao = document.getElementById("confirmacao-envio");
+  confirmacao.textContent = foiPix
+    ? "Pedido aberto no WhatsApp! 🪷 Confira e toque em enviar por lá. Seu carrinho aqui já foi zerado. Se ainda não anexou o comprovante, volte ao WhatsApp e envie por lá."
+    : "Pedido aberto no WhatsApp! 🪷 Confira e toque em enviar por lá. Seu carrinho aqui já foi zerado para uma nova compra.";
+  confirmacao.hidden = false;
+  document.getElementById("pedido").scrollIntoView({behavior:"smooth", block:"start"});
+}
 
 function enviarPedidoWhatsApp(){
   if(carrinho.size===0){ alert("Adicione pelo menos um produto ao carrinho. 🙂"); return; }
@@ -634,7 +651,14 @@ function enviarPedidoWhatsApp(){
     linhas.push(`Pagamento: ${pagamentoSelecionado}`);
   }
 
-  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(linhas.join("\n"))}`,"_blank");
+  const foiPix = pagamentoSelecionado === "Pix";
+  const urlWhatsApp = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(linhas.join("\n"))}`;
+  const janelaWhatsApp = window.open(urlWhatsApp,"_blank");
+  if(!janelaWhatsApp){
+    alert("Não consegui abrir o WhatsApp. Permita a abertura de nova janela e toque novamente — seu pedido continua aqui. 🙂");
+    return;
+  }
+  zerarCarrinhoAposEnvio(foiPix);
 }
 document.getElementById("enviar").addEventListener("click", enviarPedidoWhatsApp);
 document.getElementById("pix-ja-paguei").addEventListener("click", enviarPedidoWhatsApp);
@@ -1912,7 +1936,12 @@ function atualizarPix(){
   const vazio = totalPedidoAtual <= 0;
   document.getElementById("pix-vazio").hidden = !vazio;
   document.getElementById("pix-conteudo").hidden = vazio;
-  if(vazio) return;
+  if(vazio){
+    document.getElementById("pix-qr").innerHTML = "";
+    document.getElementById("pix-codigo").value = "";
+    document.getElementById("pix-valor").textContent = fmt(0);
+    return;
+  }
   const codigo = gerarCodigoPix(totalPedidoAtual);
   document.getElementById("pix-codigo").value = codigo;
   document.getElementById("pix-valor").textContent = fmt(totalPedidoAtual);
