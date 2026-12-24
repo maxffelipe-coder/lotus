@@ -118,8 +118,10 @@
   .topo p{color:var(--texto-suave); font-size:16.5px; line-height:1.55; max-width:640px}
 
   main{max-width:1060px; margin:0 auto; padding:24px 34px 130px}
-  .titulo-secao{display:flex; align-items:baseline; gap:12px; margin:8px 0 16px}
+  .titulo-secao{display:flex; align-items:center; gap:14px; margin:8px 0 16px; flex-wrap:wrap}
   .titulo-secao h3{font-size:23px; color:#fff}
+  .titulo-secao .logo-marca{height:52px; width:auto; max-width:230px; object-fit:contain; border-radius:0}
+  .titulo-secao .logo-marca.alta{height:68px}
   .titulo-secao span{color:var(--texto-suave); font-size:14px}
   .titulo-secao::after{content:""; flex:1; height:1px; background:linear-gradient(90deg,var(--card-borda),transparent)}
 
@@ -240,7 +242,7 @@
 
     <main>
       <section id="vitrine">
-        <div class="titulo-secao"><h3 id="titulo-vitrine">Destaques da loja</h3><span id="sub-vitrine">todas as marcas</span></div>
+        <div class="titulo-secao"><img class="logo-marca" id="logo-vitrine" alt="" hidden><h3 id="titulo-vitrine">Destaques da loja</h3><span id="sub-vitrine">todas as marcas</span></div>
         <div class="grade" id="grade"></div>
       </section>
 
@@ -332,10 +334,10 @@ PRODUTOS.forEach((p,i)=>{
 
 /* ===== Abas laterais / barra inferior ===== */
 const TITULOS = {
-  "inicio":     ["Destaques da loja", "todas as marcas"],
-  "Natura":     ["Natura", "perfumaria e cuidados"],
-  "O Boticário":["O Boticário", "perfumaria e cuidados"],
-  "Avon":       ["Avon", "beleza e cuidados"]
+  "inicio":     ["Destaques da loja", "todas as marcas", null],
+  "Natura":     ["Natura", "perfumaria e cuidados", ["logo-natura.svg", "Logo Natura", "alta"]],
+  "O Boticário":["O Boticário", "perfumaria e cuidados", ["logo-boticario.svg", "Logo O Boticário", ""]],
+  "Avon":       ["Avon", "beleza e cuidados", null]
 };
 function abrirAba(aba){
   document.querySelectorAll(".abas button").forEach(b=>
@@ -347,9 +349,20 @@ function abrirAba(aba){
     document.querySelectorAll(".card").forEach(card=>{
       card.classList.toggle("oculto", aba!=="inicio" && card.dataset.marca!==aba);
     });
-    const [titulo,sub] = TITULOS[aba];
+    const [titulo,sub,logo] = TITULOS[aba];
     document.getElementById("titulo-vitrine").textContent = titulo;
     document.getElementById("sub-vitrine").textContent = sub;
+    const logoEl = document.getElementById("logo-vitrine");
+    if(logo){
+      logoEl.src = logo[0];
+      logoEl.alt = logo[1];
+      logoEl.className = "logo-marca" + (logo[2] ? " " + logo[2] : "");
+      logoEl.hidden = false;
+    } else {
+      logoEl.hidden = true;
+      logoEl.removeAttribute("src");
+      logoEl.alt = "";
+    }
   }
   window.scrollTo({top:0, behavior:"smooth"});
 }
