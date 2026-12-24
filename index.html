@@ -5,337 +5,284 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lótus Cosméticos — Bezerros/PE</title>
 <meta name="description" content="Lótus Cosméticos: Natura, O Boticário e Avon com entregas em Bezerros/PE. Faça seu pedido pelo WhatsApp.">
-<meta name="theme-color" content="#0a1e3f">
+<meta name="theme-color" content="#fdf6ec">
 <style>
   :root{
-    --azul-950:#050f24; --azul-900:#0a1e3f; --azul-800:#0e2a57; --azul-700:#143a75;
-    --azul-500:#1f5fd6; --azul-300:#7fb0ff; --dourado:#d4af5a; --dourado-claro:#f0d48a;
-    --texto:#eaf1ff; --texto-suave:#a9bede; --card:#0d2650; --card-borda:#1c3d73;
-    --verde:#22b45e; --verde-escuro:#178a47;
+    --fundo:#fdf8f1; --creme:#f7ecd9; --bege:#f3e2c7; --dourado:#c98a2d; --dourado-escuro:#a96f1c;
+    --laranja:#e87722; --texto:#3a332a; --texto-suave:#857a6a; --borda:#eadfc9;
+    --verde:#1faa55; --verde-escuro:#15803d;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{
-    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-    background:
-      radial-gradient(900px 500px at 85% -10%, rgba(31,95,214,.35), transparent 60%),
-      radial-gradient(700px 420px at -10% 110%, rgba(212,175,90,.14), transparent 55%),
-      linear-gradient(160deg, var(--azul-950), var(--azul-900) 55%, #081733);
-    background-attachment:fixed;
-    color:var(--texto); min-height:100vh;
-  }
-
-  /* ===== Fundo estrelado (CSS puro, leve) ===== */
-  body::before{
-    content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
-    background-image:
-      radial-gradient(1.5px 1.5px at 12% 18%, rgba(255,255,255,.95), transparent 60%),
-      radial-gradient(1px 1px at 28% 72%, rgba(190,214,255,.8), transparent 60%),
-      radial-gradient(2px 2px at 44% 30%, rgba(255,255,255,.9), transparent 60%),
-      radial-gradient(1px 1px at 61% 12%, rgba(240,212,138,.85), transparent 60%),
-      radial-gradient(1.5px 1.5px at 76% 46%, rgba(255,255,255,.85), transparent 60%),
-      radial-gradient(1px 1px at 88% 80%, rgba(190,214,255,.75), transparent 60%),
-      radial-gradient(1px 1px at 6% 88%, rgba(255,255,255,.7), transparent 60%),
-      radial-gradient(2px 2px at 93% 22%, rgba(255,255,255,.9), transparent 60%),
-      radial-gradient(1px 1px at 35% 52%, rgba(255,255,255,.65), transparent 60%),
-      radial-gradient(1.5px 1.5px at 54% 86%, rgba(240,212,138,.7), transparent 60%),
-      radial-gradient(1px 1px at 69% 64%, rgba(255,255,255,.7), transparent 60%),
-      radial-gradient(1px 1px at 19% 40%, rgba(190,214,255,.65), transparent 60%);
-    background-size:640px 640px, 520px 520px, 780px 780px, 460px 460px, 700px 700px, 560px 560px,
-                    480px 480px, 820px 820px, 420px 420px, 660px 660px, 500px 500px, 440px 440px;
-    animation:cintilar 7s ease-in-out infinite alternate;
-  }
-  body::after{
-    content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
-    background:
-      radial-gradient(1px 1px at 22% 26%, rgba(255,255,255,.55), transparent 60%),
-      radial-gradient(1px 1px at 48% 68%, rgba(255,255,255,.5), transparent 60%),
-      radial-gradient(1.5px 1.5px at 82% 58%, rgba(190,214,255,.6), transparent 60%),
-      radial-gradient(1px 1px at 90% 8%, rgba(255,255,255,.55), transparent 60%),
-      radial-gradient(1px 1px at 8% 58%, rgba(240,212,138,.5), transparent 60%),
-      radial-gradient(1px 1px at 66% 36%, rgba(255,255,255,.5), transparent 60%);
-    background-size:380px 380px, 340px 340px, 430px 430px, 360px 360px, 400px 400px, 330px 330px;
-    animation:cintilar 9s ease-in-out infinite alternate-reverse;
-  }
-  @keyframes cintilar{from{opacity:.55}to{opacity:1}}
-  @media (prefers-reduced-motion:reduce){
-    body::before,body::after{animation:none}
-    html{scroll-behavior:auto}
-    *{transition:none !important}
-  }
-  .layout{position:relative; z-index:1}
-  button{font-family:inherit}
-  button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
-    outline:3px solid var(--dourado); outline-offset:2px;
-  }
-
-  /* ===== Layout com abas laterais ===== */
-  .layout{display:flex; min-height:100vh}
-
-  .sidebar{
-    position:fixed; inset:0 auto 0 0; width:248px; z-index:40;
-    display:flex; flex-direction:column; gap:6px; padding:26px 16px 20px;
-    background:linear-gradient(180deg, rgba(5,15,36,.93), rgba(10,30,63,.93));
-    border-right:1px solid var(--card-borda);
-    box-shadow:8px 0 30px rgba(0,0,0,.35);
-  }
-  .marca-loja{text-align:center; padding:6px 4px 20px; border-bottom:1px solid var(--card-borda); margin-bottom:16px}
-  .marca-loja .flor{font-size:42px; line-height:1}
-  .marca-loja h1{font-size:30px; letter-spacing:5px; font-weight:800; margin:8px 0 2px; color:#fff}
-  .marca-loja h1 span{color:var(--dourado)}
-  .marca-loja p{font-size:12.5px; letter-spacing:1.6px; text-transform:uppercase; color:var(--texto-suave)}
-  .abas{display:flex; flex-direction:column; gap:6px}
-  .abas button{
-    display:flex; align-items:center; gap:12px; width:100%; text-align:left;
-    background:transparent; border:1px solid transparent; color:var(--texto-suave);
-    padding:13px 14px; border-radius:0; font-size:16px; font-weight:600; cursor:pointer;
-    transition:background .18s, color .18s, border-color .18s;
-  }
-  .abas button .ico{font-size:19px; width:24px; text-align:center}
-  .abas button:hover{background:rgba(31,95,214,.18); color:#fff}
-  .abas button.ativo{
-    background:linear-gradient(90deg, var(--azul-700), var(--azul-500));
-    color:#fff; border-color:rgba(127,176,255,.45);
-    box-shadow:0 6px 18px rgba(31,95,214,.35);
-  }
-  .abas button .selo{
-    margin-left:auto; background:var(--dourado); color:#231a04; font-size:12px; font-weight:800;
-    min-width:22px; height:22px; padding:0 6px; border-radius:0;
-    display:inline-flex; align-items:center; justify-content:center;
-  }
-  .sidebar .rodape-lateral{margin-top:auto; font-size:13px; color:var(--texto-suave); line-height:1.55; padding:14px 6px 0; border-top:1px solid var(--card-borda)}
-  .sidebar .rodape-lateral strong{color:var(--dourado-claro)}
-
-  .conteudo{flex:1; margin-left:248px; min-width:0}
-  .topo{padding:38px 34px 8px; max-width:1060px; margin:0 auto}
-  .topo .selo-entrega{
-    display:inline-flex; align-items:center; gap:8px; background:rgba(212,175,90,.14);
-    border:1px solid rgba(212,175,90,.5); color:var(--dourado-claro);
-    padding:8px 14px; border-radius:0; font-size:13.5px; font-weight:700; letter-spacing:.4px;
-  }
-  .topo h2{font-size:clamp(27px,4.4vw,42px); line-height:1.15; margin:16px 0 8px; color:#fff; font-weight:800}
-  .topo h2 em{font-style:normal; color:var(--dourado)}
-  .topo p{color:var(--texto-suave); font-size:16.5px; line-height:1.55; max-width:640px}
-
-  main{max-width:1060px; margin:0 auto; padding:24px 34px 130px}
-  .titulo-secao{display:flex; align-items:center; gap:14px; margin:8px 0 16px; flex-wrap:wrap}
-  .titulo-secao h3{font-size:23px; color:#fff}
-  .titulo-secao .logo-marca{height:64px; width:auto; max-width:min(320px,80vw); object-fit:contain; border-radius:0}
-  .titulo-secao .logo-marca.alta{height:84px}
-  .so-leitor{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
-  .titulo-secao span{color:var(--texto-suave); font-size:14px}
-  .titulo-secao::after{content:""; flex:1; height:1px; background:linear-gradient(90deg,var(--card-borda),transparent)}
-
-  .grade{display:grid; grid-template-columns:repeat(auto-fill,minmax(205px,1fr)); gap:16px}
-  .card{
-    background:linear-gradient(180deg, rgba(20,58,117,.55), var(--card));
-    border:1px solid var(--card-borda); border-radius:0; padding:20px 16px 16px;
-    display:flex; flex-direction:column; gap:6px; text-align:center;
-    box-shadow:0 6px 16px rgba(0,0,0,.25); transition:transform .18s, border-color .18s;
-  }
-  .card:hover{transform:translateY(-3px); border-color:rgba(212,175,90,.55)}
-  .card .foto{width:100%; height:190px; object-fit:contain; background:#fff; border-radius:0; padding:10px; box-sizing:border-box}
-  .card .icone{font-size:42px; line-height:1.15}
-  .card .marca{font-size:11.5px; font-weight:800; letter-spacing:1.8px; text-transform:uppercase; color:var(--azul-300)}
-  .card h4{font-size:16px; line-height:1.35; flex:1; color:#fff; font-weight:650}
-  .card .preco{font-size:21px; font-weight:850; color:var(--dourado-claro)}
-  .card .ref{font-size:11px; color:var(--texto-suave)}
-  .card button{
-    margin-top:8px; background:linear-gradient(90deg,var(--azul-500),var(--azul-700));
-    color:#fff; border:1px solid rgba(127,176,255,.5); border-radius:0;
-    padding:12px; font-size:15px; font-weight:750; cursor:pointer;
-  }
-  .card button:hover{filter:brightness(1.14)}
-  .card button:active{transform:scale(.98)}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fundo);color:var(--texto);min-height:100vh}
+  button{font-family:inherit;cursor:pointer}
+  button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--dourado);outline-offset:2px}
   .oculto{display:none !important}
+  .so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-  section.pedido{
-    background:linear-gradient(180deg, rgba(20,58,117,.5), var(--card));
-    border:1px solid var(--card-borda); border-radius:0; padding:24px 22px;
-    box-shadow:0 8px 20px rgba(0,0,0,.28);
+  /* ===== Barra superior ===== */
+  .barra-topo{background:var(--creme);border-bottom:1px solid var(--borda);text-align:center;
+    padding:9px 14px;font-size:13.5px;color:var(--texto-suave)}
+  .barra-topo strong{color:var(--laranja)}
+
+  /* ===== Cabeçalho ===== */
+  header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--borda)}
+  .cabecalho{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:22px}
+  .logo-loja{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--texto);flex-shrink:0}
+  .logo-loja .flor{font-size:36px;line-height:1}
+  .logo-loja .nome{font-size:27px;font-weight:800;letter-spacing:2.5px;line-height:1}
+  .logo-loja .nome span{color:var(--dourado)}
+  .logo-loja .sub{font-size:10.5px;letter-spacing:2.6px;text-transform:uppercase;color:var(--texto-suave)}
+  .busca{flex:1;display:flex;align-items:center;background:#f4efe6;border:1px solid var(--borda);
+    border-radius:999px;padding:5px 5px 5px 20px;max-width:560px;margin:0 auto}
+  .busca input{flex:1;border:0;background:transparent;font-size:16px;color:var(--texto);min-width:0}
+  .busca input:focus{outline:none}
+  .busca button{background:var(--laranja);color:#fff;border:0;border-radius:999px;width:44px;height:44px;
+    font-size:19px;flex-shrink:0}
+  .acoes-topo{display:flex;align-items:center;gap:18px;flex-shrink:0}
+  .acao-topo{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;
+    color:var(--texto);font-size:12px;font-weight:650;text-decoration:none;position:relative;padding:2px}
+  .acao-topo .ico{font-size:23px;line-height:1}
+  .acao-topo .selo{position:absolute;top:-6px;right:-8px;background:#e63946;color:#fff;font-size:11px;
+    font-weight:800;min-width:20px;height:20px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;padding:0 5px}
+
+  /* ===== Pílulas de categorias ===== */
+  .categorias{max-width:1180px;margin:0 auto;padding:13px 20px 15px;display:flex;gap:10px;overflow-x:auto;scrollbar-width:none}
+  .categorias::-webkit-scrollbar{display:none}
+  .categorias button{flex-shrink:0;background:#fff;border:1px solid var(--borda);color:var(--texto);
+    border-radius:999px;padding:10px 20px;font-size:15px;font-weight:650;transition:background .15s,color .15s}
+  .categorias button:hover{border-color:var(--dourado)}
+  .categorias button.ativo{background:var(--laranja);border-color:var(--laranja);color:#fff}
+
+  /* ===== Banner ===== */
+  .banner{max-width:1180px;margin:6px auto 0;padding:0 20px}
+  .banner-interno{border-radius:26px;overflow:hidden;position:relative;
+    background:radial-gradient(700px 340px at 88% 20%,rgba(255,255,255,.65),transparent 60%),
+               linear-gradient(115deg,#f6ddae,#eec27f 55%,#e2a856);
+    display:flex;align-items:center;gap:10px;padding:38px 42px;min-height:300px}
+  .banner-texto{max-width:520px;position:relative;z-index:2}
+  .banner-texto .chapeu{font-size:13px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase;color:var(--dourado-escuro)}
+  .banner-texto h2{font-size:clamp(30px,4.6vw,50px);line-height:1.08;font-weight:850;margin:10px 0;color:#43331a}
+  .banner-texto p{font-size:16.5px;line-height:1.55;color:#6b5326}
+  .banner-texto .entrega{display:inline-flex;gap:7px;margin-top:16px;background:rgba(255,255,255,.75);
+    border-radius:999px;padding:8px 16px;font-size:13.5px;font-weight:750;color:#7a5a1e}
+  .banner-fotos{margin-left:auto;display:flex;align-items:flex-end;gap:6px;position:relative;z-index:1}
+  .banner-fotos img{width:150px;height:230px;object-fit:contain;filter:drop-shadow(0 18px 22px rgba(120,80,20,.35))}
+  .banner-fotos img.menor{width:118px;height:185px}
+  @media(max-width:760px){
+    .banner-interno{padding:28px 24px;min-height:0}
+    .banner-fotos img{width:96px;height:150px}
+    .banner-fotos img.menor{display:none}
   }
-  section.pedido h3{font-size:23px; color:#fff; margin-bottom:6px}
-  section.pedido .sub{color:var(--texto-suave); font-size:14.5px; margin-bottom:14px; line-height:1.5}
-  #itens-carrinho{list-style:none; margin-bottom:12px}
-  #itens-carrinho li{display:flex; justify-content:space-between; align-items:center; gap:10px; padding:11px 0; border-bottom:1px dashed var(--card-borda); font-size:15px}
+
+  main{max-width:1180px;margin:0 auto;padding:28px 20px 130px}
+  .titulo-secao{display:flex;align-items:center;gap:14px;margin:6px 0 18px;flex-wrap:wrap}
+  .titulo-secao h3{font-size:25px;font-weight:800}
+  .titulo-secao .logo-marca{height:70px;width:auto;max-width:min(320px,80vw);object-fit:contain}
+  .titulo-secao .logo-marca.alta{height:88px}
+  .titulo-secao span{color:var(--texto-suave);font-size:14px}
+  .sem-resultado{color:var(--texto-suave);text-align:center;padding:34px 0;font-size:16px;line-height:1.6}
+
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:18px}
+  .card{background:#fff;border:1px solid var(--borda);border-radius:20px;padding:18px 16px 16px;
+    display:flex;flex-direction:column;gap:6px;text-align:center;
+    box-shadow:0 3px 12px rgba(150,115,55,.08);transition:transform .18s,box-shadow .18s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(150,115,55,.16)}
+  .card .foto{width:100%;height:195px;object-fit:contain;background:#fff;border-radius:14px;padding:8px}
+  .card .marca{font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:var(--dourado)}
+  .card h4{font-size:15.5px;line-height:1.35;flex:1;font-weight:650}
+  .card .preco{font-size:21px;font-weight:850;color:var(--texto)}
+  .card .ref{font-size:11px;color:var(--texto-suave)}
+  .card button{margin-top:8px;background:var(--laranja);color:#fff;border:0;border-radius:999px;
+    padding:12px;font-size:15px;font-weight:750}
+  .card button:hover{filter:brightness(1.07)}
+  .card button:active{transform:scale(.98)}
+
+  /* ===== Pedido ===== */
+  section.pedido{background:#fff;border:1px solid var(--borda);border-radius:22px;padding:26px 24px;
+    box-shadow:0 4px 16px rgba(150,115,55,.1);max-width:760px;margin:0 auto}
+  section.pedido h3{font-size:24px;font-weight:800;margin-bottom:6px}
+  section.pedido .sub{color:var(--texto-suave);font-size:14.5px;margin-bottom:14px;line-height:1.5}
+  #itens-carrinho{list-style:none;margin-bottom:12px}
+  #itens-carrinho li{display:flex;justify-content:space-between;align-items:center;gap:10px;
+    padding:11px 0;border-bottom:1px dashed var(--borda);font-size:15px}
   #itens-carrinho small{color:var(--texto-suave)}
-  .qtd{display:inline-flex; align-items:center; gap:9px}
-  .qtd button{width:30px; height:30px; border-radius:0; border:1px solid var(--azul-300); background:transparent; color:var(--azul-300); font-size:17px; font-weight:800; cursor:pointer}
-  .vazio{color:var(--texto-suave); text-align:center; padding:18px 0; line-height:1.55}
-  .resumo-valores{border:1px solid var(--card-borda); background:rgba(5,15,36,.45); padding:14px 16px; margin:12px 0 6px}
-  .resumo-valores .linha{display:flex; justify-content:space-between; gap:12px; font-size:15.5px; padding:4px 0; color:var(--texto-suave)}
+  .qtd{display:inline-flex;align-items:center;gap:9px}
+  .qtd button{width:30px;height:30px;border-radius:999px;border:1px solid var(--dourado);
+    background:#fff;color:var(--dourado-escuro);font-size:17px;font-weight:800}
+  .vazio{color:var(--texto-suave);text-align:center;padding:18px 0;line-height:1.55}
+  .resumo-valores{border:1px solid var(--borda);background:var(--fundo);border-radius:16px;padding:14px 16px;margin:12px 0 6px}
+  .resumo-valores .linha{display:flex;justify-content:space-between;gap:12px;font-size:15.5px;padding:4px 0;color:var(--texto-suave)}
   .resumo-valores .linha strong{color:var(--texto)}
-  .resumo-valores .linha.final{border-top:1px solid var(--card-borda); margin-top:8px; padding-top:10px; font-size:19px; font-weight:850; color:var(--dourado-claro)}
-  .resumo-valores .linha.final strong{color:var(--dourado-claro)}
-  .aviso-taxa{
-    display:flex; align-items:center; gap:10px; margin:10px 0 18px;
-    background:rgba(212,175,90,.14); border:1px solid rgba(212,175,90,.55);
-    color:var(--dourado-claro); padding:12px 14px; font-size:15px; font-weight:700; line-height:1.45;
-  }
-  .campos-endereco{display:grid; grid-template-columns:1fr 1fr; gap:0 14px}
-  .campos-endereco .largo{grid-column:1 / -1}
-  @media (max-width:560px){ .campos-endereco{grid-template-columns:1fr} }
-  .pagamentos{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:6px}
-  .pagamentos button{
-    display:flex; flex-direction:column; align-items:center; gap:7px;
-    background:rgba(5,15,36,.65); border:1px solid var(--card-borda); border-radius:0;
-    color:var(--texto-suave); padding:15px 6px 12px; font-size:15px; font-weight:750; cursor:pointer;
-    transition:background .18s, color .18s, border-color .18s;
-  }
-  .pagamentos button .simbolo{font-size:30px; line-height:1; height:32px; display:flex; align-items:center}
-  .pagamentos button:hover{border-color:rgba(212,175,90,.6); color:#fff}
-  .pagamentos button.selecionado{
-    background:linear-gradient(180deg, var(--azul-700), var(--azul-800));
-    border-color:var(--dourado); color:#fff;
-    box-shadow:0 6px 18px rgba(31,95,214,.35), inset 0 0 0 1px var(--dourado);
-  }
-  @media (max-width:420px){ .pagamentos button{font-size:13.5px} .pagamentos button .simbolo{font-size:26px} }
-  label{display:block; font-size:14px; font-weight:700; margin:14px 0 6px; color:#fff}
-  input,select,textarea{
-    width:100%; padding:13px 14px; border:1px solid var(--card-borda); border-radius:0;
-    font-size:16px; background:rgba(5,15,36,.65); color:var(--texto); font-family:inherit;
-  }
-  input::placeholder,textarea::placeholder{color:#7288ad}
-  select option{color:#0a1e3f}
-  .enviar{
-    display:block; width:100%; margin-top:22px; border:0; border-radius:0; padding:17px;
-    background:linear-gradient(90deg,var(--verde),var(--verde-escuro)); color:#fff;
-    font-size:18px; font-weight:850; cursor:pointer; box-shadow:0 10px 24px rgba(34,180,94,.3);
-  }
-  .enviar:hover{filter:brightness(1.08)}
-  .enviar:active{transform:scale(.99)}
+  .resumo-valores .linha.final{border-top:1px solid var(--borda);margin-top:8px;padding-top:10px;
+    font-size:19px;font-weight:850;color:var(--texto)}
+  .aviso-taxa{display:flex;align-items:center;gap:10px;margin:10px 0 18px;background:#fff4e0;
+    border:1px solid #f0d9a8;color:#8a5d10;border-radius:14px;padding:12px 14px;font-size:15px;font-weight:700;line-height:1.45}
+  .campos-endereco{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+  @media(max-width:560px){.campos-endereco{grid-template-columns:1fr}}
+  .pagamentos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+  .pagamentos button{display:flex;flex-direction:column;align-items:center;gap:7px;background:#fff;
+    border:1.5px solid var(--borda);border-radius:16px;color:var(--texto-suave);
+    padding:15px 6px 12px;font-size:15px;font-weight:750}
+  .pagamentos button .simbolo{font-size:30px;line-height:1;height:32px;display:flex;align-items:center}
+  .pagamentos button:hover{border-color:var(--dourado)}
+  .pagamentos button.selecionado{background:#fff7e8;border-color:var(--laranja);color:var(--texto);
+    box-shadow:0 4px 14px rgba(232,119,34,.18)}
+  label{display:block;font-size:14px;font-weight:700;margin:14px 0 6px}
+  input[type=text]{width:100%;padding:13px 16px;border:1.5px solid var(--borda);border-radius:14px;
+    font-size:16px;background:#fff;color:var(--texto);font-family:inherit}
+  input::placeholder{color:#b3a68f}
+  .enviar{display:block;width:100%;margin-top:22px;border:0;border-radius:999px;padding:17px;
+    background:linear-gradient(90deg,var(--verde),var(--verde-escuro));color:#fff;
+    font-size:18px;font-weight:850;box-shadow:0 10px 24px rgba(31,170,85,.28)}
+  .enviar:hover{filter:brightness(1.07)}
 
-  footer{max-width:1060px; margin:0 auto; padding:0 34px 46px; color:var(--texto-suave); font-size:13.5px; line-height:1.6; text-align:center}
+  footer{max-width:1180px;margin:0 auto;padding:0 20px 46px;color:var(--texto-suave);
+    font-size:13.5px;line-height:1.6;text-align:center}
 
-  .barra{
-    position:fixed; left:248px; right:0; bottom:0; z-index:35;
-    background:rgba(5,15,36,.94); backdrop-filter:blur(8px);
-    border-top:1px solid var(--card-borda); padding:13px 22px;
-    display:flex; justify-content:space-between; align-items:center; gap:14px;
-    box-shadow:0 -8px 26px rgba(0,0,0,.4);
-  }
-  .barra strong{font-size:17px; color:#fff}
-  .barra button{background:linear-gradient(90deg,var(--verde),var(--verde-escuro)); color:#fff; border:0; font-weight:850; padding:13px 22px; border-radius:0; font-size:16px; cursor:pointer}
+  .barra{position:fixed;left:0;right:0;bottom:0;z-index:35;background:rgba(255,255,255,.97);
+    backdrop-filter:blur(8px);border-top:1px solid var(--borda);
+    padding:13px 22px calc(13px + env(safe-area-inset-bottom));
+    display:flex;justify-content:space-between;align-items:center;gap:14px;
+    box-shadow:0 -6px 22px rgba(150,115,55,.14)}
+  .barra .resumo-barra{max-width:1180px;margin:0 auto;width:100%;display:flex;justify-content:space-between;align-items:center;gap:14px}
+  .barra strong{font-size:17px}
+  .barra button{background:linear-gradient(90deg,var(--verde),var(--verde-escuro));color:#fff;border:0;
+    font-weight:850;padding:13px 24px;border-radius:999px;font-size:16px}
 
-  /* ===== Celular: abas viram barra inferior ===== */
-  @media (max-width:820px){
-    .sidebar{
-      inset:auto 0 0 0; width:auto; flex-direction:row; align-items:stretch;
-      padding:8px 8px calc(8px + env(safe-area-inset-bottom));
-      border-right:0; border-top:1px solid var(--card-borda);
-      box-shadow:0 -8px 26px rgba(0,0,0,.45);
-    }
-    .marca-loja,.sidebar .rodape-lateral{display:none}
-    .abas{flex-direction:row; width:100%; gap:4px}
-    .abas button{flex:1; flex-direction:column; gap:3px; padding:8px 2px; font-size:11.5px; text-align:center; position:relative}
-    .abas button .ico{font-size:20px; width:auto}
-    .abas button .selo{position:absolute; top:2px; right:calc(50% - 24px); margin:0}
-    .conteudo{margin-left:0}
-    .topo{padding:26px 18px 4px; text-align:center}
-    .topo p{margin:0 auto}
-    main{padding:20px 16px 150px}
-    footer{padding:0 18px 40px}
-    .grade{grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px}
-    .barra{left:0; bottom:76px; padding:11px 16px}
+  @media(max-width:760px){
+    .cabecalho{flex-wrap:wrap;padding:12px 16px;gap:12px}
+    .busca{order:3;flex-basis:100%;max-width:none}
+    .acoes-topo{margin-left:auto;gap:14px}
+    .logo-loja .nome{font-size:23px}
+    .categorias{padding:11px 16px 13px}
+    .banner{padding:0 16px}
+    main{padding:22px 16px 130px}
+    .grade{grid-template-columns:repeat(auto-fill,minmax(152px,1fr));gap:12px}
+    .card .foto{height:150px}
+    section.pedido{padding:22px 18px}
   }
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none !important}}
 </style>
 </head>
 <body>
-<div class="layout">
 
-  <aside class="sidebar">
-    <div class="marca-loja">
-      <div class="flor">🪷</div>
-      <h1>LÓ<span>TUS</span></h1>
-      <p>Cosméticos</p>
+<div class="barra-topo">🪷 <strong>Lótus Cosméticos</strong> — Natura, O Boticário e Avon com entrega em Bezerros/PE</div>
+
+<header>
+  <div class="cabecalho">
+    <a class="logo-loja" href="#" id="logo-inicio" aria-label="Lótus Cosméticos — início">
+      <span class="flor">🪷</span>
+      <span><span class="nome">LÓ<span>TUS</span></span><br><span class="sub">Cosméticos</span></span>
+    </a>
+    <form class="busca" id="form-busca" role="search">
+      <input id="busca" type="search" placeholder="o que está buscando hoje?" aria-label="Buscar produtos">
+      <button type="submit" aria-label="Buscar">🔍</button>
+    </form>
+    <div class="acoes-topo">
+      <a class="acao-topo" href="https://wa.me/5581991485229" target="_blank" rel="noopener">
+        <span class="ico">💬</span>WhatsApp
+      </a>
+      <button type="button" class="acao-topo" id="topo-pedido">
+        <span class="ico">🛍️</span>Meu Pedido
+        <span class="selo" id="selo-qtd" hidden>0</span>
+      </button>
     </div>
-    <nav class="abas" aria-label="Navegação da loja">
-      <button type="button" class="ativo" data-aba="inicio"><span class="ico">🏠</span>Início</button>
-      <button type="button" data-aba="Natura"><span class="ico">🌿</span>Natura</button>
-      <button type="button" data-aba="O Boticário"><span class="ico">🌹</span>O Boticário</button>
-      <button type="button" data-aba="Avon"><span class="ico">✨</span>Avon</button>
-      <button type="button" data-aba="pedido"><span class="ico">🛍️</span>Meu Pedido<span class="selo" id="selo-qtd" hidden>0</span></button>
-    </nav>
-    <div class="rodape-lateral">
-      📍 Entregas apenas em <strong>Bezerros/PE</strong><br>
-      Pedidos pelo WhatsApp<br><strong>(81) 99148-5229</strong>
+  </div>
+  <nav class="categorias" aria-label="Categorias da loja">
+    <button type="button" class="ativo" data-aba="inicio">Início</button>
+    <button type="button" data-aba="Natura">Natura</button>
+    <button type="button" data-aba="O Boticário">O Boticário</button>
+    <button type="button" data-aba="Avon">Avon</button>
+    <button type="button" data-aba="pedido">Meu Pedido</button>
+  </nav>
+</header>
+
+<div class="banner" id="banner">
+  <div class="banner-interno">
+    <div class="banner-texto">
+      <div class="chapeu">Lótus Cosméticos</div>
+      <h2>Beleza que chega até você</h2>
+      <p>Perfumes, cuidados com a pele e maquiagem das suas marcas favoritas — monte o pedido aqui e finalize pelo WhatsApp.</p>
+      <span class="entrega">📍 Entregas apenas em Bezerros/PE</span>
     </div>
-  </aside>
-
-  <div class="conteudo">
-    <header class="topo">
-      <span class="selo-entrega">📍 Entregas apenas em Bezerros/PE</span>
-      <h2>Beleza que chega <em>até você</em></h2>
-      <p>Natura, O Boticário e Avon em um só lugar. Escolha seus produtos, monte o pedido e finalize pelo WhatsApp — simples assim.</p>
-    </header>
-
-    <main>
-      <section id="vitrine">
-        <div class="titulo-secao"><img class="logo-marca" id="logo-vitrine" alt="" hidden><h3 id="titulo-vitrine">Destaques da loja</h3><span id="sub-vitrine">todas as marcas</span></div>
-        <div class="grade" id="grade"></div>
-      </section>
-
-      <section class="pedido oculto" id="pedido">
-        <h3>🛍️ Meu pedido</h3>
-        <p class="sub">Confira os itens, preencha seus dados e envie. O pedido chega prontinho no WhatsApp da loja.</p>
-        <ul id="itens-carrinho"></ul>
-        <p class="vazio" id="carrinho-vazio">Seu carrinho está vazio.<br>Escolha uma marca nas abas e toque em “Adicionar” nos produtos que você quer. 🙂</p>
-        <div class="resumo-valores" id="resumo-valores" hidden>
-          <div class="linha"><span>Subtotal dos produtos</span><strong id="subtotal">R$ 0,00</strong></div>
-          <div class="linha"><span>Taxa de entrega (Bezerros/PE)</span><strong>R$ 8,00</strong></div>
-          <div class="linha final"><span>Total estimado</span><strong id="total">R$ 0,00</strong></div>
-        </div>
-        <p class="aviso-taxa">🚚 Aviso: a taxa de entrega é de <strong>R$ 8,00</strong> para entregas em Bezerros/PE. Ela já entra somada no total do pedido.</p>
-
-        <label for="nome">Seu nome</label>
-        <input id="nome" type="text" placeholder="Ex.: Maria Silva" autocomplete="name">
-
-        <div class="campos-endereco">
-          <div>
-            <label for="bairro">Bairro</label>
-            <input id="bairro" type="text" placeholder="Ex.: Centro" autocomplete="address-level3">
-          </div>
-          <div>
-            <label for="rua">Nome da rua</label>
-            <input id="rua" type="text" placeholder="Ex.: Rua das Flores" autocomplete="street-address">
-          </div>
-          <div>
-            <label for="numero">Nº da casa</label>
-            <input id="numero" type="text" inputmode="numeric" placeholder="Ex.: 123">
-          </div>
-          <div>
-            <label for="referencia">Ponto de referência</label>
-            <input id="referencia" type="text" placeholder="Ex.: perto da praça">
-          </div>
-        </div>
-
-        <label>Forma de pagamento</label>
-        <div class="pagamentos" id="pagamentos" role="radiogroup" aria-label="Forma de pagamento">
-          <button type="button" role="radio" aria-checked="false" data-pagamento="Dinheiro na entrega">
-            <span class="simbolo">💵</span>Dinheiro
-          </button>
-          <button type="button" role="radio" aria-checked="true" data-pagamento="Pix" class="selecionado">
-            <span class="simbolo"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="9" width="14" height="14" rx="2.5" transform="rotate(45 16 16)" fill="none" stroke="#32bcad" stroke-width="2.6"/><rect x="12.6" y="12.6" width="6.8" height="6.8" rx="1.4" transform="rotate(45 16 16)" fill="#32bcad"/></svg></span>Pix
-          </button>
-          <button type="button" role="radio" aria-checked="false" data-pagamento="Cartão na entrega">
-            <span class="simbolo">💳</span>Cartão
-          </button>
-        </div>
-
-        <button class="enviar" id="enviar" type="button">Enviar pedido pelo WhatsApp 💬</button>
-      </section>
-    </main>
-
-    <footer>
-      Lótus Cosméticos — Bezerros/PE<br>
-      Preços de referência: confirme o valor final no pedido pelo WhatsApp.
-    </footer>
+    <div class="banner-fotos" aria-hidden="true">
+      <img class="menor" src="produtos/boticario-lily.svg" alt="">
+      <img src="produtos/natura-ilia-secreto.svg" alt="">
+      <img class="menor" src="produtos/avon-far-away.svg" alt="">
+    </div>
   </div>
 </div>
 
+<main>
+  <section id="vitrine">
+    <div class="titulo-secao"><img class="logo-marca" id="logo-vitrine" alt="" hidden><h3 id="titulo-vitrine">Destaques da loja</h3><span id="sub-vitrine">todas as marcas</span></div>
+    <div class="grade" id="grade"></div>
+    <p class="sem-resultado oculto" id="sem-resultado">Nenhum produto encontrado para essa busca. 🙂<br>Tente outro nome ou escolha uma marca acima.</p>
+  </section>
+
+  <section class="pedido oculto" id="pedido">
+    <h3>🛍️ Meu pedido</h3>
+    <p class="sub">Confira os itens, preencha seus dados e envie. O pedido chega prontinho no WhatsApp da loja.</p>
+    <ul id="itens-carrinho"></ul>
+    <p class="vazio" id="carrinho-vazio">Seu carrinho está vazio.<br>Escolha uma marca acima e toque em “Adicionar” nos produtos que você quer. 🙂</p>
+    <div class="resumo-valores" id="resumo-valores" hidden>
+      <div class="linha"><span>Subtotal dos produtos</span><strong id="subtotal">R$ 0,00</strong></div>
+      <div class="linha"><span>Taxa de entrega (Bezerros/PE)</span><strong>R$ 8,00</strong></div>
+      <div class="linha final"><span>Total estimado</span><strong id="total">R$ 0,00</strong></div>
+    </div>
+    <p class="aviso-taxa">🚚 Aviso: a taxa de entrega é de <strong>R$ 8,00</strong> para entregas em Bezerros/PE. Ela já entra somada no total do pedido.</p>
+
+    <label for="nome">Seu nome</label>
+    <input id="nome" type="text" placeholder="Ex.: Maria Silva" autocomplete="name">
+
+    <div class="campos-endereco">
+      <div>
+        <label for="bairro">Bairro</label>
+        <input id="bairro" type="text" placeholder="Ex.: Centro" autocomplete="address-level3">
+      </div>
+      <div>
+        <label for="rua">Nome da rua</label>
+        <input id="rua" type="text" placeholder="Ex.: Rua das Flores" autocomplete="street-address">
+      </div>
+      <div>
+        <label for="numero">Nº da casa</label>
+        <input id="numero" type="text" inputmode="numeric" placeholder="Ex.: 123">
+      </div>
+      <div>
+        <label for="referencia">Ponto de referência</label>
+        <input id="referencia" type="text" placeholder="Ex.: perto da praça">
+      </div>
+    </div>
+
+    <label>Forma de pagamento</label>
+    <div class="pagamentos" id="pagamentos" role="radiogroup" aria-label="Forma de pagamento">
+      <button type="button" role="radio" aria-checked="false" data-pagamento="Dinheiro na entrega">
+        <span class="simbolo">💵</span>Dinheiro
+      </button>
+      <button type="button" role="radio" aria-checked="true" data-pagamento="Pix" class="selecionado">
+        <span class="simbolo"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="9" width="14" height="14" rx="2.5" transform="rotate(45 16 16)" fill="none" stroke="#32bcad" stroke-width="2.6"/><rect x="12.6" y="12.6" width="6.8" height="6.8" rx="1.4" transform="rotate(45 16 16)" fill="#32bcad"/></svg></span>Pix
+      </button>
+      <button type="button" role="radio" aria-checked="false" data-pagamento="Cartão na entrega">
+        <span class="simbolo">💳</span>Cartão
+      </button>
+    </div>
+
+    <button class="enviar" id="enviar" type="button">Enviar pedido pelo WhatsApp 💬</button>
+  </section>
+</main>
+
+<footer>
+  Lótus Cosméticos — Bezerros/PE • Pedidos pelo WhatsApp (81) 99148-5229<br>
+  Preços de referência: confirme o valor final no pedido pelo WhatsApp.
+</footer>
+
 <div class="barra">
-  <span>🛒 <strong id="resumo">0 itens • R$ 0,00</strong></span>
-  <button type="button" id="ver-pedido">Ver pedido</button>
+  <div class="resumo-barra">
+    <span>🛒 <strong id="resumo">0 itens • R$ 0,00</strong></span>
+    <button type="button" id="ver-pedido">Ver pedido</button>
+  </div>
 </div>
 
 <script>
@@ -378,17 +325,37 @@ const PRODUTOS = [
   {marca:"Avon", nome:"300 km/h Nitro Colônia 100ml", preco:90, icone:"🏁", img:"produtos/avon-300kmh-nitro.svg"},
   {marca:"Avon", nome:"Renew Vitamina C Sérum Facial 30ml", preco:110, icone:"🍊", img:"produtos/avon-renew-vitamina-c.svg"},
   {marca:"Avon", nome:"Segno Eau de Parfum 100ml", preco:130, icone:"🖤", img:"produtos/avon-segno.svg"},
-  {marca:"Avon", nome:"Avon Care Hidratante Corporal 400ml", preco:35, icone:"🧴", img:"produtos/avon-care-hidratante.svg"}
+  {marca:"Avon", nome:"Avon Care Hidratante Corporal 400ml", preco:35, icone:"🧴", img:"produtos/avon-care-hidratante.svg"},
+  // Natura (novos)
+  {marca:"Natura", nome:"Humor a Dois Desodorante Colônia 75ml", preco:170, icone:"💛", img:"produtos/natura-humor-a-dois.svg"},
+  {marca:"Natura", nome:"Ekos Açaí Polpa Hidratante Corporal 400ml", preco:93, icone:"🫐", img:"produtos/natura-ekos-acai.svg"},
+  {marca:"Natura", nome:"Tododia Cereja e Avelã Hidratante Corporal 400ml", preco:79, icone:"🍒", img:"produtos/natura-tododia-cereja-avela.svg"},
+  {marca:"Natura", nome:"Essencial Exclusivo Feminino Deo Parfum 100ml", preco:280, icone:"💜", img:"produtos/natura-essencial-exclusivo-feminino.svg"},
+  {marca:"Natura", nome:"Luna Radiante Desodorante Colônia 75ml", preco:186, icone:"🌙", img:"produtos/natura-luna-radiante.svg"},
+  // O Boticário (novos)
+  {marca:"O Boticário", nome:"Egeo Blue Desodorante Colônia 90ml", preco:165, icone:"💙", img:"produtos/boticario-egeo-blue.svg"},
+  {marca:"O Boticário", nome:"Malbec Gold Desodorante Colônia 100ml", preco:260, icone:"🏆", img:"produtos/boticario-malbec-gold.svg"},
+  {marca:"O Boticário", nome:"Cuide-se Bem Nuvem Loção Hidratante Corporal 400ml", preco:79, icone:"☁️", img:"produtos/boticario-cuide-se-bem-nuvem.svg"},
+  {marca:"O Boticário", nome:"Nativa SPA Orquídea Noire Loção Noturna Corporal 400ml", preco:90, icone:"🖤", img:"produtos/boticario-nativa-spa-orquidea-noire.svg"},
+  {marca:"O Boticário", nome:"Botica 214 Golden Gardênia Eau de Parfum 75ml", preco:250, icone:"🌼", img:"produtos/boticario-botica-214-golden-gardenia.svg"},
+  // Avon (novos)
+  {marca:"Avon", nome:"Attraction For Her Eau de Parfum 50ml", preco:150, icone:"💖", img:"produtos/avon-attraction.svg"},
+  {marca:"Avon", nome:"Rare Gold Eau de Parfum 50ml", preco:160, icone:"✨", img:"produtos/avon-rare-gold.svg"},
+  {marca:"Avon", nome:"Renew Reversalist Creme Facial Dia 50g", preco:100, icone:"💎", img:"produtos/avon-renew-reversalist.svg"},
+  {marca:"Avon", nome:"Naturals Erva Doce Loção Corporal 300ml", preco:30, icone:"🌿", img:"produtos/avon-naturals-erva-doce.svg"},
+  {marca:"Avon", nome:"Today Tomorrow Always Eau de Parfum 50ml", preco:160, icone:"🌸", img:"produtos/avon-today-tomorrow-always.svg"}
 ];
 
-const carrinho = new Map(); // índice -> quantidade
+const carrinho = new Map();
 const grade = document.getElementById("grade");
 const fmt = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const normalizar = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 
 PRODUTOS.forEach((p,i)=>{
   const card = document.createElement("article");
   card.className = "card";
   card.dataset.marca = p.marca;
+  card.dataset.busca = normalizar(p.nome + " " + p.marca);
   card.innerHTML = `
     <img class="foto" src="${p.img}" alt="${p.nome} — ${p.marca}" loading="lazy">
     <div class="marca">${p.marca}</div>
@@ -403,23 +370,34 @@ PRODUTOS.forEach((p,i)=>{
   grade.appendChild(card);
 });
 
-/* ===== Abas laterais / barra inferior ===== */
 const TITULOS = {
   "inicio":     ["Destaques da loja", "todas as marcas", null],
-  "Natura":     ["Natura", "perfumaria e cuidados", ["logo-natura.svg", "Logo Natura", "alta"]],
-  "O Boticário":["O Boticário", "perfumaria e cuidados", ["logo-boticario.svg", "Logo O Boticário", ""]],
+  "Natura":     ["Natura", "perfumaria e cuidados", ["logo-natura-escura.svg", "Logo Natura", "alta"]],
+  "O Boticário":["O Boticário", "perfumaria e cuidados", ["logo-boticario-escura.svg", "Logo O Boticário", ""]],
   "Avon":       ["Avon", "beleza e cuidados", null]
 };
+let abaAtual = "inicio";
+function aplicarFiltro(){
+  const termo = normalizar(document.getElementById("busca").value.trim());
+  let visiveis = 0;
+  document.querySelectorAll(".card").forEach(card=>{
+    const okMarca = abaAtual==="inicio" || card.dataset.marca===abaAtual;
+    const okBusca = !termo || card.dataset.busca.includes(termo);
+    const mostrar = okMarca && okBusca;
+    card.classList.toggle("oculto", !mostrar);
+    if(mostrar) visiveis++;
+  });
+  document.getElementById("sem-resultado").classList.toggle("oculto", visiveis>0);
+}
 function abrirAba(aba){
-  document.querySelectorAll(".abas button").forEach(b=>
+  abaAtual = aba;
+  document.querySelectorAll(".categorias button").forEach(b=>
     b.classList.toggle("ativo", b.dataset.aba===aba));
   const ehPedido = aba==="pedido";
   document.getElementById("vitrine").classList.toggle("oculto", ehPedido);
   document.getElementById("pedido").classList.toggle("oculto", !ehPedido);
+  document.getElementById("banner").classList.toggle("oculto", ehPedido);
   if(!ehPedido){
-    document.querySelectorAll(".card").forEach(card=>{
-      card.classList.toggle("oculto", aba!=="inicio" && card.dataset.marca!==aba);
-    });
     const [titulo,sub,logo] = TITULOS[aba];
     const tituloEl = document.getElementById("titulo-vitrine");
     const subEl = document.getElementById("sub-vitrine");
@@ -427,7 +405,6 @@ function abrirAba(aba){
     subEl.textContent = sub;
     const logoEl = document.getElementById("logo-vitrine");
     if(logo){
-      /* Marca com logo: no centro fica só a logo, sem o nome em texto */
       logoEl.src = logo[0];
       logoEl.alt = logo[1];
       logoEl.className = "logo-marca" + (logo[2] ? " " + logo[2] : "");
@@ -441,12 +418,23 @@ function abrirAba(aba){
       tituloEl.classList.remove("so-leitor");
       subEl.classList.remove("oculto");
     }
+    aplicarFiltro();
   }
   window.scrollTo({top:0, behavior:"smooth"});
 }
-document.querySelectorAll(".abas button").forEach(btn=>
+document.querySelectorAll(".categorias button").forEach(btn=>
   btn.addEventListener("click",()=>abrirAba(btn.dataset.aba)));
 document.getElementById("ver-pedido").addEventListener("click",()=>abrirAba("pedido"));
+document.getElementById("topo-pedido").addEventListener("click",()=>abrirAba("pedido"));
+document.getElementById("logo-inicio").addEventListener("click",e=>{e.preventDefault();abrirAba("inicio");});
+document.getElementById("form-busca").addEventListener("submit",e=>{
+  e.preventDefault();
+  if(abaAtual==="pedido") abrirAba("inicio"); else aplicarFiltro();
+  document.getElementById("vitrine").scrollIntoView({behavior:"smooth"});
+});
+document.getElementById("busca").addEventListener("input",()=>{
+  if(abaAtual==="pedido") abrirAba("inicio"); else aplicarFiltro();
+});
 
 function atualizar(){
   const lista = document.getElementById("itens-carrinho");
