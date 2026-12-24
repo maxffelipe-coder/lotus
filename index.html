@@ -172,11 +172,19 @@
     align-items:center;justify-content:center;font-size:64px}
   .card button:disabled{background:#cbbfa8;cursor:not-allowed}
 
-  /* ===== Item teste Pix (temporário — remover após o teste) ===== */
-  .card.card-teste{border:2px dashed #b79ce0;background:linear-gradient(160deg,#fdfaff,#f5eefc)}
-  .card.card-teste .marca{color:#9a7bc0}
-  .card.card-teste .foto-vazia{background:#efe6fa}
-  .card.card-teste button{background:linear-gradient(90deg,#9a7bc0,#7c5cad)}
+
+  /* ===== Promoções ===== */
+  .faixa-promos{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+    background:linear-gradient(90deg,#fff1f2,#ffe4e6);border:1.5px solid #fecdd3;color:#881337;
+    border-radius:18px;padding:15px 18px;margin:0 0 20px;font-size:15.5px;line-height:1.45}
+  .faixa-promos strong{font-size:16.5px}
+  .faixa-promos button{background:#e63946;color:#fff;border:0;border-radius:999px;
+    padding:11px 20px;font-size:14.5px;font-weight:800;flex-shrink:0}
+  .faixa-promos button:hover{filter:brightness(1.07)}
+  .categorias button .conta-promo{background:#e63946;color:#fff;font-size:11.5px;font-weight:800;
+    border-radius:999px;min-width:20px;height:20px;display:inline-flex;align-items:center;
+    justify-content:center;padding:0 6px;margin-left:7px;vertical-align:2px}
+  .categorias button.ativo .conta-promo{background:#fff;color:#c62828}
 
   /* ===== Afiliados (em breve) ===== */
   section.afiliados{background:linear-gradient(160deg,#fbf7ff,#f3ecfb);border:1px solid #e3d5f2;
@@ -248,6 +256,7 @@
     <button type="button" data-aba="Natura">Natura</button>
     <button type="button" data-aba="O Boticário">O Boticário</button>
     <button type="button" data-aba="Avon">Avon</button>
+    <button type="button" data-aba="promocoes">🔥 Promoções<span class="conta-promo" id="conta-promo" hidden>0</span></button>
     <button type="button" data-aba="pedido">Meu Pedido</button>
     <button type="button" data-aba="afiliados">🔒 Afiliados</button>
   </nav>
@@ -272,6 +281,10 @@
 <main>
   <section id="vitrine">
     <div class="titulo-secao"><img class="logo-marca" id="logo-vitrine" alt="" hidden><h3 id="titulo-vitrine">Destaques da loja</h3><span id="sub-vitrine">todas as marcas</span></div>
+    <div class="faixa-promos oculto" id="faixa-promos">
+      <span id="faixa-promos-texto"></span>
+      <button type="button" id="ver-promos">Ver promoções</button>
+    </div>
     <div class="grade" id="grade"></div>
     <p class="sem-resultado oculto" id="sem-resultado">Nenhum produto encontrado para essa busca. 🙂<br>Tente outro nome ou escolha uma marca acima.</p>
   </section>
@@ -369,9 +382,6 @@ const WHATSAPP = "5581991485229";
 const TAXA_ENTREGA = 8;
 // Preços aproximados de referência (podem variar por ciclo/promoção).
 const PRODUTOS = [
-  // ===== ITEM TESTE PIX (temporário — apagar esta linha após o teste) =====
-  {marca:"Teste", nome:"🧪 Item Teste Pix", preco:0.01, icone:"🧪", teste:true,
-   descricao:"Item apenas para testar o pagamento Pix — não é um produto de verdade"},
   // Natura
   {marca:"Natura", nome:"Kaiak Feminino 100ml", preco:170, icone:"🌊", img:"produtos/natura-kaiak-feminino.svg"},
   {marca:"Natura", nome:"Essencial Exclusivo Masculino 100ml", preco:230, icone:"🖤", img:"produtos/natura-essencial-exclusivo-masculino.svg"},
@@ -429,6 +439,7 @@ const PRODUTOS = [
 ];
 
 const carrinho = new Map();
+let abaAtual = "inicio";
 const grade = document.getElementById("grade");
 const fmt = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const normalizar = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
@@ -485,9 +496,10 @@ function construirCards(){
     const esgotado = p.estoque !== null && p.estoque <= 0;
     const detalhes = [p.ml, p.peso].filter(Boolean).join(" • ");
     const card = document.createElement("article");
-    card.className = "card" + (p.teste ? " card-teste" : "");
+    card.className = "card";
     card.dataset.marca = p.marca;
     card.dataset.busca = normalizar(p.nome + " " + p.marca);
+    card.dataset.promo = (p.promoAtiva || p.desconto > 0) ? "1" : "0";
     card.innerHTML = `
       ${p.img ? `<img class="foto" src="${escapar(p.img)}" alt="${escapar(p.nome)} — ${escapar(p.marca)}" loading="lazy">`
               : `<div class="foto-vazia" aria-hidden="true">${escapar(p.icone || "🪷")}</div>`}
@@ -497,9 +509,9 @@ function construirCards(){
       ${p.promoAtiva ? `<div><span class="selo-desconto">-${p.descontoPct}%</span></div>
       <div class="preco-antigo">${fmt(p.precoAntigo)}</div>` : (p.desconto > 0 ? `<div><span class="selo-desconto">-${p.desconto}%</span></div>
       <div class="preco-antigo">${fmt(p.precoBase)}</div>` : "")}
-      <div class="preco">${(p.id.startsWith("adm-") || p.teste || p.precoAlterado || p.promoAtiva) ? "" : "≈ "}${fmt(precoFinal(p))}</div>
+      <div class="preco">${(p.id.startsWith("adm-") || p.precoAlterado || p.promoAtiva) ? "" : "≈ "}${fmt(precoFinal(p))}</div>
       ${p.promoAtiva ? `<div class="promo-ate">🔥 Promoção até ${formatarDataHora(p.promoFim)}</div>` : ""}
-      <div class="ref">${p.teste ? escapar(p.descricao) : (esgotado ? "esgotado no momento" : (p.promoAtiva ? "preço promocional por tempo limitado" : (p.precoAlterado ? "preço atualizado pela loja" : (p.id.startsWith("adm-") ? "em estoque na loja" : "preço de referência — confirme no pedido"))))}</div>
+      <div class="ref">${esgotado ? "esgotado no momento" : (p.promoAtiva ? "preço promocional por tempo limitado" : (p.precoAlterado ? "preço atualizado pela loja" : (p.id.startsWith("adm-") ? "em estoque na loja" : "preço de referência — confirme no pedido")))}</div>
       <button type="button" ${esgotado ? "disabled" : ""}>${esgotado ? "Esgotado" : "Adicionar"}</button>`;
     if(!esgotado) card.querySelector("button").addEventListener("click",()=>{
       carrinho.set(p.id,(carrinho.get(p.id)||0)+1);
@@ -507,6 +519,24 @@ function construirCards(){
     });
     grade.appendChild(card);
   });
+  atualizarFaixaPromos();
+}
+function produtosEmPromocao(){
+  return todosProdutos().filter(p=>p.promoAtiva || p.desconto > 0);
+}
+function atualizarFaixaPromos(){
+  const promos = produtosEmPromocao();
+  const conta = document.getElementById("conta-promo");
+  conta.hidden = promos.length===0;
+  conta.textContent = promos.length;
+  const faixa = document.getElementById("faixa-promos");
+  const mostrar = promos.length>0 && abaAtual==="inicio";
+  faixa.classList.toggle("oculto", !mostrar);
+  if(mostrar){
+    const nomes = promos.slice(0,3).map(p=>escapar(p.nome)).join(" • ");
+    document.getElementById("faixa-promos-texto").innerHTML =
+      `<strong>🔥 ${promos.length} ${promos.length===1 ? "produto em promoção" : "produtos em promoção"} por tempo limitado!</strong><br>${nomes}${promos.length>3 ? " e mais…" : ""}`;
+  }
 }
 construirCards();
 
@@ -514,20 +544,26 @@ const TITULOS = {
   "inicio":     ["Destaques da loja", "todas as marcas", null],
   "Natura":     ["Natura", "perfumaria e cuidados", ["logo-natura-escura.svg", "Logo Natura", "alta"]],
   "O Boticário":["O Boticário", "perfumaria e cuidados", ["logo-boticario-escura.svg", "Logo O Boticário", ""]],
-  "Avon":       ["Avon", "beleza e cuidados", null]
+  "Avon":       ["Avon", "beleza e cuidados", null],
+  "promocoes":  ["🔥 Promoções", "ofertas por tempo limitado", null]
 };
-let abaAtual = "inicio";
 function aplicarFiltro(){
   const termo = normalizar(document.getElementById("busca").value.trim());
   let visiveis = 0;
   document.querySelectorAll(".card").forEach(card=>{
-    const okMarca = abaAtual==="inicio" || card.dataset.marca===abaAtual;
+    const okMarca = abaAtual==="inicio" || (abaAtual==="promocoes" ? card.dataset.promo==="1" : card.dataset.marca===abaAtual);
     const okBusca = !termo || card.dataset.busca.includes(termo);
     const mostrar = okMarca && okBusca;
     card.classList.toggle("oculto", !mostrar);
     if(mostrar) visiveis++;
   });
-  document.getElementById("sem-resultado").classList.toggle("oculto", visiveis>0);
+  const semResultado = document.getElementById("sem-resultado");
+  semResultado.classList.toggle("oculto", visiveis>0);
+  if(visiveis===0){
+    semResultado.innerHTML = (abaAtual==="promocoes" && !termo)
+      ? "Nenhuma promoção no momento — volte em breve 🪷<br>Assim que a loja colocar um material em promoção, ele aparece aqui automaticamente."
+      : "Nenhum produto encontrado para essa busca. 🙂<br>Tente outro nome ou escolha uma marca acima.";
+  }
 }
 function abrirAba(aba){
   abaAtual = aba;
@@ -561,11 +597,13 @@ function abrirAba(aba){
       subEl.classList.remove("oculto");
     }
     aplicarFiltro();
+    atualizarFaixaPromos();
   }
   window.scrollTo({top:0, behavior:"smooth"});
 }
 document.querySelectorAll(".categorias button").forEach(btn=>
   btn.addEventListener("click",()=>abrirAba(btn.dataset.aba)));
+document.getElementById("ver-promos").addEventListener("click",()=>abrirAba("promocoes"));
 document.getElementById("topo-pedido").addEventListener("click",()=>abrirAba("pedido"));
 document.getElementById("logo-inicio").addEventListener("click",e=>{e.preventDefault();abrirAba("inicio");});
 document.getElementById("form-busca").addEventListener("submit",e=>{
@@ -577,15 +615,8 @@ document.getElementById("busca").addEventListener("input",()=>{
   if(abaAtual==="pedido" || abaAtual==="afiliados") abrirAba("inicio"); else aplicarFiltro();
 });
 
-// Taxa de entrega: isenta quando o carrinho tem SOMENTE o item teste Pix.
-function taxaAtual(){
-  if(carrinho.size===0) return TAXA_ENTREGA;
-  for(const id of carrinho.keys()){
-    const p = produtoPorId(id);
-    if(!p || !p.teste) return TAXA_ENTREGA;
-  }
-  return 0;
-}
+// Taxa de entrega fixa para entregas em Bezerros/PE.
+function taxaAtual(){ return TAXA_ENTREGA; }
 
 function atualizar(){
   const lista = document.getElementById("itens-carrinho");
@@ -617,12 +648,9 @@ function atualizar(){
   document.getElementById("resumo-valores").hidden = qtdTotal===0;
   const taxa = taxaAtual();
   document.getElementById("subtotal").textContent = fmt(total);
-  document.getElementById("taxa-rotulo").textContent =
-    taxa===0 ? "Taxa de entrega (isenta no item teste 🧪)" : "Taxa de entrega (Bezerros/PE)";
+  document.getElementById("taxa-rotulo").textContent = "Taxa de entrega (Bezerros/PE)";
   document.getElementById("taxa-valor").textContent = fmt(qtdTotal>0 ? taxa : 0);
-  document.getElementById("aviso-taxa").innerHTML = taxa===0
-    ? "🧪 <span>Item teste no carrinho: a <strong>taxa de entrega está isenta</strong> neste teste, então o Pix sai por exatamente <strong>R$ 0,01</strong>.</span>"
-    : "🚚 <span>Aviso: a taxa de entrega é de <strong>R$ 8,00</strong> para entregas em Bezerros/PE. Ela já entra somada no total do pedido.</span>";
+  document.getElementById("aviso-taxa").innerHTML = "🚚 <span>Aviso: a taxa de entrega é de <strong>R$ 8,00</strong> para entregas em Bezerros/PE. Ela já entra somada no total do pedido.</span>";
   document.getElementById("total").textContent = fmt(qtdTotal>0 ? total + taxa : 0);
   const selo = document.getElementById("selo-qtd");
   selo.hidden = qtdTotal===0;
@@ -680,7 +708,7 @@ function enviarPedidoWhatsApp(){
   });
   linhas.push("", `Subtotal: ${fmt(subtotal)}`);
   const taxaMsg = taxaAtual();
-  linhas.push(taxaMsg===0 ? "Taxa de entrega: isenta no item teste 🧪" : `Taxa de entrega: ${fmt(taxaMsg)}`);
+  linhas.push(`Taxa de entrega: ${fmt(taxaMsg)}`);
   linhas.push(`Total estimado: ${fmt(subtotal + taxaMsg)} (preços de referência, confirmar no pedido)`);
   linhas.push("", `Nome: ${nome}`);
   linhas.push("Entrega em Bezerros/PE:");
