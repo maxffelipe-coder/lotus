@@ -68,10 +68,43 @@
   .banner-fotos{margin-left:auto;display:flex;align-items:flex-end;gap:6px;position:relative;z-index:1}
   .banner-fotos img{width:150px;height:230px;object-fit:contain;filter:drop-shadow(0 18px 22px rgba(120,80,20,.35))}
   .banner-fotos img.menor{width:118px;height:185px}
+  .banner-promos{margin-left:auto;display:flex;align-items:stretch;justify-content:flex-end;gap:14px;position:relative;z-index:2}
+  .banner-promo-item{position:relative;width:190px;border:1px solid rgba(255,255,255,.9);border-radius:22px;
+    background:rgba(255,255,255,.92);color:var(--texto);padding:14px 14px 13px;text-align:center;
+    box-shadow:0 16px 30px rgba(120,80,20,.24);transition:transform .18s,box-shadow .18s}
+  .banner-promo-item:hover{transform:translateY(-3px);box-shadow:0 20px 36px rgba(120,80,20,.3)}
+  .banner-promo-item .etiqueta{position:absolute;top:10px;right:10px;z-index:2;background:#e63946;color:#fff;
+    border-radius:999px;padding:6px 10px;font-size:14px;font-weight:900;box-shadow:0 6px 14px rgba(230,57,70,.35);
+    transform:rotate(3deg)}
+  .banner-promo-item img,.banner-promo-item .foto-vazia{width:100%;height:148px;object-fit:contain;background:#fff;
+    border-radius:16px;padding:7px;display:block}
+  .banner-promo-item .foto-vazia{display:flex;align-items:center;justify-content:center;font-size:58px}
+  .banner-promo-item .marca{margin-top:10px;font-size:10.5px;font-weight:850;letter-spacing:1.6px;
+    text-transform:uppercase;color:var(--dourado-escuro)}
+  .banner-promo-item .nome{display:block;margin-top:3px;font-size:14.5px;line-height:1.3;font-weight:800;
+    min-height:38px}
+  .banner-promo-item .preco-antigo{display:block;margin-top:5px;color:var(--texto-suave);
+    font-size:13.5px;text-decoration:line-through}
+  .banner-promo-item .preco-promo{display:block;color:#c62828;font-size:24px;line-height:1.15;font-weight:900}
+  .banner-promo-item .timer{display:inline-flex;align-items:center;gap:5px;margin-top:9px;background:#43331a;
+    color:#fff;border-radius:999px;padding:7px 11px;font-size:12.5px;font-weight:850;font-variant-numeric:tabular-nums}
+  .banner-promos.um-item .banner-promo-item{width:230px}
+  .banner-promos.um-item .banner-promo-item img,.banner-promos.um-item .banner-promo-item .foto-vazia{height:178px}
+  @media(max-width:980px){
+    .banner-promo-item{width:165px}
+    .banner-promos.um-item .banner-promo-item{width:205px}
+  }
   @media(max-width:760px){
     .banner-interno{padding:28px 24px;min-height:0}
     .banner-fotos img{width:96px;height:150px}
     .banner-fotos img.menor{display:none}
+    .banner-interno.com-promo{flex-direction:column;align-items:stretch;padding:26px 20px}
+    .banner-interno.com-promo .banner-texto{max-width:none}
+    .banner-promos{margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:12px}
+    .banner-promo-item,.banner-promos.um-item .banner-promo-item{width:auto}
+    .banner-promo-item img,.banner-promo-item .foto-vazia,
+    .banner-promos.um-item .banner-promo-item img,.banner-promos.um-item .banner-promo-item .foto-vazia{height:128px}
+    .banner-promo-item .nome{min-height:0}
   }
 
   main{max-width:1180px;margin:0 auto;padding:28px 20px 40px}
@@ -263,18 +296,19 @@
 </header>
 
 <div class="banner" id="banner">
-  <div class="banner-interno">
+  <div class="banner-interno" id="banner-interno">
     <div class="banner-texto">
-      <div class="chapeu">Lótus Cosméticos</div>
-      <h2>Beleza que chega até você</h2>
-      <p>Perfumes, cuidados com a pele e maquiagem das suas marcas favoritas — monte o pedido aqui e finalize pelo WhatsApp.</p>
+      <div class="chapeu" id="banner-chapeu">Lótus Cosméticos</div>
+      <h2 id="banner-titulo">Beleza que chega até você</h2>
+      <p id="banner-descricao">Perfumes, cuidados com a pele e maquiagem das suas marcas favoritas — monte o pedido aqui e finalize pelo WhatsApp.</p>
       <span class="entrega">📍 Entregas apenas em Bezerros/PE</span>
     </div>
-    <div class="banner-fotos" aria-hidden="true">
+    <div class="banner-fotos" id="banner-fotos" aria-hidden="true">
       <img class="menor" src="produtos/boticario-lily.svg" alt="">
       <img src="produtos/natura-ilia-secreto.svg" alt="">
       <img class="menor" src="produtos/avon-far-away.svg" alt="">
     </div>
+    <div class="banner-promos oculto" id="banner-promos" aria-label="Produtos em promoção"></div>
   </div>
 </div>
 
@@ -520,10 +554,104 @@ function construirCards(){
     grade.appendChild(card);
   });
   atualizarFaixaPromos();
+  atualizarBannerPromos();
 }
 function produtosEmPromocao(){
   return todosProdutos().filter(p=>p.promoAtiva || p.desconto > 0);
 }
+
+// ===== Banner principal: troca os destaques pelos itens promocionais =====
+const BANNER_ORIGINAL = {
+  chapeu: "Lótus Cosméticos",
+  titulo: "Beleza que chega até você",
+  descricao: "Perfumes, cuidados com a pele e maquiagem das suas marcas favoritas — monte o pedido aqui e finalize pelo WhatsApp."
+};
+function percentualPromocao(p){
+  if(p.promoAtiva) return p.descontoPct || 0;
+  return Number(p.desconto) || 0;
+}
+function precoAntesPromocao(p){
+  return p.promoAtiva ? p.precoAntigo : p.precoBase;
+}
+function promocoesDoBanner(){
+  return produtosEmPromocao()
+    .sort((a,b)=>{
+      const fimA = a.promoAtiva && a.promoFim ? new Date(a.promoFim).getTime() : Infinity;
+      const fimB = b.promoAtiva && b.promoFim ? new Date(b.promoFim).getTime() : Infinity;
+      return (fimA - fimB) || (percentualPromocao(b) - percentualPromocao(a));
+    })
+    .slice(0,3);
+}
+function textoTempoRestante(fim, agora=Date.now()){
+  const restante = new Date(fim).getTime() - agora;
+  if(!Number.isFinite(restante) || restante <= 0) return "Promoção encerrada";
+  const totalSegundos = Math.ceil(restante/1000);
+  const dias = Math.floor(totalSegundos/86400);
+  const horas = Math.floor((totalSegundos%86400)/3600);
+  const minutos = Math.floor((totalSegundos%3600)/60);
+  const segundos = totalSegundos%60;
+  const relogio = [horas,minutos,segundos].map(n=>String(n).padStart(2,"0")).join(":");
+  return dias > 0 ? `Termina em ${dias}d ${relogio}` : `Termina em ${relogio}`;
+}
+function atualizarBannerPromos(){
+  const promos = promocoesDoBanner();
+  const interno = document.getElementById("banner-interno");
+  const fotos = document.getElementById("banner-fotos");
+  const area = document.getElementById("banner-promos");
+  if(!interno || !fotos || !area) return;
+
+  if(promos.length===0){
+    interno.classList.remove("com-promo");
+    document.getElementById("banner-chapeu").textContent = BANNER_ORIGINAL.chapeu;
+    document.getElementById("banner-titulo").textContent = BANNER_ORIGINAL.titulo;
+    document.getElementById("banner-descricao").textContent = BANNER_ORIGINAL.descricao;
+    fotos.classList.remove("oculto");
+    area.classList.add("oculto");
+    area.innerHTML = "";
+    return;
+  }
+
+  interno.classList.add("com-promo");
+  document.getElementById("banner-chapeu").textContent = "🔥 Promoções por tempo limitado";
+  document.getElementById("banner-titulo").textContent = promos.length===1
+    ? "Oferta especial pra você"
+    : "Ofertas especiais pra você";
+  document.getElementById("banner-descricao").textContent =
+    "Aproveite enquanto a promoção estiver ativa: toque no item em destaque para ver as ofertas e montar seu pedido pelo WhatsApp.";
+  fotos.classList.add("oculto");
+  area.classList.remove("oculto");
+  area.classList.toggle("um-item", promos.length===1);
+  area.innerHTML = promos.map(p=>{
+    const pct = percentualPromocao(p);
+    const etiqueta = pct > 0 ? `-${pct}%` : "🔥 PROMO";
+    const timer = p.promoAtiva && p.promoFim
+      ? `<span class="timer" data-promo-fim="${escapar(p.promoFim)}">⏳ ${textoTempoRestante(p.promoFim)}</span>`
+      : `<span class="timer">⏳ Por tempo limitado</span>`;
+    return `<button type="button" class="banner-promo-item" data-banner-promo="${escapar(p.id)}"
+      aria-label="Ver promoção: ${escapar(p.nome)}, ${pct > 0 ? pct + "% de desconto" : "preço promocional"}">
+      <span class="etiqueta">${etiqueta}</span>
+      ${p.img ? `<img src="${escapar(p.img)}" alt="${escapar(p.nome)} — ${escapar(p.marca)}">`
+              : `<span class="foto-vazia" aria-hidden="true">${escapar(p.icone || "🪷")}</span>`}
+      <span class="marca">${escapar(p.marca)}</span>
+      <span class="nome">${escapar(p.nome)}</span>
+      <span class="preco-antigo">${fmt(precoAntesPromocao(p))}</span>
+      <span class="preco-promo">${fmt(precoFinal(p))}</span>
+      ${timer}
+    </button>`;
+  }).join("");
+  area.querySelectorAll("[data-banner-promo]").forEach(botao=>
+    botao.addEventListener("click",()=>abrirAba("promocoes")));
+}
+function atualizarTimersBanner(){
+  let venceu = false;
+  document.querySelectorAll("[data-promo-fim]").forEach(el=>{
+    const fim = el.dataset.promoFim;
+    if(new Date(fim).getTime() <= Date.now()) venceu = true;
+    else el.textContent = "⏳ " + textoTempoRestante(fim);
+  });
+  if(venceu) revalidarPrecos();
+}
+setInterval(atualizarTimersBanner, 1000);
 function atualizarFaixaPromos(){
   const promos = produtosEmPromocao();
   const conta = document.getElementById("conta-promo");
@@ -737,9 +865,9 @@ document.getElementById("pix-ja-paguei").addEventListener("click", enviarPedidoW
 
 // Promoção vencida volta sozinha ao preço normal; alterações do ADM em outra
 // aba deste mesmo aparelho aparecem aqui sem precisar recarregar.
-let assinaturaPromos = JSON.stringify(todosProdutos().map(p=>[p.id,p.promoAtiva,p.precoVigente]));
+let assinaturaPromos = JSON.stringify(todosProdutos().map(p=>[p.id,p.promoAtiva,p.precoVigente,p.promoFim,p.desconto]));
 function revalidarPrecos(){
-  const nova = JSON.stringify(todosProdutos().map(p=>[p.id,p.promoAtiva,p.precoVigente]));
+  const nova = JSON.stringify(todosProdutos().map(p=>[p.id,p.promoAtiva,p.precoVigente,p.promoFim,p.desconto]));
   if(nova !== assinaturaPromos){
     assinaturaPromos = nova;
     construirCards();
