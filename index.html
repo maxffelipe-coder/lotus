@@ -10,7 +10,7 @@
 <style>
   :root{
     --fundo:#fdf8f1; --creme:#f7ecd9; --bege:#f3e2c7; --dourado:#c98a2d; --dourado-escuro:#a96f1c;
-    --laranja:#e87722; --texto:#3a332a; --texto-suave:#857a6a; --borda:#eadfc9;
+    --laranja:#c75b12; --laranja-vivo:#e87722; --texto:#3a332a; --texto-suave:#6f6353; --borda:#eadfc9;
     --verde:#1faa55; --verde-escuro:#15803d;
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -27,7 +27,7 @@
   .barra-topo strong{color:var(--laranja)}
 
   /* ===== Cabeçalho ===== */
-  header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);
+  header{position:sticky;top:0;z-index:40;background:#fffdf8;
     border-bottom:1px solid var(--borda)}
   .cabecalho{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:22px}
   .logo-loja{display:flex;align-items:center;text-decoration:none;flex-shrink:0}
@@ -35,6 +35,7 @@
   .busca{flex:1;display:flex;align-items:center;background:#f4efe6;border:1px solid var(--borda);
     border-radius:999px;padding:5px 5px 5px 20px;max-width:560px;margin:0 auto}
   .busca input{flex:1;border:0;background:transparent;font-size:16px;color:var(--texto);min-width:0}
+  .busca:focus-within{outline:3px solid var(--dourado);outline-offset:2px}
   .busca input:focus{outline:none}
   .busca button{background:var(--laranja);color:#fff;border:0;border-radius:999px;width:44px;height:44px;
     font-size:19px;flex-shrink:0}
@@ -116,12 +117,12 @@
   .sem-resultado{color:var(--texto-suave);text-align:center;padding:34px 0;font-size:16px;line-height:1.6}
 
   .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:18px}
-  .card{background:#fff;border:1px solid var(--borda);border-radius:20px;padding:18px 16px 16px;
+  .card{content-visibility:auto;contain-intrinsic-size:auto 380px;background:#fff;border:1px solid var(--borda);border-radius:20px;padding:18px 16px 16px;
     display:flex;flex-direction:column;gap:6px;text-align:center;
     box-shadow:0 3px 12px rgba(150,115,55,.08);transition:transform .18s,box-shadow .18s}
-  .card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(150,115,55,.16)}
+  @media(hover:hover){.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(150,115,55,.16)}}
   .card .foto{width:100%;height:195px;object-fit:contain;background:#fff;border-radius:14px;padding:8px}
-  .card .marca{font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:var(--dourado)}
+  .card .marca{font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:#8a5a12}
   .card h4{font-size:15.5px;line-height:1.35;flex:1;font-weight:650}
   .card .preco{font-size:21px;font-weight:850;color:var(--texto)}
   .card .ref{font-size:11px;color:var(--texto-suave)}
@@ -129,6 +130,8 @@
     padding:12px;font-size:15px;font-weight:750}
   .card button:hover{filter:brightness(1.07)}
   .card button:active{transform:scale(.98)}
+  .card button.adicionado{background:var(--verde-escuro)}
+  .card button{min-height:48px}
 
   /* ===== Pedido ===== */
   section.pedido{background:#fff;border:1px solid var(--borda);border-radius:22px;padding:26px 24px;
@@ -138,11 +141,11 @@
   .confirmacao-envio{background:#eefaf2;border:1.5px solid #a8dfba;color:#17663a;border-radius:16px;
     padding:15px 16px;margin:0 0 16px;font-size:15px;font-weight:700;line-height:1.55}
   #itens-carrinho{list-style:none;margin-bottom:12px}
-  #itens-carrinho li{display:flex;justify-content:space-between;align-items:center;gap:10px;
+  #itens-carrinho li{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
     padding:11px 0;border-bottom:1px dashed var(--borda);font-size:15px}
   #itens-carrinho small{color:var(--texto-suave)}
   .qtd{display:inline-flex;align-items:center;gap:9px}
-  .qtd button{width:30px;height:30px;border-radius:999px;border:1px solid var(--dourado);
+  .qtd button{width:44px;height:44px;flex-shrink:0;border-radius:999px;border:1px solid var(--dourado);
     background:#fff;color:var(--dourado-escuro);font-size:17px;font-weight:800}
   .vazio{color:var(--texto-suave);text-align:center;padding:18px 0;line-height:1.55}
   .resumo-valores{border:1px solid var(--borda);background:var(--fundo);border-radius:16px;padding:14px 16px;margin:12px 0 6px}
@@ -165,7 +168,7 @@
   label{display:block;font-size:14px;font-weight:700;margin:14px 0 6px}
   input[type=text]{width:100%;padding:13px 16px;border:1.5px solid var(--borda);border-radius:14px;
     font-size:16px;background:#fff;color:var(--texto);font-family:inherit}
-  input::placeholder{color:#b3a68f}
+  input::placeholder{color:#8a7a5f}
   .enviar{display:block;width:100%;margin-top:22px;border:0;border-radius:999px;padding:17px;
     background:linear-gradient(90deg,var(--verde),var(--verde-escuro));color:#fff;
     font-size:18px;font-weight:850;box-shadow:0 10px 24px rgba(31,170,85,.28)}
@@ -180,6 +183,9 @@
   .pix-box .pix-recebedor{font-size:14.5px;color:var(--texto-suave);margin-bottom:14px}
   #pix-qr{display:flex;justify-content:center;margin:0 auto 14px}
   #pix-qr canvas{border:1px solid var(--borda);border-radius:12px;background:#fff;max-width:100%}
+  .pix-conteudo-flex{display:flex;flex-direction:column}
+  @media(max-width:760px){.pix-ordem-copia{order:1}.pix-ordem-qr{order:2}.pix-ordem-passos{order:3}}
+  .pix-pendencias{background:#fff4e0;border:1px solid #f0d9a8;color:#8a5d10;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:750;margin:0 0 12px;line-height:1.45}
   .pix-box textarea{width:100%;padding:12px 14px;border:1.5px solid var(--borda);border-radius:14px;
     font-size:12.5px;font-family:monospace;background:#fff;color:var(--texto);resize:none;word-break:break-all}
   .pix-copiar{display:block;width:100%;margin-top:12px;border:0;border-radius:999px;padding:15px;
@@ -327,19 +333,90 @@
   .adm-codigo-botoes button{flex:1;border:0;border-radius:999px;padding:13px;font-size:15px;font-weight:800;cursor:pointer}
   .adm-codigo-botoes .entrar{background:var(--laranja);color:#fff}
   .adm-codigo-botoes .cancelar{background:var(--creme);color:var(--dourado-escuro);border:1px solid var(--borda)}
+
+  /* ===== Otimizacao: toast, barra do pedido, ADM moderno ===== */
+  .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,20px);
+    background:#2e1065;color:#fff;border-radius:999px;padding:13px 20px;font-size:15px;font-weight:800;
+    box-shadow:0 14px 34px rgba(46,16,101,.35);z-index:80;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center}
+  .toast.mostrar{opacity:1;transform:translate(-50%,0)}
+  .barra-pedido{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:45;
+    border:0;border-radius:999px;padding:16px 20px;background:linear-gradient(90deg,var(--verde),var(--verde-escuro));
+    color:#fff;font-size:16.5px;font-weight:850;box-shadow:0 14px 30px rgba(21,128,61,.35)}
+  body.com-barra-pedido{padding-bottom:86px}
+  .selo.pulsar{animation:pulsar .45s ease}
+  @keyframes pulsar{40%{transform:scale(1.45)}}
+  #vitrine,#pedido,#admin,#afiliados{scroll-margin-top:190px}
+  .categorias{mask-image:linear-gradient(90deg,#000 92%,transparent)}
+  section.admin{background:#fff;border:1px solid var(--borda);border-radius:22px;padding:24px 20px;
+    box-shadow:0 4px 16px rgba(150,115,55,.1);max-width:860px;margin:0 auto}
+  section.admin h3{font-size:23px;font-weight:850;margin-bottom:6px}
+  section.admin .sub{color:var(--texto-suave);font-size:14.5px;line-height:1.55;margin-bottom:12px}
+  .aviso-admin{background:#f5efff;border:1.5px solid #d9c8f5;color:#4c2a85;border-radius:14px;
+    padding:12px 14px;font-size:14px;line-height:1.55;margin:10px 0}
+  .grade-campos{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+  @media(max-width:560px){.grade-campos{grid-template-columns:1fr}}
+  section.admin select,section.admin input[type=number],section.admin input[type=file],
+  section.admin input[type=search]{width:100%;padding:13px 16px;border:1.5px solid var(--borda);
+    border-radius:14px;font-size:16px;background:#fff;color:var(--texto);font-family:inherit;min-height:50px}
+  .botoes-admin{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .botoes-admin button,.botoes-admin .botao{flex:1;min-width:180px;border:0;border-radius:999px;padding:15px 18px;
+    font-size:15.5px;font-weight:850;cursor:pointer;text-align:center;display:inline-flex;align-items:center;justify-content:center;min-height:52px}
+  .btn-salvar{background:linear-gradient(90deg,var(--laranja-vivo),var(--laranja));color:#fff}
+  .btn-claro{background:var(--creme);color:var(--dourado-escuro);border:1.5px solid var(--borda) !important}
+  .lista-admin{list-style:none;margin:8px 0}
+  .lista-admin li{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px dashed var(--borda)}
+  .lista-admin img,.lista-admin .mini-vazia{width:54px;height:54px;object-fit:contain;border-radius:12px;
+    background:var(--creme);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:26px}
+  .lista-admin .info{flex:1;min-width:0;font-size:14.5px;line-height:1.45}
+  .lista-admin .acoes{display:flex;gap:7px;flex-shrink:0}
+  .lista-admin .acoes button{border:1.5px solid var(--borda);background:#fff;border-radius:999px;
+    padding:10px 14px;font-size:13.5px;font-weight:800;min-height:44px;cursor:pointer}
+  .lista-admin .excluir{color:#c62828;border-color:#efb3b3}
+  .adm-nav{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
+  .adm-nav::-webkit-scrollbar{display:none}
+  .adm-nav button{flex-shrink:0;border:1.5px solid #d9c8f5;background:#f5efff;color:#4c2a85;border-radius:999px;
+    padding:11px 16px;font-size:14.5px;font-weight:850;min-height:46px;cursor:pointer}
+  .adm-dashboard{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin:12px 0}
+  .adm-cartao{border:1.5px solid var(--borda);background:#fffdf8;border-radius:16px;padding:13px 10px;text-align:center;cursor:pointer;color:var(--texto)}
+  .adm-cartao strong{display:block;font-size:24px;font-weight:900}
+  .adm-cartao span{font-size:12.5px;font-weight:800;color:var(--texto-suave);line-height:1.3;display:block;margin-top:2px}
+  .adm-cartao.alerta{border-color:#fecdd3;background:#fff1f2}
+  .preco-filtros{display:flex;gap:8px;overflow-x:auto;padding:8px 2px;scrollbar-width:none}
+  .preco-filtros::-webkit-scrollbar{display:none}
+  .preco-filtros button{flex-shrink:0;border:1.5px solid var(--borda);background:#fff;border-radius:999px;
+    padding:10px 15px;font-size:14px;font-weight:800;min-height:44px;cursor:pointer;color:var(--texto)}
+  .preco-filtros button.ativo{background:#2e1065;border-color:#2e1065;color:#fff}
+  .atalhos-editor{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
+  .atalhos-editor button{border:1.5px solid #fda4af;background:#fff1f2;color:#9f1239;border-radius:999px;
+    padding:9px 13px;font-size:13.5px;font-weight:850;min-height:42px;cursor:pointer}
+  .previa-editor{background:#eefaf2;border:1.5px solid #a8dfba;color:#17663a;border-radius:12px;
+    padding:10px 12px;font-size:14px;font-weight:750;line-height:1.5;margin:10px 0}
+  .estoque-rapido{display:flex;gap:8px;align-items:center;margin-top:6px}
+  .estoque-rapido button{width:44px;height:44px;border-radius:999px;border:1.5px solid var(--dourado);
+    background:#fff;color:var(--dourado-escuro);font-size:19px;font-weight:900;cursor:pointer}
+  .foto-previa-adm{max-width:130px;max-height:130px;object-fit:contain;border-radius:14px;border:1px solid var(--borda);margin-top:8px;background:#fff}
+  @media(max-width:760px){
+    .cabecalho{padding:9px 14px;gap:9px}
+    .logo-loja img{height:38px;max-width:160px}
+    .categorias{padding:8px 14px 10px}
+    .categorias button{padding:9px 16px;min-height:44px}
+    .acao-topo{padding:6px;min-height:44px;min-width:44px}
+    #vitrine,#pedido,#admin,#afiliados{scroll-margin-top:168px}
+  }
 </style>
 </head>
 <body>
 
+<h1 class="so-leitor">Lótus Cosméticos — Bezerros/PE</h1>
 <div class="barra-topo">🪷 <strong>Lótus Cosméticos</strong> — Natura, O Boticário, Avon e Eudora com entrega em Bezerros/PE</div>
 
 <header>
   <div class="cabecalho">
     <a class="logo-loja" href="#" id="logo-inicio" aria-label="Lótus Cosméticos — início">
-      <img src="logo-lotus-horizontal.svg" alt="Lótus Cosméticos">
+      <img src="logo-lotus-horizontal-otimizada.svg" alt="Lótus Cosméticos" width="770" height="180" fetchpriority="high">
     </a>
     <form class="busca" id="form-busca" role="search">
-      <input id="busca" type="search" placeholder="o que está buscando hoje?" aria-label="Buscar produtos">
+      <input id="busca" type="search" placeholder="Busque por nome ou marca — ex.: Kaiak" aria-label="Buscar produtos">
       <button type="submit" aria-label="Buscar">🔍</button>
     </form>
     <div class="acoes-topo">
@@ -353,14 +430,14 @@
     </div>
   </div>
   <nav class="categorias" aria-label="Categorias da loja">
-    <button type="button" class="ativo" data-aba="inicio">Início</button>
-    <button type="button" data-aba="Natura">Natura</button>
-    <button type="button" data-aba="O Boticário">O Boticário</button>
-    <button type="button" data-aba="Avon">Avon</button>
-    <button type="button" data-aba="Eudora">Eudora</button>
-    <button type="button" data-aba="promocoes">🔥 Promoções<span class="conta-promo" id="conta-promo" hidden>0</span></button>
-    <button type="button" data-aba="pedido">Meu Pedido</button>
-    <button type="button" data-aba="afiliados">🔒 Afiliados</button>
+    <button type="button" class="ativo" data-aba="inicio" aria-pressed="true">Início</button>
+    <button type="button" data-aba="Natura" aria-pressed="false">Natura</button>
+    <button type="button" data-aba="O Boticário" aria-pressed="false">O Boticário</button>
+    <button type="button" data-aba="Avon" aria-pressed="false">Avon</button>
+    <button type="button" data-aba="Eudora" aria-pressed="false">Eudora</button>
+    <button type="button" data-aba="promocoes" aria-pressed="false">🔥 Promoções<span class="conta-promo" id="conta-promo" hidden>0</span></button>
+    <button type="button" data-aba="pedido" aria-pressed="false">Meu Pedido</button>
+    <button type="button" data-aba="afiliados" aria-pressed="false">🔒 Afiliados</button>
   </nav>
 </header>
 
@@ -384,7 +461,7 @@
       <button type="button" id="ver-promos">Ver promoções</button>
     </div>
     <div class="grade" id="grade"></div>
-    <p class="sem-resultado oculto" id="sem-resultado">Nenhum produto encontrado para essa busca. 🙂<br>Tente outro nome ou escolha uma marca acima.</p>
+    <p class="sem-resultado oculto" id="sem-resultado"></p>
   </section>
 
   <section class="pedido oculto" id="pedido">
@@ -392,7 +469,7 @@
     <p class="sub">Confira os itens, preencha seus dados e envie. O pedido chega prontinho no WhatsApp da loja.</p>
     <div class="confirmacao-envio" id="confirmacao-envio" role="status" aria-live="polite" hidden></div>
     <ul id="itens-carrinho"></ul>
-    <p class="vazio" id="carrinho-vazio">Seu carrinho está vazio.<br>Escolha uma marca acima e toque em “Adicionar” nos produtos que você quer. 🙂</p>
+    <p class="vazio" id="carrinho-vazio">Seu carrinho está vazio.<br>Escolha uma marca acima e toque em “Adicionar” nos produtos que você quer. 🙂<br><br><button type="button" class="btn-claro" id="ver-produtos-vazio" style="border-radius:999px;padding:12px 22px;font-weight:850;cursor:pointer">Ver produtos</button></p>
     <div class="resumo-valores" id="resumo-valores" hidden>
       <div class="linha"><span>Subtotal dos produtos</span><strong id="subtotal">R$ 0,00</strong></div>
       <div class="linha"><span id="taxa-rotulo">Taxa de entrega (Bezerros/PE)</span><strong id="taxa-valor">R$ 8,00</strong></div>
@@ -400,38 +477,38 @@
     </div>
     <p class="aviso-taxa" id="aviso-taxa">🚚 Aviso: a taxa de entrega é de <strong>R$ 8,00</strong> para entregas em Bezerros/PE. Ela já entra somada no total do pedido.</p>
 
-    <label for="nome">Seu nome</label>
+    <label for="nome">Seu nome *</label>
     <input id="nome" type="text" placeholder="Ex.: Maria Silva" autocomplete="name">
 
     <div class="campos-endereco">
       <div>
-        <label for="bairro">Bairro</label>
+        <label for="bairro">Bairro *</label>
         <input id="bairro" type="text" placeholder="Ex.: Centro" autocomplete="address-level3">
       </div>
       <div>
-        <label for="rua">Nome da rua</label>
+        <label for="rua">Nome da rua *</label>
         <input id="rua" type="text" placeholder="Ex.: Rua das Flores" autocomplete="street-address">
       </div>
       <div>
-        <label for="numero">Nº da casa</label>
+        <label for="numero">Nº da casa *</label>
         <input id="numero" type="text" inputmode="numeric" placeholder="Ex.: 123">
       </div>
       <div>
-        <label for="referencia">Ponto de referência</label>
+        <label for="referencia">Ponto de referência (opcional)</label>
         <input id="referencia" type="text" placeholder="Ex.: perto da praça">
       </div>
     </div>
 
-    <label>Forma de pagamento</label>
-    <div class="pagamentos" id="pagamentos" role="radiogroup" aria-label="Forma de pagamento">
+    <label id="rotulo-pagamento">Forma de pagamento</label>
+    <div class="pagamentos" id="pagamentos" role="radiogroup" aria-labelledby="rotulo-pagamento">
       <button type="button" role="radio" aria-checked="false" data-pagamento="Dinheiro na entrega">
-        <span class="simbolo">💵</span>Dinheiro
+        <span class="simbolo">💵</span>Dinheiro na entrega
       </button>
       <button type="button" role="radio" aria-checked="true" data-pagamento="Pix" class="selecionado">
         <span class="simbolo"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="9" width="14" height="14" rx="2.5" transform="rotate(45 16 16)" fill="none" stroke="#32bcad" stroke-width="2.6"/><rect x="12.6" y="12.6" width="6.8" height="6.8" rx="1.4" transform="rotate(45 16 16)" fill="#32bcad"/></svg></span>Pix
       </button>
       <button type="button" role="radio" aria-checked="false" data-pagamento="Cartão na entrega">
-        <span class="simbolo">💳</span>Cartão
+        <span class="simbolo">💳</span>Cartão na entrega
       </button>
     </div>
 
@@ -441,16 +518,18 @@
       <p class="pix-sub">Pague pelo QR Code ou pelo código copia e cola, já com o valor total do pedido.</p>
       <p class="pix-sub" id="pix-vazio">Adicione produtos ao carrinho para gerar o código Pix com o valor do pedido. 🙂</p>
       <div id="pix-conteudo" hidden>
-        <div id="pix-qr"></div>
+        <p class="pix-pendencias" id="pix-pendencias" hidden></p>
+        <div class="pix-conteudo-flex">
+        <div class="pix-ordem-qr"><div id="pix-qr"></div><p class="pix-sub">QR Code: use se estiver pagando de outro aparelho. Neste celular, copie o código abaixo.</p></div>
         <div class="pix-valor" id="pix-valor">R$ 0,00</div>
-        <div class="pix-recebedor">Recebedor: <strong>Max Felipe da Silva</strong> • Mercado Pago</div>
-        <textarea id="pix-codigo" rows="3" readonly aria-label="Código Pix copia e cola"></textarea>
-        <button class="pix-copiar" id="pix-copiar" type="button">📋 Copiar código Pix</button>
-        <ol class="pix-passos">
+        <div class="pix-recebedor">Confira no seu banco: o recebedor aparece como <strong>Max Felipe da Silva</strong> (Mercado Pago). Se mudar os itens, o código muda — copie de novo.</div>
+        <div class="pix-ordem-copia"><textarea id="pix-codigo" rows="3" readonly aria-label="Código Pix copia e cola"></textarea>
+        <button class="pix-copiar" id="pix-copiar" type="button">📋 Copiar código Pix</button></div>
+        <div class="pix-ordem-passos"><ol class="pix-passos">
           <li><strong>Pague o Pix</strong> pelo QR Code ou pelo código copia e cola.</li>
           <li>Toque no <strong>botão verde</strong> abaixo.</li>
           <li>No WhatsApp, <strong>envie a mensagem do pedido</strong> (já vai pronta) e <strong>anexe o comprovante</strong> na conversa (ícone 📎 ou galeria).</li>
-        </ol>
+        </ol></div></div>
         <button class="pix-ja-paguei" id="pix-ja-paguei" type="button">✅ Já paguei — enviar pedido e comprovante no WhatsApp</button>
         <p class="pix-nota">O site não recebe confirmação automática do banco — é o comprovante no WhatsApp que confirma o seu pagamento para a loja. 🪷</p>
       </div>
@@ -465,18 +544,26 @@
     <h3>Em breve ✨</h3>
     <p>Estamos preparando o programa de afiliados da <strong>Lótus Cosméticos</strong>: em uma futura atualização, você poderá revender os produtos da loja com um código próprio e ganhar comissão pelas suas indicações.</p>
     <p>Por enquanto, essa área está fechada. Fique de olho — quando abrir, avisamos por aqui! 🪷</p>
-    <div class="flor"><img src="logo-lotus-horizontal.svg" alt="Lótus Cosméticos"></div>
+    <div class="flor"><img src="logo-lotus-horizontal-otimizada.svg" alt="Lótus Cosméticos" loading="lazy" decoding="async"></div>
   </section>
   <section class="admin oculto" id="admin">
     <div class="faixa-adm">🔐 Modo administrador <span>área escondida da loja — a cliente não vê isto</span></div>
     <h3>Administrador da loja</h3>
     <p class="sub">Cadastre aqui o material que você tem em estoque. Ele entra na vitrine da página, na marca correspondente, com preço, desconto e quantidade.</p>
     <p class="aviso-admin">🔐 <strong>Esta área é escondida e protegida por código.</strong> O código é pedido <strong>sempre</strong> ao abrir o administrador — inclusive depois de atualizar a página ou voltar para a loja. Não compartilhe o código nem o jeito de abrir com as clientes — para elas, existe só a loja.</p>
+    <nav class="adm-nav" aria-label="Atalhos do administrador">
+      <button type="button" data-adm-ir="adm-resumo">📊 Resumo</button>
+      <button type="button" data-adm-ir="adm-precos">💲 Preços e estoque</button>
+      <button type="button" data-adm-ir="adm-cadastro">➕ Cadastrar</button>
+      <button type="button" data-adm-ir="adm-backup">⬇️ Exportar</button>
+    </nav>
+    <div id="adm-resumo"><div class="adm-dashboard" id="adm-dashboard"></div></div>
     <div class="acoes-adm-topo">
       <button type="button" class="btn-sair-adm" id="adm-voltar-loja">🔒 Sair e voltar para a loja (trancar)</button>
     </div>
     <p class="aviso-admin">📱 <strong>Importante:</strong> os produtos cadastrados ficam salvos <strong>neste aparelho</strong> e aparecem na loja aqui mesmo. Para aparecerem para <strong>todas as clientes</strong>, toque em <strong>“Exportar produtos”</strong> e envie o arquivo baixado para publicar no site.</p>
 
+    <h3 id="adm-cadastro" style="margin-top:26px;font-size:20px">➕ Cadastrar material</h3>
     <form id="form-admin">
       <label for="adm-nome">Nome do material *</label>
       <input id="adm-nome" type="text" placeholder="Ex.: Kaiak Aventura Feminino" required>
@@ -497,7 +584,7 @@
         </div>
         <div>
           <label for="adm-ml">ML (tamanho)</label>
-          <input id="adm-ml" type="text" inputmode="decimal" placeholder="Ex.: 100ml">
+          <input id="adm-ml" type="text" placeholder="Ex.: 100ml">
         </div>
         <div>
           <label for="adm-peso">Peso</label>
@@ -505,15 +592,16 @@
         </div>
         <div>
           <label for="adm-estoque">Quantidade em estoque *</label>
-          <input id="adm-estoque" type="number" min="0" step="1" inputmode="numeric" value="1" required>
+          <input id="adm-estoque" type="number" min="0" step="1" inputmode="numeric" value="5" required>
         </div>
         <div>
-          <label for="adm-desconto">Desconto (%)</label>
+          <label for="adm-desconto">Desconto (%) — permanente, sem prazo</label>
           <input id="adm-desconto" type="text" inputmode="decimal" autocomplete="off" value="0" placeholder="0 = sem desconto">
         </div>
       </div>
       <label for="adm-foto">Foto do produto (opcional)</label>
       <input id="adm-foto" type="file" accept="image/*">
+      <div id="adm-foto-previa"></div>
       <div class="botoes-admin">
         <button type="submit" class="btn-salvar" id="adm-salvar">Adicionar produto à página</button>
         <button type="button" class="btn-claro oculto" id="adm-cancelar">Cancelar edição</button>
@@ -521,18 +609,19 @@
     </form>
 
 
-    <h3 style="margin-top:34px;font-size:20px">💲 Edição de preços, promoções e estoque</h3>
+    <h3 id="adm-precos" style="margin-top:34px;font-size:20px">💲 Edição de preços, promoções e estoque</h3>
     <p class="sub">Altere o preço, a <strong>quantidade em estoque</strong> ou coloque qualquer material em <strong>promoção por tempo limitado</strong>. Cada material do catálogo começa com <strong>5 unidades em estoque</strong>, e a cliente vê essa quantidade no card. Ao salvar, a alteração <strong>reflete na loja imediatamente neste aparelho</strong> — promoção vencida volta sozinha ao preço normal.</p>
     <p class="aviso-admin">📱 <strong>Importante:</strong> como o site ainda não tem banco de dados online, as alterações de preço e de estoque aparecem na loja <strong>neste mesmo aparelho</strong>. Para <strong>todas as clientes</strong> receberem a alteração, toque em <strong>“Exportar produtos”</strong> (o arquivo já leva os preços e o estoque junto) e envie para publicar no site.</p>
     <div id="resumo-promos-adm"></div>
     <p class="preco-passos">1️⃣ Escolha a marca &nbsp;→&nbsp; 2️⃣ ache o item &nbsp;→&nbsp; 3️⃣ toque nele e coloque o valor e o estoque</p>
     <div class="preco-marcas" id="preco-marcas" role="group" aria-label="Escolher a marca"></div>
     <label for="preco-busca">🔎 Buscar o item pelo nome</label>
-    <input id="preco-busca" type="text" placeholder="Ex.: Kaiak, Malbec, Renew...">
+    <input id="preco-busca" type="search" placeholder="Ex.: Kaiak, Malbec, Renew...">
+    <div class="preco-filtros" id="preco-filtros" role="group" aria-label="Filtros rápidos"></div>
     <div id="lista-precos"></div>
     <div id="painel-preco"></div>
 
-    <h3 style="margin-top:30px;font-size:20px">Produtos cadastrados por você</h3>
+    <h3 id="adm-backup" style="margin-top:30px;font-size:20px">Produtos cadastrados por você</h3>
     <p class="sub" id="adm-vazio">Nenhum produto cadastrado ainda neste aparelho.</p>
     <ul class="lista-admin" id="lista-admin"></ul>
 
@@ -566,6 +655,9 @@
   </div>
 </div>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="so-leitor" id="anuncio" aria-live="polite"></div>
+<button type="button" class="barra-pedido oculto" id="barra-pedido"></button>
 <footer>
   Lótus Cosméticos — Bezerros/PE<br>
   Preços de referência: confirme o valor final no pedido pelo WhatsApp.
@@ -583,95 +675,95 @@ try{ sessionStorage.removeItem("lotus-adm-liberado"); }catch(e){}
 // Preços aproximados de referência (podem variar por ciclo/promoção).
 const PRODUTOS = [
   // Natura
-  {marca:"Natura", nome:"Kaiak Feminino 100ml", preco:170, icone:"🌊", img:"produtos/natura-kaiak-feminino.svg"},
-  {marca:"Natura", nome:"Essencial Exclusivo Masculino 100ml", preco:230, icone:"🖤", img:"produtos/natura-essencial-exclusivo-masculino.svg"},
-  {marca:"Natura", nome:"Ekos Castanha Hidratante Corporal 400ml", preco:75, icone:"🌰", img:"produtos/natura-ekos-castanha.svg"},
-  {marca:"Natura", nome:"Tododia Ameixa e Flor de Baunilha Hidratante 400ml", preco:70, icone:"🍇", img:"produtos/natura-tododia-ameixa-baunilha.svg"},
-  {marca:"Natura", nome:"Luna Desodorante Colônia 75ml", preco:165, icone:"🌙", img:"produtos/natura-luna.svg"},
-  {marca:"Natura", nome:"Homem Essence 100ml", preco:200, icone:"🌿", img:"produtos/natura-homem-essence.svg"},
-  {marca:"Natura", nome:"Kaiak Masculino 100ml", preco:170, icone:"🌊", img:"produtos/natura-kaiak-masculino.svg"},
-  {marca:"Natura", nome:"Ilía Secreto Eau de Parfum 50ml", preco:190, icone:"🌺", img:"produtos/natura-ilia-secreto.svg"},
-  {marca:"Natura", nome:"Ekos Maracujá Hidratante Corporal 400ml", preco:75, icone:"💛", img:"produtos/natura-ekos-maracuja.svg"},
-  {marca:"Natura", nome:"Séve Óleo Corporal Amêndoas Doces 200ml", preco:95, icone:"✨", img:"produtos/natura-seve-amendoas.svg"},
-  {marca:"Natura", nome:"Chronos Fluido Multiprotetor FPS 50 50ml", preco:115, icone:"☀️", img:"produtos/natura-chronos-fluido-fps50.svg"},
+  {id:"base-0", marca:"Natura", nome:"Kaiak Feminino 100ml", preco:170, icone:"🌊", img:"produtos/natura-kaiak-feminino.svg"},
+  {id:"base-1", marca:"Natura", nome:"Essencial Exclusivo Masculino 100ml", preco:230, icone:"🖤", img:"produtos/natura-essencial-exclusivo-masculino.svg"},
+  {id:"base-2", marca:"Natura", nome:"Ekos Castanha Hidratante Corporal 400ml", preco:75, icone:"🌰", img:"produtos/natura-ekos-castanha.svg"},
+  {id:"base-3", marca:"Natura", nome:"Tododia Ameixa e Flor de Baunilha Hidratante 400ml", preco:70, icone:"🍇", img:"produtos/natura-tododia-ameixa-baunilha.svg"},
+  {id:"base-4", marca:"Natura", nome:"Luna Desodorante Colônia 75ml", preco:165, icone:"🌙", img:"produtos/natura-luna.svg"},
+  {id:"base-5", marca:"Natura", nome:"Homem Essence 100ml", preco:200, icone:"🌿", img:"produtos/natura-homem-essence.svg"},
+  {id:"base-6", marca:"Natura", nome:"Kaiak Masculino 100ml", preco:170, icone:"🌊", img:"produtos/natura-kaiak-masculino.svg"},
+  {id:"base-7", marca:"Natura", nome:"Ilía Secreto Eau de Parfum 50ml", preco:190, icone:"🌺", img:"produtos/natura-ilia-secreto.svg"},
+  {id:"base-8", marca:"Natura", nome:"Ekos Maracujá Hidratante Corporal 400ml", preco:75, icone:"💛", img:"produtos/natura-ekos-maracuja.svg"},
+  {id:"base-9", marca:"Natura", nome:"Séve Óleo Corporal Amêndoas Doces 200ml", preco:95, icone:"✨", img:"produtos/natura-seve-amendoas.svg"},
+  {id:"base-10", marca:"Natura", nome:"Chronos Fluido Multiprotetor FPS 50 50ml", preco:115, icone:"☀️", img:"produtos/natura-chronos-fluido-fps50.svg"},
   // O Boticário
-  {marca:"O Boticário", nome:"Malbec Desodorante Colônia 100ml", preco:200, icone:"🍷", img:"produtos/boticario-malbec.svg"},
-  {marca:"O Boticário", nome:"Floratta Red 75ml", preco:165, icone:"🌹", img:"produtos/boticario-floratta-red.svg"},
-  {marca:"O Boticário", nome:"Egeo Dolce 90ml", preco:150, icone:"🍬", img:"produtos/boticario-egeo-dolce.svg"},
-  {marca:"O Boticário", nome:"Nativa SPA Ameixa Hidratante 400ml", preco:80, icone:"💜", img:"produtos/boticario-nativa-spa-ameixa.svg"},
-  {marca:"O Boticário", nome:"Lily Eau de Parfum 75ml", preco:290, icone:"🤍", img:"produtos/boticario-lily.svg"},
-  {marca:"O Boticário", nome:"Zaad Eau de Parfum 95ml", preco:300, icone:"🧭", img:"produtos/boticario-zaad.svg"},
-  {marca:"O Boticário", nome:"Coffee Woman Seduction 100ml", preco:210, icone:"☕", img:"produtos/boticario-coffee-woman-seduction.svg"},
-  {marca:"O Boticário", nome:"Floratta Blue 75ml", preco:165, icone:"💙", img:"produtos/boticario-floratta-blue.svg"},
-  {marca:"O Boticário", nome:"Quasar Classic 100ml", preco:175, icone:"🧊", img:"produtos/boticario-quasar-classic.svg"},
-  {marca:"O Boticário", nome:"Nativa SPA Quinoa Hidratante Corporal 400ml", preco:85, icone:"🌾", img:"produtos/boticario-nativa-spa-quinoa.svg"},
-  {marca:"O Boticário", nome:"Cuide-se Bem Deleite Hidratante Corporal 400ml", preco:70, icone:"🥛", img:"produtos/boticario-cuide-se-bem-deleite.svg"},
+  {id:"base-11", marca:"O Boticário", nome:"Malbec Desodorante Colônia 100ml", preco:200, icone:"🍷", img:"produtos/boticario-malbec.svg"},
+  {id:"base-12", marca:"O Boticário", nome:"Floratta Red 75ml", preco:165, icone:"🌹", img:"produtos/boticario-floratta-red.svg"},
+  {id:"base-13", marca:"O Boticário", nome:"Egeo Dolce 90ml", preco:150, icone:"🍬", img:"produtos/boticario-egeo-dolce.svg"},
+  {id:"base-14", marca:"O Boticário", nome:"Nativa SPA Ameixa Hidratante 400ml", preco:80, icone:"💜", img:"produtos/boticario-nativa-spa-ameixa.svg"},
+  {id:"base-15", marca:"O Boticário", nome:"Lily Eau de Parfum 75ml", preco:290, icone:"🤍", img:"produtos/boticario-lily.svg"},
+  {id:"base-16", marca:"O Boticário", nome:"Zaad Eau de Parfum 95ml", preco:300, icone:"🧭", img:"produtos/boticario-zaad.svg"},
+  {id:"base-17", marca:"O Boticário", nome:"Coffee Woman Seduction 100ml", preco:210, icone:"☕", img:"produtos/boticario-coffee-woman-seduction.svg"},
+  {id:"base-18", marca:"O Boticário", nome:"Floratta Blue 75ml", preco:165, icone:"💙", img:"produtos/boticario-floratta-blue.svg"},
+  {id:"base-19", marca:"O Boticário", nome:"Quasar Classic 100ml", preco:175, icone:"🧊", img:"produtos/boticario-quasar-classic.svg"},
+  {id:"base-20", marca:"O Boticário", nome:"Nativa SPA Quinoa Hidratante Corporal 400ml", preco:85, icone:"🌾", img:"produtos/boticario-nativa-spa-quinoa.svg"},
+  {id:"base-21", marca:"O Boticário", nome:"Cuide-se Bem Deleite Hidratante Corporal 400ml", preco:70, icone:"🥛", img:"produtos/boticario-cuide-se-bem-deleite.svg"},
   // Avon
-  {marca:"Avon", nome:"Far Away Eau de Parfum 50ml", preco:90, icone:"✨", img:"produtos/avon-far-away.svg"},
-  {marca:"Avon", nome:"Pur Blanca Colônia 75ml", preco:60, icone:"🕊️", img:"produtos/avon-pur-blanca.svg"},
-  {marca:"Avon", nome:"Renew Ultimate Creme Facial 50g", preco:110, icone:"💎", img:"produtos/avon-renew-ultimate.svg"},
-  {marca:"Avon", nome:"Musk Marine Colônia 75ml", preco:55, icone:"🌊", img:"produtos/avon-musk-marine.svg"},
-  {marca:"Avon", nome:"Batom Ultra Matte (cores variadas)", preco:35, icone:"💄", img:"produtos/avon-batom-ultra-matte.svg"},
-  {marca:"Avon", nome:"Advance Techniques Óleo de Argan 30ml", preco:40, icone:"💧", img:"produtos/avon-advance-techniques-argan.svg"},
-  {marca:"Avon", nome:"Imari Original Colônia 50ml", preco:70, icone:"🌸", img:"produtos/avon-imari-original.svg"},
-  {marca:"Avon", nome:"300 km/h Nitro Colônia 100ml", preco:90, icone:"🏁", img:"produtos/avon-300kmh-nitro.svg"},
-  {marca:"Avon", nome:"Renew Vitamina C Sérum Facial 30ml", preco:110, icone:"🍊", img:"produtos/avon-renew-vitamina-c.svg"},
-  {marca:"Avon", nome:"Segno Eau de Parfum 100ml", preco:130, icone:"🖤", img:"produtos/avon-segno.svg"},
-  {marca:"Avon", nome:"Avon Care Hidratante Corporal 400ml", preco:35, icone:"🧴", img:"produtos/avon-care-hidratante.svg"},
+  {id:"base-22", marca:"Avon", nome:"Far Away Eau de Parfum 50ml", preco:90, icone:"✨", img:"produtos/avon-far-away.svg"},
+  {id:"base-23", marca:"Avon", nome:"Pur Blanca Colônia 75ml", preco:60, icone:"🕊️", img:"produtos/avon-pur-blanca.svg"},
+  {id:"base-24", marca:"Avon", nome:"Renew Ultimate Creme Facial 50g", preco:110, icone:"💎", img:"produtos/avon-renew-ultimate.svg"},
+  {id:"base-25", marca:"Avon", nome:"Musk Marine Colônia 75ml", preco:55, icone:"🌊", img:"produtos/avon-musk-marine.svg"},
+  {id:"base-26", marca:"Avon", nome:"Batom Ultra Matte (cores variadas)", preco:35, icone:"💄", img:"produtos/avon-batom-ultra-matte.svg"},
+  {id:"base-27", marca:"Avon", nome:"Advance Techniques Óleo de Argan 30ml", preco:40, icone:"💧", img:"produtos/avon-advance-techniques-argan.svg"},
+  {id:"base-28", marca:"Avon", nome:"Imari Original Colônia 50ml", preco:70, icone:"🌸", img:"produtos/avon-imari-original.svg"},
+  {id:"base-29", marca:"Avon", nome:"300 km/h Nitro Colônia 100ml", preco:90, icone:"🏁", img:"produtos/avon-300kmh-nitro.svg"},
+  {id:"base-30", marca:"Avon", nome:"Renew Vitamina C Sérum Facial 30ml", preco:110, icone:"🍊", img:"produtos/avon-renew-vitamina-c.svg"},
+  {id:"base-31", marca:"Avon", nome:"Segno Eau de Parfum 100ml", preco:130, icone:"🖤", img:"produtos/avon-segno.svg"},
+  {id:"base-32", marca:"Avon", nome:"Avon Care Hidratante Corporal 400ml", preco:35, icone:"🧴", img:"produtos/avon-care-hidratante.svg"},
   // Natura (novos)
-  {marca:"Natura", nome:"Humor a Dois Desodorante Colônia 75ml", preco:170, icone:"💛", img:"produtos/natura-humor-a-dois.svg"},
-  {marca:"Natura", nome:"Ekos Açaí Polpa Hidratante Corporal 400ml", preco:93, icone:"🫐", img:"produtos/natura-ekos-acai.svg"},
-  {marca:"Natura", nome:"Tododia Cereja e Avelã Hidratante Corporal 400ml", preco:79, icone:"🍒", img:"produtos/natura-tododia-cereja-avela.svg"},
-  {marca:"Natura", nome:"Essencial Exclusivo Feminino Deo Parfum 100ml", preco:280, icone:"💜", img:"produtos/natura-essencial-exclusivo-feminino.svg"},
-  {marca:"Natura", nome:"Luna Radiante Desodorante Colônia 75ml", preco:186, icone:"🌙", img:"produtos/natura-luna-radiante.svg"},
+  {id:"base-33", marca:"Natura", nome:"Humor a Dois Desodorante Colônia 75ml", preco:170, icone:"💛", img:"produtos/natura-humor-a-dois.svg"},
+  {id:"base-34", marca:"Natura", nome:"Ekos Açaí Polpa Hidratante Corporal 400ml", preco:93, icone:"🫐", img:"produtos/natura-ekos-acai.svg"},
+  {id:"base-35", marca:"Natura", nome:"Tododia Cereja e Avelã Hidratante Corporal 400ml", preco:79, icone:"🍒", img:"produtos/natura-tododia-cereja-avela.svg"},
+  {id:"base-36", marca:"Natura", nome:"Essencial Exclusivo Feminino Deo Parfum 100ml", preco:280, icone:"💜", img:"produtos/natura-essencial-exclusivo-feminino.svg"},
+  {id:"base-37", marca:"Natura", nome:"Luna Radiante Desodorante Colônia 75ml", preco:186, icone:"🌙", img:"produtos/natura-luna-radiante.svg"},
   // O Boticário (novos)
-  {marca:"O Boticário", nome:"Egeo Blue Desodorante Colônia 90ml", preco:165, icone:"💙", img:"produtos/boticario-egeo-blue.svg"},
-  {marca:"O Boticário", nome:"Malbec Gold Desodorante Colônia 100ml", preco:260, icone:"🏆", img:"produtos/boticario-malbec-gold.svg"},
-  {marca:"O Boticário", nome:"Cuide-se Bem Nuvem Loção Hidratante Corporal 400ml", preco:79, icone:"☁️", img:"produtos/boticario-cuide-se-bem-nuvem.svg"},
-  {marca:"O Boticário", nome:"Nativa SPA Orquídea Noire Loção Noturna Corporal 400ml", preco:90, icone:"🖤", img:"produtos/boticario-nativa-spa-orquidea-noire.svg"},
-  {marca:"O Boticário", nome:"Botica 214 Golden Gardênia Eau de Parfum 75ml", preco:250, icone:"🌼", img:"produtos/boticario-botica-214-golden-gardenia.svg"},
+  {id:"base-38", marca:"O Boticário", nome:"Egeo Blue Desodorante Colônia 90ml", preco:165, icone:"💙", img:"produtos/boticario-egeo-blue.svg"},
+  {id:"base-39", marca:"O Boticário", nome:"Malbec Gold Desodorante Colônia 100ml", preco:260, icone:"🏆", img:"produtos/boticario-malbec-gold.svg"},
+  {id:"base-40", marca:"O Boticário", nome:"Cuide-se Bem Nuvem Loção Hidratante Corporal 400ml", preco:79, icone:"☁️", img:"produtos/boticario-cuide-se-bem-nuvem.svg"},
+  {id:"base-41", marca:"O Boticário", nome:"Nativa SPA Orquídea Noire Loção Noturna Corporal 400ml", preco:90, icone:"🖤", img:"produtos/boticario-nativa-spa-orquidea-noire.svg"},
+  {id:"base-42", marca:"O Boticário", nome:"Botica 214 Golden Gardênia Eau de Parfum 75ml", preco:250, icone:"🌼", img:"produtos/boticario-botica-214-golden-gardenia.svg"},
   // Avon (novos)
-  {marca:"Avon", nome:"Attraction For Her Eau de Parfum 50ml", preco:150, icone:"💖", img:"produtos/avon-attraction.svg"},
-  {marca:"Avon", nome:"Rare Gold Eau de Parfum 50ml", preco:160, icone:"✨", img:"produtos/avon-rare-gold.svg"},
-  {marca:"Avon", nome:"Renew Reversalist Creme Facial Dia 50g", preco:100, icone:"💎", img:"produtos/avon-renew-reversalist.svg"},
-  {marca:"Avon", nome:"Naturals Erva Doce Loção Corporal 300ml", preco:30, icone:"🌿", img:"produtos/avon-naturals-erva-doce.svg"},
-  {marca:"Avon", nome:"Today Tomorrow Always Eau de Parfum 50ml", preco:160, icone:"🌸", img:"produtos/avon-today-tomorrow-always.svg"}
+  {id:"base-43", marca:"Avon", nome:"Attraction For Her Eau de Parfum 50ml", preco:150, icone:"💖", img:"produtos/avon-attraction.svg"},
+  {id:"base-44", marca:"Avon", nome:"Rare Gold Eau de Parfum 50ml", preco:160, icone:"✨", img:"produtos/avon-rare-gold.svg"},
+  {id:"base-45", marca:"Avon", nome:"Renew Reversalist Creme Facial Dia 50g", preco:100, icone:"💎", img:"produtos/avon-renew-reversalist.svg"},
+  {id:"base-46", marca:"Avon", nome:"Naturals Erva Doce Loção Corporal 300ml", preco:30, icone:"🌿", img:"produtos/avon-naturals-erva-doce.svg"},
+  {id:"base-47", marca:"Avon", nome:"Today Tomorrow Always Eau de Parfum 50ml", preco:160, icone:"🌸", img:"produtos/avon-today-tomorrow-always.svg"}
   ,
   // Natura (novos 2)
-  {marca:"Natura", nome:"Una Instinct Deo Parfum Feminino 75ml", preco:329.90, icone:"🌹", img:"produtos/natura-una-instinct.svg"},
-  {marca:"Natura", nome:"Homem Cor.agio Deo Parfum Masculino 100ml", preco:339.90, icone:"🖤", img:"produtos/natura-homem-coragio.svg"},
-  {marca:"Natura", nome:"Lumina Shampoo Estimulante Antiqueda 300ml", preco:56.90, icone:"🧴", img:"produtos/natura-lumina-shampoo-antiqueda.svg"},
-  {marca:"Natura", nome:"Una Batom Matte Powder 3,4g", preco:69.90, icone:"💄", img:"produtos/natura-una-batom-matte-powder.svg"},
-  {marca:"Natura", nome:"Ekos Cacau Manteiga Hidratante Corporal 200g", preco:97.90, icone:"🍫", img:"produtos/natura-ekos-cacau-manteiga.svg"},
+  {id:"base-48", marca:"Natura", nome:"Una Instinct Deo Parfum Feminino 75ml", preco:329.90, icone:"🌹", img:"produtos/natura-una-instinct.svg"},
+  {id:"base-49", marca:"Natura", nome:"Homem Cor.agio Deo Parfum Masculino 100ml", preco:339.90, icone:"🖤", img:"produtos/natura-homem-coragio.svg"},
+  {id:"base-50", marca:"Natura", nome:"Lumina Shampoo Estimulante Antiqueda 300ml", preco:56.90, icone:"🧴", img:"produtos/natura-lumina-shampoo-antiqueda.svg"},
+  {id:"base-51", marca:"Natura", nome:"Una Batom Matte Powder 3,4g", preco:69.90, icone:"💄", img:"produtos/natura-una-batom-matte-powder.svg"},
+  {id:"base-52", marca:"Natura", nome:"Ekos Cacau Manteiga Hidratante Corporal 200g", preco:97.90, icone:"🍫", img:"produtos/natura-ekos-cacau-manteiga.svg"},
   // O Boticário (novos 2)
-  {marca:"O Boticário", nome:"Linda Desodorante Colônia 100ml", preco:219.90, icone:"✨", img:"produtos/boticario-linda.svg"},
-  {marca:"O Boticário", nome:"Clash Desodorante Colônia 100ml", preco:179.90, icone:"💙", img:"produtos/boticario-clash.svg"},
-  {marca:"O Boticário", nome:"Match Máscara Capilar Nutrição Regeneradora 250g", preco:67.90, icone:"🧡", img:"produtos/boticario-match-nutricao-regeneradora.svg"},
-  {marca:"O Boticário", nome:"Make B. Batom Líquido Mate Vermelho Red Boost 5ml", preco:69.90, icone:"💄", img:"produtos/boticario-make-b-batom-red-boost.svg"},
-  {marca:"O Boticário", nome:"Nativa SPA Jasmim Sambac Body Splash 200ml", preco:109.90, icone:"🌼", img:"produtos/boticario-nativa-spa-jasmim-sambac.svg"},
+  {id:"base-53", marca:"O Boticário", nome:"Linda Desodorante Colônia 100ml", preco:219.90, icone:"✨", img:"produtos/boticario-linda.svg"},
+  {id:"base-54", marca:"O Boticário", nome:"Clash Desodorante Colônia 100ml", preco:179.90, icone:"💙", img:"produtos/boticario-clash.svg"},
+  {id:"base-55", marca:"O Boticário", nome:"Match Máscara Capilar Nutrição Regeneradora 250g", preco:67.90, icone:"🧡", img:"produtos/boticario-match-nutricao-regeneradora.svg"},
+  {id:"base-56", marca:"O Boticário", nome:"Make B. Batom Líquido Mate Vermelho Red Boost 5ml", preco:69.90, icone:"💄", img:"produtos/boticario-make-b-batom-red-boost.svg"},
+  {id:"base-57", marca:"O Boticário", nome:"Nativa SPA Jasmim Sambac Body Splash 200ml", preco:109.90, icone:"🌼", img:"produtos/boticario-nativa-spa-jasmim-sambac.svg"},
   // Avon (novos 2)
-  {marca:"Avon", nome:"Black Essential Original Deo Colônia 100ml", preco:99.90, icone:"🖤", img:"produtos/avon-black-essential-original.svg"},
-  {marca:"Avon", nome:"Batom Líquido Matte Power Stay Vermelhaço 7ml", preco:49.99, icone:"💄", img:"produtos/avon-batom-liquido-power-stay-vermelhaco.svg"},
-  {marca:"Avon", nome:"Renew Power Sérum Facial 30ml", preco:169.90, icone:"✨", img:"produtos/avon-renew-power-serum.svg"},
-  {marca:"Avon", nome:"Avon Care Luvas de Silicone Creme para as Mãos 120g", preco:24.99, icone:"🤲", img:"produtos/avon-luvas-de-silicone-maos.svg"},
-  {marca:"Avon", nome:"Aquavibe Chypre Body Splash 300ml", preco:39.99, icone:"🌿", img:"produtos/avon-aquavibe-chypre-body-splash.svg"},
+  {id:"base-58", marca:"Avon", nome:"Black Essential Original Deo Colônia 100ml", preco:99.90, icone:"🖤", img:"produtos/avon-black-essential-original.svg"},
+  {id:"base-59", marca:"Avon", nome:"Batom Líquido Matte Power Stay Vermelhaço 7ml", preco:49.99, icone:"💄", img:"produtos/avon-batom-liquido-power-stay-vermelhaco.svg"},
+  {id:"base-60", marca:"Avon", nome:"Renew Power Sérum Facial 30ml", preco:169.90, icone:"✨", img:"produtos/avon-renew-power-serum.svg"},
+  {id:"base-61", marca:"Avon", nome:"Avon Care Luvas de Silicone Creme para as Mãos 120g", preco:24.99, icone:"🤲", img:"produtos/avon-luvas-de-silicone-maos.svg"},
+  {id:"base-62", marca:"Avon", nome:"Aquavibe Chypre Body Splash 300ml", preco:39.99, icone:"🌿", img:"produtos/avon-aquavibe-chypre-body-splash.svg"},
   // Eudora (nova marca)
-  {marca:"Eudora", nome:"Imensi Desodorante Colônia 100ml", preco:174.90, icone:"🌸", img:"produtos/eudora-imensi.svg"},
-  {marca:"Eudora", nome:"Magnific Eau de Parfum 75ml", preco:229.90, icone:"✨", img:"produtos/eudora-magnific.svg"},
-  {marca:"Eudora", nome:"Eudora Eau de Parfum 75ml", preco:249.90, icone:"💜", img:"produtos/eudora-eau-de-parfum.svg"},
-  {marca:"Eudora", nome:"Velvet Sensual Intense Desodorante Colônia 100ml", preco:139.90, icone:"🌹", img:"produtos/eudora-velvet-sensual-intense.svg"},
-  {marca:"Eudora", nome:"Kiss Me Cabernet Desodorante Colônia 50ml", preco:114.90, icone:"💋", img:"produtos/eudora-kiss-me-cabernet.svg"},
-  {marca:"Eudora", nome:"Club 6 Voyage Desodorante Colônia 95ml", preco:159.90, icone:"🥃", img:"produtos/eudora-club-6-voyage.svg"},
-  {marca:"Eudora", nome:"Impression In Black Eau de Parfum 100ml", preco:259.90, icone:"🖤", img:"produtos/eudora-impression-in-black.svg"},
-  {marca:"Eudora", nome:"Eudora H Desodorante Colônia 100ml", preco:134.90, icone:"🌊", img:"produtos/eudora-eudora-h.svg"},
-  {marca:"Eudora", nome:"Instance Karité Creme Hidratante Corporal 400ml", preco:64.99, icone:"🧴", img:"produtos/eudora-instance-karite.svg"},
-  {marca:"Eudora", nome:"Instance Cereja e Amêndoas Creme Hidratante Corporal 400ml", preco:64.99, icone:"🍒", img:"produtos/eudora-instance-cereja-amendoas.svg"},
-  {marca:"Eudora", nome:"Instance Baunilha Creme Hidratante Corporal 400ml", preco:64.99, icone:"🍦", img:"produtos/eudora-instance-baunilha.svg"},
-  {marca:"Eudora", nome:"Siàge Shampoo Cica-Therapy 250ml", preco:49.99, icone:"💆‍♀️", img:"produtos/eudora-siage-shampoo-cica-therapy.svg"},
-  {marca:"Eudora", nome:"Siàge Máscara Capilar Cica-Therapy 250g", preco:74.99, icone:"🫧", img:"produtos/eudora-siage-mascara-cica-therapy.svg"},
-  {marca:"Eudora", nome:"Siàge Leave-In Cica-Therapy 100ml", preco:55.99, icone:"💧", img:"produtos/eudora-siage-leave-in-cica-therapy.svg"},
-  {marca:"Eudora", nome:"Neo Dermo Sérum Preenchedor Active Pro 30ml", preco:144.90, icone:"🧪", img:"produtos/eudora-neo-dermo-serum-preenchedor.svg"},
-  {marca:"Eudora", nome:"Glam Batom Líquido Duo Clinical Vermelho 3,5g", preco:64.99, icone:"💄", img:"produtos/eudora-glam-batom-duo-clinical-vermelho.svg"}
+  {id:"base-63", marca:"Eudora", nome:"Imensi Desodorante Colônia 100ml", preco:174.90, icone:"🌸", img:"produtos/eudora-imensi.svg"},
+  {id:"base-64", marca:"Eudora", nome:"Magnific Eau de Parfum 75ml", preco:229.90, icone:"✨", img:"produtos/eudora-magnific.svg"},
+  {id:"base-65", marca:"Eudora", nome:"Eudora Eau de Parfum 75ml", preco:249.90, icone:"💜", img:"produtos/eudora-eau-de-parfum.svg"},
+  {id:"base-66", marca:"Eudora", nome:"Velvet Sensual Intense Desodorante Colônia 100ml", preco:139.90, icone:"🌹", img:"produtos/eudora-velvet-sensual-intense.svg"},
+  {id:"base-67", marca:"Eudora", nome:"Kiss Me Cabernet Desodorante Colônia 50ml", preco:114.90, icone:"💋", img:"produtos/eudora-kiss-me-cabernet.svg"},
+  {id:"base-68", marca:"Eudora", nome:"Club 6 Voyage Desodorante Colônia 95ml", preco:159.90, icone:"🥃", img:"produtos/eudora-club-6-voyage.svg"},
+  {id:"base-69", marca:"Eudora", nome:"Impression In Black Eau de Parfum 100ml", preco:259.90, icone:"🖤", img:"produtos/eudora-impression-in-black.svg"},
+  {id:"base-70", marca:"Eudora", nome:"Eudora H Desodorante Colônia 100ml", preco:134.90, icone:"🌊", img:"produtos/eudora-eudora-h.svg"},
+  {id:"base-71", marca:"Eudora", nome:"Instance Karité Creme Hidratante Corporal 400ml", preco:64.99, icone:"🧴", img:"produtos/eudora-instance-karite.svg"},
+  {id:"base-72", marca:"Eudora", nome:"Instance Cereja e Amêndoas Creme Hidratante Corporal 400ml", preco:64.99, icone:"🍒", img:"produtos/eudora-instance-cereja-amendoas.svg"},
+  {id:"base-73", marca:"Eudora", nome:"Instance Baunilha Creme Hidratante Corporal 400ml", preco:64.99, icone:"🍦", img:"produtos/eudora-instance-baunilha.svg"},
+  {id:"base-74", marca:"Eudora", nome:"Siàge Shampoo Cica-Therapy 250ml", preco:49.99, icone:"💆‍♀️", img:"produtos/eudora-siage-shampoo-cica-therapy.svg"},
+  {id:"base-75", marca:"Eudora", nome:"Siàge Máscara Capilar Cica-Therapy 250g", preco:74.99, icone:"🫧", img:"produtos/eudora-siage-mascara-cica-therapy.svg"},
+  {id:"base-76", marca:"Eudora", nome:"Siàge Leave-In Cica-Therapy 100ml", preco:55.99, icone:"💧", img:"produtos/eudora-siage-leave-in-cica-therapy.svg"},
+  {id:"base-77", marca:"Eudora", nome:"Neo Dermo Sérum Preenchedor Active Pro 30ml", preco:144.90, icone:"🧪", img:"produtos/eudora-neo-dermo-serum-preenchedor.svg"},
+  {id:"base-78", marca:"Eudora", nome:"Glam Batom Líquido Duo Clinical Vermelho 3,5g", preco:64.99, icone:"💄", img:"produtos/eudora-glam-batom-duo-clinical-vermelho.svg"}
 ];
 
 const carrinho = new Map();
@@ -685,9 +777,13 @@ const normalizar = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f
 // texto invalido = NaN (para a validacao avisar com exemplo).
 function parseValorBR(v){
   if(typeof v === "number") return isFinite(v) ? v : NaN;
-  let t = String(v ?? "").trim().replace(/R\$/gi,"").replace(/\s+/g,"");
+  let bruto = String(v ?? "").trim().replace(/R\$/gi,"").trim();
+  if(/\d\s+\d/.test(bruto)) return NaN;
+  let t = bruto.replace(/\s+/g,"");
   if(t === "") return null;
-  if(!/^-?[0-9.,]+$/.test(t) || !/[0-9]/.test(t) || /[.,]$/.test(t)) return NaN;
+  if(!/^-?[0-9][0-9.,]*$/.test(t) || /[.,]$/.test(t) || /[.,]{2}/.test(t)) return NaN;
+  if((t.match(/,/g)||[]).length > 1 && !/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(t.replace("-",""))) return NaN;
+
   const negativo = t.startsWith("-");
   if(negativo) t = t.slice(1);
   const temVirgula = t.includes(","), temPonto = t.includes(".");
@@ -733,21 +829,68 @@ function formatarCampoAoSair(campo){
   });
 }
 
+
+// Saneamento: dado salvo/importado nunca quebra a loja nem injeta HTML.
+function textoLimpo(v, max){ return String(v ?? "").replace(/[\u0000-\u001f\u007f]/g," ").trim().slice(0, max||120); }
+function sanearProduto(p){
+  if(!p || typeof p !== "object") return null;
+  const preco = Number(p.preco);
+  if(!textoLimpo(p.nome) || !textoLimpo(p.marca) || !isFinite(preco) || preco <= 0) return null;
+  return {
+    id: textoLimpo(p.id, 40) || (Date.now().toString(36)+Math.random().toString(36).slice(2,7)),
+    nome: textoLimpo(p.nome), marca: textoLimpo(p.marca, 40),
+    preco: Math.round(preco*100)/100,
+    ml: textoLimpo(p.ml, 30), peso: textoLimpo(p.peso, 30),
+    estoque: Math.max(0, parseInt(p.estoque,10) || 0),
+    desconto: Math.min(99, Math.max(0, Number(p.desconto) || 0)),
+    img: (typeof p.img === "string" && /^data:image\/(jpeg|png|webp);/.test(p.img) && p.img.length < 900000) ? p.img : "",
+    icone: "🪷"
+  };
+}
+function sanearListaAdmin(lista){
+  if(!Array.isArray(lista)) return [];
+  const vistos = new Set(); const saida = [];
+  lista.forEach(p=>{ const s = sanearProduto(p); if(s && !vistos.has(s.id)){ vistos.add(s.id); saida.push(s); } });
+  return saida;
+}
+function sanearAjustes(obj, tipo){
+  const saida = {};
+  if(!obj || typeof obj !== "object" || Array.isArray(obj)) return saida;
+  Object.entries(obj).forEach(([id,v])=>{
+    if(tipo === "estoque"){ const q = parseInt(v,10); if(!isNaN(q)) saida[id] = Math.max(0,q); return; }
+    if(!v || typeof v !== "object") return;
+    const reg = {};
+    if(Number(v.precoNovo) > 0 && isFinite(Number(v.precoNovo))) reg.precoNovo = Math.round(Number(v.precoNovo)*100)/100;
+    if(Number(v.promoPreco) > 0 && isFinite(Number(v.promoPreco))) reg.promoPreco = Math.round(Number(v.promoPreco)*100)/100;
+    if(v.promoFim && !isNaN(new Date(v.promoFim))) reg.promoFim = new Date(v.promoFim).toISOString();
+    if(Object.keys(reg).length) saida[id] = reg;
+  });
+  return saida;
+}
+function mostrarToast(msg){
+  const el = document.getElementById("toast");
+  if(!el) return;
+  el.textContent = msg;
+  el.classList.add("mostrar");
+  clearTimeout(mostrarToast._t);
+  mostrarToast._t = setTimeout(()=>el.classList.remove("mostrar"), 3400);
+}
+
 // ===== Produtos cadastrados pela loja (salvos neste aparelho) =====
 const CHAVE_ADMIN = "lotus-admin-produtos";
 let produtosAdmin = [];
 try{ produtosAdmin = JSON.parse(localStorage.getItem(CHAVE_ADMIN) || "[]"); }catch(e){ produtosAdmin = []; }
-if(!Array.isArray(produtosAdmin)) produtosAdmin = [];
+produtosAdmin = sanearListaAdmin(produtosAdmin);
 const escapar = t => String(t ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 // ===== Ajustes de preço do administrador (salvos neste aparelho) =====
 const CHAVE_PRECOS = "lotus_precos";
 let ajustesPrecos = {};
 try{ ajustesPrecos = JSON.parse(localStorage.getItem(CHAVE_PRECOS) || "{}"); }catch(e){ ajustesPrecos = {}; }
-if(!ajustesPrecos || typeof ajustesPrecos !== "object" || Array.isArray(ajustesPrecos)) ajustesPrecos = {};
+ajustesPrecos = sanearAjustes(ajustesPrecos, "precos");
 function salvarPrecos(){
-  try{ localStorage.setItem(CHAVE_PRECOS, JSON.stringify(ajustesPrecos)); }
-  catch(e){ alert("Não foi possível salvar os preços neste aparelho (memória cheia?)."); }
+  try{ localStorage.setItem(CHAVE_PRECOS, JSON.stringify(ajustesPrecos)); return true; }
+  catch(e){ alert("Não foi possível salvar os preços neste aparelho (memória cheia?)."); return false; }
 }
 // ===== Estoque do catalogo (salvo neste aparelho) =====
 // Padrao: 5 unidades de cada material. O ADM altera item a item; a cliente
@@ -756,10 +899,10 @@ const ESTOQUE_PADRAO = 5;
 const CHAVE_ESTOQUE = "lotus_estoque";
 let ajustesEstoque = {};
 try{ ajustesEstoque = JSON.parse(localStorage.getItem(CHAVE_ESTOQUE) || "{}"); }catch(e){ ajustesEstoque = {}; }
-if(!ajustesEstoque || typeof ajustesEstoque !== "object" || Array.isArray(ajustesEstoque)) ajustesEstoque = {};
+ajustesEstoque = sanearAjustes(ajustesEstoque, "estoque");
 function salvarEstoque(){
-  try{ localStorage.setItem(CHAVE_ESTOQUE, JSON.stringify(ajustesEstoque)); }
-  catch(e){ alert("Não foi possível salvar o estoque neste aparelho (memória cheia?)."); }
+  try{ localStorage.setItem(CHAVE_ESTOQUE, JSON.stringify(ajustesEstoque)); return true; }
+  catch(e){ alert("Não foi possível salvar o estoque neste aparelho (memória cheia?)."); return false; }
 }
 function estoqueDoProduto(p){
   if(p.id && p.id.startsWith("adm-")){
@@ -789,10 +932,10 @@ function aplicarAjustePreco(p){
   const precoBase = Number(aj.precoNovo) > 0 ? Number(aj.precoNovo) : precoCatalogo;
   const comDescontoCadastro = p.desconto > 0 ? precoBase * (1 - p.desconto/100) : precoBase;
   const promoFim = aj.promoFim || null;
-  const promoAtiva = Number(aj.promoPreco) > 0 && promoFim && new Date(promoFim).getTime() > Date.now();
+  const promoAtiva = Number(aj.promoPreco) > 0 && Number(aj.promoPreco) < comDescontoCadastro && promoFim && new Date(promoFim).getTime() > Date.now();
   const precoVigente = promoAtiva ? Number(aj.promoPreco) : comDescontoCadastro;
   const descontoPct = promoAtiva && comDescontoCadastro > 0
-    ? Math.max(0, Math.round((1 - precoVigente/comDescontoCadastro) * 100)) : 0;
+    ? Math.min(99, Math.max(0, Math.round((1 - precoVigente/comDescontoCadastro) * 100))) : 0;
   return {...p, precoCatalogo, precoBase, precoAntigo: comDescontoCadastro,
           precoVigente, promoAtiva, promoFim, descontoPct,
           precoAlterado: Number(aj.precoNovo) > 0};
@@ -800,7 +943,7 @@ function aplicarAjustePreco(p){
 const precoFinal = p => (p.precoVigente !== undefined ? p.precoVigente : (p.desconto > 0 ? p.preco * (1 - p.desconto/100) : p.preco));
 function todosProdutos(){
   return [
-    ...PRODUTOS.map((p,i)=>{ const id="base-"+i; return aplicarAjustePreco({...p, id, desconto:0, estoque:estoqueDoProduto({id})}); }),
+    ...PRODUTOS.map((p,i)=>{ const id=p.id || ("base-"+i); return aplicarAjustePreco({...p, id, desconto:0, estoque:estoqueDoProduto({id})}); }),
     ...produtosAdmin.map(p=>aplicarAjustePreco({...p, id:"adm-"+p.id, estoque:estoqueDoProduto({...p, id:"adm-"+p.id})}))
   ];
 }
@@ -808,29 +951,30 @@ function produtoPorId(id){ return todosProdutos().find(p=>p.id===id); }
 
 function construirCards(){
   grade.innerHTML = "";
-  todosProdutos().forEach(p=>{
+  const fragmento = document.createDocumentFragment();
+  todosProdutos().forEach((p, indice)=>{
     const est = textoEstoque(p);
     const esgotado = est.q <= 0;
     const detalhes = [p.ml, p.peso].filter(Boolean).join(" • ");
     const card = document.createElement("article");
     card.className = "card";
     card.dataset.marca = p.marca;
-    card.dataset.busca = normalizar(p.nome + " " + p.marca);
-    card.dataset.promo = (p.promoAtiva || p.desconto > 0) ? "1" : "0";
+    card.dataset.busca = normalizar([p.nome, p.marca, p.ml, p.peso].filter(Boolean).join(" "));
+    card.dataset.promo = ((p.promoAtiva || p.desconto > 0) && !esgotado) ? "1" : "0";
     card.innerHTML = `
-      ${p.img ? `<img class="foto" src="${escapar(p.img)}" alt="${escapar(p.nome)} — ${escapar(p.marca)}" loading="lazy">`
+      ${p.img ? `<img class="foto" src="${escapar(p.img)}" alt="" loading="${indice<4 ? "eager" : "lazy"}" decoding="async" ${indice===0 ? 'fetchpriority="high"' : ""}>`
               : `<div class="foto-vazia" aria-hidden="true">${escapar(p.icone || "🪷")}</div>`}
       <div class="marca">${escapar(p.marca)}</div>
       <h4>${escapar(p.nome)}</h4>
       ${detalhes ? `<div class="detalhe">${escapar(detalhes)}</div>` : ""}
-      ${p.promoAtiva ? `<div><span class="selo-desconto">-${p.descontoPct}%</span></div>
+      ${p.promoAtiva && p.descontoPct>0 ? `<div><span class="selo-desconto">-${p.descontoPct}%</span></div>
       <div class="preco-antigo">${fmt(p.precoAntigo)}</div>` : (p.desconto > 0 ? `<div><span class="selo-desconto">-${p.desconto}%</span></div>
       <div class="preco-antigo">${fmt(p.precoBase)}</div>` : "")}
       <div class="preco">${(p.id.startsWith("adm-") || p.precoAlterado || p.promoAtiva) ? "" : "≈ "}${fmt(precoFinal(p))}</div>
       ${p.promoAtiva ? `<div class="promo-ate">🔥 Promoção até ${formatarDataHora(p.promoFim)}</div>` : ""}
       <div class="estoque ${est.classe}">${est.texto}</div>
       <div class="ref">${esgotado ? "esgotado no momento" : (p.promoAtiva ? "preço promocional por tempo limitado" : (p.precoAlterado ? "preço atualizado pela loja" : "preço de referência — confirme no pedido"))}</div>
-      <button type="button" ${esgotado ? "disabled" : ""}>${esgotado ? "Esgotado" : "Adicionar"}</button>`;
+      <button type="button" aria-label="Adicionar ${escapar(p.nome)} ao pedido" ${esgotado ? "disabled" : ""}>${esgotado ? "Esgotado" : "Adicionar"}</button>`;
     if(!esgotado) card.querySelector("button").addEventListener("click",()=>{
       const atual = carrinho.get(p.id)||0;
       if(atual >= est.q){
@@ -839,14 +983,23 @@ function construirCards(){
       }
       carrinho.set(p.id,atual+1);
       atualizar();
+      const btn = card.querySelector("button");
+      btn.textContent = `✓ Adicionado (${atual+1})`;
+      btn.classList.add("adicionado");
+      clearTimeout(btn._t);
+      btn._t = setTimeout(()=>{ btn.textContent = "Adicionar"; btn.classList.remove("adicionado"); }, 1300);
+      const selo = document.getElementById("selo-qtd");
+      selo.classList.remove("pulsar"); void selo.offsetWidth; selo.classList.add("pulsar");
+      document.getElementById("anuncio").textContent = `${p.nome} adicionado ao pedido. ${atual+1} no pedido.`;
     });
-    grade.appendChild(card);
+    fragmento.appendChild(card);
   });
+  grade.appendChild(fragmento);
   atualizarFaixaPromos();
   atualizarBannerPromos();
 }
 function produtosEmPromocao(){
-  return todosProdutos().filter(p=>p.promoAtiva || p.desconto > 0);
+  return todosProdutos().filter(p=>(p.promoAtiva || p.desconto > 0) && estoqueDoProduto(p) > 0);
 }
 
 // ===== Banner principal: SO aparece com item promocional =====
@@ -860,7 +1013,7 @@ function precoAntesPromocao(p){
   return p.promoAtiva ? p.precoAntigo : p.precoBase;
 }
 function promocoesDoBanner(){
-  return produtosEmPromocao()
+  return produtosEmPromocao().filter(p=>estoqueDoProduto(p)>0)
     .sort((a,b)=>{
       const fimA = a.promoAtiva && a.promoFim ? new Date(a.promoFim).getTime() : Infinity;
       const fimB = b.promoAtiva && b.promoFim ? new Date(b.promoFim).getTime() : Infinity;
@@ -913,7 +1066,7 @@ function atualizarBannerPromos(){
     return `<button type="button" class="banner-promo-item" data-banner-promo="${escapar(p.id)}"
       aria-label="Ver promoção: ${escapar(p.nome)}, ${pct > 0 ? pct + "% de desconto" : "preço promocional"}">
       <span class="etiqueta">${etiqueta}</span>
-      ${p.img ? `<img src="${escapar(p.img)}" alt="${escapar(p.nome)} — ${escapar(p.marca)}">`
+      ${p.img ? `<img src="${escapar(p.img)}" alt="" decoding="async">`
               : `<span class="foto-vazia" aria-hidden="true">${escapar(p.icone || "🪷")}</span>`}
       <span class="marca">${escapar(p.marca)}</span>
       <span class="nome">${escapar(p.nome)}</span>
@@ -927,6 +1080,7 @@ function atualizarBannerPromos(){
     botao.addEventListener("click",()=>abrirAba("promocoes")));
 }
 function atualizarTimersBanner(){
+  if(document.hidden) return;
   let venceu = false;
   document.querySelectorAll("[data-promo-fim]").forEach(el=>{
     const fim = el.dataset.promoFim;
@@ -954,18 +1108,19 @@ construirCards();
 
 const TITULOS = {
   "inicio":     ["Destaques da loja", "todas as marcas", null],
-  "Natura":     ["Natura", "perfumaria e cuidados", ["logo-natura-escura.svg", "Logo Natura", "alta"]],
-  "O Boticário":["O Boticário", "perfumaria e cuidados", ["logo-boticario-escura.svg", "Logo O Boticário", ""]],
-  "Avon":       ["Avon", "beleza e cuidados", ["logo-avon-escura.svg", "Logo Avon", ""]],
-  "Eudora":     ["Eudora", "perfumaria e cuidados", ["logo-eudora-escura.svg", "Logo Eudora", ""]],
+  "Natura":     ["Natura", "perfumaria e cuidados", ["logo-natura-escura-otimizada.svg", "Logo Natura", "alta"]],
+  "O Boticário":["O Boticário", "perfumaria e cuidados", ["logo-boticario-escura-otimizada.svg", "Logo O Boticário", ""]],
+  "Avon":       ["Avon", "beleza e cuidados", ["logo-avon-escura-otimizada.svg", "Logo Avon", ""]],
+  "Eudora":     ["Eudora", "perfumaria e cuidados", ["logo-eudora-escura-otimizada.svg", "Logo Eudora", ""]],
   "promocoes":  ["🔥 Promoções", "ofertas por tempo limitado", null]
 };
 function aplicarFiltro(){
   const termo = normalizar(document.getElementById("busca").value.trim());
+  const palavras = termo.split(/\s+/).filter(Boolean);
   let visiveis = 0;
   document.querySelectorAll(".card").forEach(card=>{
     const okMarca = abaAtual==="inicio" || (abaAtual==="promocoes" ? card.dataset.promo==="1" : card.dataset.marca===abaAtual);
-    const okBusca = !termo || card.dataset.busca.includes(termo);
+    const okBusca = palavras.every(w=>card.dataset.busca.includes(w));
     const mostrar = okMarca && okBusca;
     card.classList.toggle("oculto", !mostrar);
     if(mostrar) visiveis++;
@@ -974,15 +1129,21 @@ function aplicarFiltro(){
   semResultado.classList.toggle("oculto", visiveis>0);
   if(visiveis===0){
     semResultado.innerHTML = (abaAtual==="promocoes" && !termo)
-      ? "Nenhuma promoção no momento — volte em breve 🪷<br>Assim que a loja colocar um material em promoção, ele aparece aqui automaticamente."
-      : "Nenhum produto encontrado para essa busca. 🙂<br>Tente outro nome ou escolha uma marca acima.";
+      ? "Nenhuma promoção no momento — volte em breve 🪷<br>Assim que a loja colocar um material em promoção, ele aparece aqui automaticamente.<br><br><button type=\"button\" class=\"btn-claro\" id=\"sem-resultado-acao\" style=\"border-radius:999px;padding:12px 22px;font-weight:850;cursor:pointer\">Ver destaques</button>"
+      : "Nenhum produto encontrado para essa busca. 🙂<br>Tente outro nome ou escolha uma marca acima.<br><br><button type=\"button\" class=\"btn-claro\" id=\"sem-resultado-acao\" style=\"border-radius:999px;padding:12px 22px;font-weight:850;cursor:pointer\">Limpar busca e ver tudo</button>";
+    const acao = document.getElementById("sem-resultado-acao");
+    if(acao) acao.addEventListener("click", ()=>{ document.getElementById("busca").value=""; abrirAba("inicio"); });
   }
 }
 function abrirAba(aba){
+  if(aba === "admin" && !admLiberado()) return;
   if(aba !== "admin") admDesbloqueadoNestaPagina = false;
   abaAtual = aba;
-  document.querySelectorAll(".categorias button").forEach(b=>
-    b.classList.toggle("ativo", b.dataset.aba===aba));
+  document.querySelectorAll(".categorias button").forEach(b=>{
+    b.classList.toggle("ativo", b.dataset.aba===aba);
+    b.setAttribute("aria-pressed", b.dataset.aba===aba ? "true" : "false");
+    if(b.dataset.aba===aba) b.scrollIntoView({inline:"nearest", block:"nearest", behavior:"smooth"});
+  });
   const ehPedido = aba==="pedido";
   const ehAfiliados = aba==="afiliados";
   const ehAdmin = aba==="admin" && admLiberado();
@@ -1016,6 +1177,7 @@ function abrirAba(aba){
     aplicarFiltro();
     atualizarFaixaPromos();
   }
+  atualizar();
   window.scrollTo({top:0, behavior:"smooth"});
 }
 document.querySelectorAll(".categorias button").forEach(btn=>
@@ -1047,7 +1209,7 @@ function atualizar(){
   // Se o estoque diminuiu, o carrinho nao passa do disponivel.
   [...carrinho.entries()].forEach(([id,qtd])=>{
     const p = produtoPorId(id);
-    if(!p) return;
+    if(!p){ carrinho.delete(id); return; }
     const disp = estoqueDoProduto(p);
     if(disp <= 0) carrinho.delete(id);
     else if(qtd > disp) carrinho.set(id, disp);
@@ -1063,8 +1225,8 @@ function atualizar(){
     li.innerHTML = `
       <span>${escapar(p.nome)}<br><small>${escapar(p.marca)} • ${fmt(precoFinal(p))}</small></span>
       <span class="qtd">
-        <button type="button" aria-label="Diminuir">−</button><strong>${qtd}</strong>
-        <button type="button" aria-label="Aumentar">+</button>
+        <button type="button" aria-label="Diminuir quantidade de ${escapar(p.nome)}">−</button><strong aria-live="polite">${qtd}</strong>
+        <button type="button" aria-label="Aumentar quantidade de ${escapar(p.nome)}">+</button>
       </span>
       <strong>${fmt(precoFinal(p)*qtd)}</strong>`;
     const [menos,mais] = li.querySelectorAll("button");
@@ -1090,15 +1252,40 @@ function atualizar(){
   document.getElementById("subtotal").textContent = fmt(total);
   document.getElementById("taxa-rotulo").textContent = "Taxa de entrega (Bezerros/PE)";
   document.getElementById("taxa-valor").textContent = fmt(qtdTotal>0 ? taxa : 0);
-  document.getElementById("aviso-taxa").innerHTML = "🚚 <span>Aviso: a taxa de entrega é de <strong>R$ 8,00</strong> para entregas em Bezerros/PE. Ela já entra somada no total do pedido.</span>";
+  document.getElementById("aviso-taxa").innerHTML = `🚚 <span>Taxa de entrega de <strong>${fmt(taxaAtual())}</strong> (Bezerros/PE), já somada no total. O Pix é gerado pelo total estimado; a loja confirma o valor final no WhatsApp.</span>`;
   document.getElementById("total").textContent = fmt(qtdTotal>0 ? total + taxa : 0);
   const selo = document.getElementById("selo-qtd");
   selo.hidden = qtdTotal===0;
   selo.textContent = qtdTotal;
   totalPedidoAtual = qtdTotal>0 ? total + taxa : 0;
+  const barra = document.getElementById("barra-pedido");
+  const mostrarBarra = qtdTotal>0 && !["pedido","admin","afiliados"].includes(abaAtual);
+  barra.classList.toggle("oculto", !mostrarBarra);
+  document.body.classList.toggle("com-barra-pedido", mostrarBarra);
+  if(mostrarBarra) barra.textContent = `🛍️ Ver meu pedido • ${qtdTotal} ${qtdTotal===1 ? "item" : "itens"} • ${fmt(totalPedidoAtual)}`;
+  atualizarPendenciasPix();
   atualizarPix();
 }
 
+function camposFaltandoPedido(){
+  const faltam = [];
+  if(!document.getElementById("nome").value.trim()) faltam.push("nome");
+  if(!document.getElementById("bairro").value.trim()) faltam.push("bairro");
+  if(!document.getElementById("rua").value.trim()) faltam.push("rua");
+  if(!document.getElementById("numero").value.trim()) faltam.push("nº da casa");
+  return faltam;
+}
+function atualizarPendenciasPix(){
+  const el = document.getElementById("pix-pendencias");
+  if(!el) return;
+  const faltam = camposFaltandoPedido();
+  el.hidden = faltam.length===0;
+  if(faltam.length) el.textContent = `⚠️ Antes de pagar, preencha: ${faltam.join(", ")}. Assim o pedido sai sem travar depois do Pix.`;
+}
+["nome","bairro","rua","numero"].forEach(id=>
+  document.getElementById(id).addEventListener("input", atualizarPendenciasPix));
+document.getElementById("barra-pedido").addEventListener("click", ()=>abrirAba("pedido"));
+document.getElementById("ver-produtos-vazio").addEventListener("click", ()=>abrirAba("inicio"));
 let pagamentoSelecionado = "Pix";
 document.querySelectorAll("#pagamentos button").forEach(btn=>{
   btn.addEventListener("click",()=>{
@@ -1126,16 +1313,23 @@ function zerarCarrinhoAposEnvio(foiPix){
 }
 
 function enviarPedidoWhatsApp(){
+  atualizar();
   if(carrinho.size===0){ alert("Adicione pelo menos um produto ao carrinho. 🙂"); return; }
   const nome = document.getElementById("nome").value.trim();
   const bairro = document.getElementById("bairro").value.trim();
   const rua = document.getElementById("rua").value.trim();
   const numero = document.getElementById("numero").value.trim();
   const referencia = document.getElementById("referencia").value.trim();
-  if(!nome){ alert("Informe seu nome, por favor."); return; }
-  if(!bairro){ alert("Informe o bairro, por favor."); return; }
-  if(!rua){ alert("Informe o nome da rua, por favor."); return; }
-  if(!numero){ alert("Informe o nº da casa, por favor."); return; }
+  const faltando = [["nome",nome,"Informe seu nome, por favor."],["bairro",bairro,"Informe o bairro, por favor."],
+    ["rua",rua,"Informe o nome da rua, por favor."],["numero",numero,"Informe o nº da casa, por favor."]]
+    .find(([,v])=>!v);
+  if(faltando){
+    alert(faltando[2]);
+    const campo = document.getElementById(faltando[0]);
+    campo.scrollIntoView({behavior:"smooth", block:"center"});
+    setTimeout(()=>campo.focus(), 350);
+    return;
+  }
 
   let subtotal = 0;
   const linhas = ["Olá, Lótus! 🪷 Quero fazer um pedido:", ""];
@@ -1179,6 +1373,7 @@ document.getElementById("pix-ja-paguei").addEventListener("click", enviarPedidoW
 // aba deste mesmo aparelho aparecem aqui sem precisar recarregar.
 let assinaturaPromos = JSON.stringify(todosProdutos().map(p=>[p.id,p.promoAtiva,p.precoVigente,p.promoFim,p.desconto,p.estoque]));
 function revalidarPrecos(){
+  if(document.hidden) return;
   const nova = JSON.stringify(todosProdutos().map(p=>[p.id,p.promoAtiva,p.precoVigente,p.promoFim,p.desconto,p.estoque]));
   if(nova !== assinaturaPromos){
     assinaturaPromos = nova;
@@ -1188,17 +1383,18 @@ function revalidarPrecos(){
   }
 }
 setInterval(revalidarPrecos, 30000);
+document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) revalidarPrecos(); });
 window.addEventListener("storage", e=>{
   if(e.key === CHAVE_PRECOS){
-    try{ ajustesPrecos = JSON.parse(e.newValue || "{}"); }catch(err){ ajustesPrecos = {}; }
+    try{ ajustesPrecos = sanearAjustes(JSON.parse(e.newValue || "{}"), "precos"); }catch(err){ ajustesPrecos = {}; }
     revalidarPrecos();
   }
   if(e.key === CHAVE_ESTOQUE){
-    try{ ajustesEstoque = JSON.parse(e.newValue || "{}"); }catch(err){ ajustesEstoque = {}; }
+    try{ ajustesEstoque = sanearAjustes(JSON.parse(e.newValue || "{}"), "estoque"); }catch(err){ ajustesEstoque = {}; }
     revalidarPrecos();
   }
   if(e.key === CHAVE_ADMIN){
-    try{ produtosAdmin = JSON.parse(e.newValue || "[]"); }catch(err){ produtosAdmin = []; }
+    try{ produtosAdmin = sanearListaAdmin(JSON.parse(e.newValue || "[]")); }catch(err){ produtosAdmin = []; }
     construirCards(); aplicarFiltro(); atualizar();
   }
 });
@@ -1208,8 +1404,8 @@ window.addEventListener("storage", e=>{
 let editandoId = null;
 let fotoAtual = "";
 function salvarAdmin(){
-  try{ localStorage.setItem(CHAVE_ADMIN, JSON.stringify(produtosAdmin)); }
-  catch(e){ alert("Não foi possível salvar neste aparelho (memória cheia?). Tente uma foto menor ou exporte e apague produtos antigos."); }
+  try{ localStorage.setItem(CHAVE_ADMIN, JSON.stringify(produtosAdmin)); return true; }
+  catch(e){ alert("Não foi possível salvar neste aparelho (memória cheia?). Tente uma foto menor ou exporte e apague produtos antigos."); return false; }
 }
 function depoisDeMudarAdmin(){
   salvarAdmin();
@@ -1223,7 +1419,8 @@ function renderListaAdmin(){
   const lista = document.getElementById("lista-admin");
   lista.innerHTML = "";
   document.getElementById("adm-vazio").hidden = produtosAdmin.length > 0;
-  produtosAdmin.forEach(p=>{
+  produtosAdmin.forEach(pCad=>{
+    const p = aplicarAjustePreco({...pCad, id:"adm-"+pCad.id, estoque:estoqueDoProduto({...pCad, id:"adm-"+pCad.id})});
     const li = document.createElement("li");
     const det = [p.ml,p.peso].filter(Boolean).join(" • ");
     li.innerHTML = `
@@ -1235,7 +1432,7 @@ function renderListaAdmin(){
         <button type="button" class="excluir">Excluir</button>
       </span>`;
     li.querySelector(".editar").addEventListener("click",()=>{
-      editandoId = p.id; fotoAtual = p.img || "";
+      editandoId = pCad.id; fotoAtual = p.img || ""; mostrarPreviaFotoAdmin();
       document.getElementById("adm-nome").value = p.nome;
       document.getElementById("adm-marca").value = ["Natura","O Boticário","Avon","Eudora"].includes(p.marca) ? p.marca : "Outra";
       document.getElementById("adm-valor").value = formatarValorInput(p.preco);
@@ -1250,11 +1447,24 @@ function renderListaAdmin(){
     });
     li.querySelector(".excluir").addEventListener("click",()=>{
       if(!confirm(`Excluir "${p.nome}" da página?`)) return;
-      produtosAdmin = produtosAdmin.filter(x=>x.id!==p.id);
+      produtosAdmin = produtosAdmin.filter(x=>x.id!==pCad.id);
+      delete ajustesPrecos[p.id]; delete ajustesEstoque[p.id];
+      salvarPrecos(); salvarEstoque();
+      if(editandoId === pCad.id) limparFormularioAdmin();
+      carrinho.delete(p.id);
       depoisDeMudarAdmin();
     });
     lista.appendChild(li);
   });
+}
+function mostrarPreviaFotoAdmin(){
+  const caixa = document.getElementById("adm-foto-previa");
+  if(!caixa) return;
+  caixa.innerHTML = fotoAtual
+    ? `<img class="foto-previa-adm" src="${escapar(fotoAtual)}" alt="Foto atual do produto"><br><button type="button" class="btn-claro" id="adm-foto-remover" style="border-radius:999px;padding:9px 16px;font-weight:800;cursor:pointer;margin-top:6px">Remover foto</button>`
+    : "";
+  const btn = document.getElementById("adm-foto-remover");
+  if(btn) btn.addEventListener("click",()=>{ fotoAtual=""; document.getElementById("adm-foto").value=""; mostrarPreviaFotoAdmin(); });
 }
 function limparFormularioAdmin(){
   editandoId = null; fotoAtual = "";
@@ -1263,13 +1473,23 @@ function limparFormularioAdmin(){
   document.getElementById("adm-desconto").value = 0;
   document.getElementById("adm-salvar").textContent = "Adicionar produto à página";
   document.getElementById("adm-cancelar").classList.add("oculto");
+  document.getElementById("adm-estoque").value = 5;
+  mostrarPreviaFotoAdmin();
 }
 document.getElementById("adm-cancelar").addEventListener("click", limparFormularioAdmin);
 formatarCampoAoSair(document.getElementById("adm-valor"));
 document.getElementById("adm-foto").addEventListener("change", e=>{
   const arquivo = e.target.files[0];
   if(!arquivo) return;
+  const btnSalvar = document.getElementById("adm-salvar");
+  btnSalvar.disabled = true; btnSalvar.textContent = "Lendo a foto…";
   const img = new Image();
+  img.onerror = ()=>{
+    btnSalvar.disabled = false;
+    btnSalvar.textContent = editandoId ? "Salvar alterações" : "Adicionar produto à página";
+    alert("Não consegui ler essa foto. Tente outra imagem (JPG ou PNG).");
+    e.target.value = "";
+  };
   img.onload = ()=>{
     const max = 600;
     const escala = Math.min(1, max / Math.max(img.width, img.height));
@@ -1279,6 +1499,9 @@ document.getElementById("adm-foto").addEventListener("change", e=>{
     canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
     fotoAtual = canvas.toDataURL("image/jpeg", .82);
     URL.revokeObjectURL(img.src);
+    btnSalvar.disabled = false;
+    btnSalvar.textContent = editandoId ? "Salvar alterações" : "Adicionar produto à página";
+    mostrarPreviaFotoAdmin();
   };
   img.src = URL.createObjectURL(arquivo);
 });
@@ -1292,30 +1515,40 @@ document.getElementById("form-admin").addEventListener("submit", e=>{
   const peso = document.getElementById("adm-peso").value.trim();
   const estoque = Math.max(0, parseInt(document.getElementById("adm-estoque").value,10) || 0);
   const descontoBruto = parseValorBR(document.getElementById("adm-desconto").value);
-  const desconto = Math.min(100, Math.max(0, descontoBruto || 0));
+  const desconto = descontoBruto || 0;
+  if(desconto < 0 || desconto >= 100){ alert("O desconto precisa ficar entre 0 e 99% — 100% deixaria o produto grátis."); document.getElementById("adm-desconto").focus(); return; }
   if(!nome){ alert("Informe o nome do material."); return; }
   if(!(preco > 0)){ alert("Informe um valor válido, maior que zero. Use vírgula para os centavos, ex.: 150,90."); document.getElementById("adm-valor").focus(); return; }
   if(preco > 5000 && !confirm(`⚠️ Confira o valor de "${nome}": ${fmt(preco)}.\n\nÉ um valor bem alto para um cosmético. Confira a vírgula dos centavos (ex.: 149,90).\n\nSalvar mesmo assim?`)){ document.getElementById("adm-valor").focus(); return; }
   if(isNaN(descontoBruto)){ alert("O desconto precisa ser um número de 0 a 100, ex.: 10 ou 10,5."); document.getElementById("adm-desconto").focus(); return; }
+  const duplicado = todosProdutos().some(x=>x.id !== "adm-"+editandoId &&
+    normalizar(x.nome) === normalizar(nome) && normalizar(x.marca) === normalizar(marca));
+  if(duplicado && !confirm(`Já existe "${nome}" (${marca}) na loja. Cadastrar mesmo assim?`)) return;
   const dados = {nome, marca, preco, ml, peso, estoque, desconto, img: fotoAtual, icone:"🪷"};
   if(editandoId){
     const i = produtosAdmin.findIndex(x=>x.id===editandoId);
-    if(i>=0) produtosAdmin[i] = {...produtosAdmin[i], ...dados};
+    if(i<0){ alert("Este produto não existe mais neste aparelho. Recarregue a página e tente de novo."); return; }
+    produtosAdmin[i] = {...produtosAdmin[i], ...dados};
   } else {
     produtosAdmin.push({id: Date.now().toString(36) + Math.random().toString(36).slice(2,7), ...dados});
   }
-  depoisDeMudarAdmin();
+  if(!salvarAdmin()) return;
+  construirCards(); aplicarFiltro(); atualizar(); renderListaAdmin(); renderPrecosAdmin();
   limparFormularioAdmin();
-  alert("Produto salvo! Ele já aparece na vitrine neste aparelho. 🪷");
+  mostrarToast(`✓ ${nome} salvo — já aparece na vitrine neste aparelho.`);
 });
 document.getElementById("adm-exportar").addEventListener("click",()=>{
   if(produtosAdmin.length===0 && Object.keys(ajustesPrecos).length===0 && Object.keys(ajustesEstoque).length===0){ alert("Nenhum produto cadastrado, alteração de preço ou de estoque para exportar ainda."); return; }
-  const blob = new Blob([JSON.stringify({loja:"Lótus Cosméticos", produtos:produtosAdmin, precos:ajustesPrecos, estoques:ajustesEstoque}, null, 2)], {type:"application/json"});
+  const agora = new Date();
+  const carimbo = agora.toISOString().slice(0,10) + "-" + String(agora.getHours()).padStart(2,"0") + String(agora.getMinutes()).padStart(2,"0");
+  const blob = new Blob([JSON.stringify({loja:"Lótus Cosméticos", versao:2, catalogoIds:PRODUTOS.map(p=>p.id),
+    exportadoEm:agora.toISOString(), produtos:produtosAdmin, precos:ajustesPrecos, estoques:ajustesEstoque}, null, 2)], {type:"application/json"});
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "produtos-lotus.json";
+  a.download = `produtos-lotus-${carimbo}.json`;
   a.click();
-  URL.revokeObjectURL(a.href);
+  setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+  mostrarToast("⬇️ Arquivo exportado. Envie ele para publicar para todas as clientes.");
 });
 document.getElementById("adm-importar-arquivo").addEventListener("change", e=>{
   const arquivo = e.target.files[0];
@@ -1324,24 +1557,32 @@ document.getElementById("adm-importar-arquivo").addEventListener("change", e=>{
     const dados = JSON.parse(texto);
     const lista = Array.isArray(dados) ? dados : (dados.produtos || []);
     if(!Array.isArray(lista)) throw new Error("formato");
-    const validos = lista.filter(p=>p && p.nome && p.marca && Number(p.preco)>0).map(p=>({
-      id: p.id || (Date.now().toString(36)+Math.random().toString(36).slice(2,7)),
-      nome:String(p.nome), marca:String(p.marca), preco:Number(p.preco),
-      ml:String(p.ml||""), peso:String(p.peso||""),
-      estoque:Math.max(0,parseInt(p.estoque,10)||0),
-      desconto:Math.min(100,Math.max(0,Number(p.desconto)||0)),
-      img: typeof p.img==="string" && p.img.startsWith("data:image/") ? p.img : "",
-      icone:"🪷"
-    }));
-    const precosImportados = (dados && dados.precos && typeof dados.precos==="object" && !Array.isArray(dados.precos)) ? dados.precos : null;
-    const estoquesImportados = (dados && dados.estoques && typeof dados.estoques==="object" && !Array.isArray(dados.estoques)) ? dados.estoques : null;
+    const validos = sanearListaAdmin(lista);
+    const temPrecos = dados && dados.precos && typeof dados.precos==="object" && !Array.isArray(dados.precos);
+    const temEstoques = dados && dados.estoques && typeof dados.estoques==="object" && !Array.isArray(dados.estoques);
+    const precosImportados = temPrecos ? sanearAjustes(dados.precos, "precos") : null;
+    const estoquesImportados = temEstoques ? sanearAjustes(dados.estoques, "estoque") : null;
     if(validos.length===0 && !precosImportados && !estoquesImportados) throw new Error("vazio");
-    if(!confirm(`Importar ${validos.length} produto(s)${precosImportados ? ", as alterações de preço" : ""}${estoquesImportados ? " e o estoque" : ""}? Isso substitui os produtos cadastrados neste aparelho.`)) return;
-    produtosAdmin = validos;
+    const catalogoDivergente = dados && Array.isArray(dados.catalogoIds) &&
+      JSON.stringify(dados.catalogoIds) !== JSON.stringify(PRODUTOS.map(p=>p.id));
+    const resumo = `Importar deste arquivo:\n• ${validos.length} produto(s) cadastrado(s)` +
+      (precosImportados ? `\n• ${Object.keys(precosImportados).length} alteração(ões) de preço` : "") +
+      (estoquesImportados ? `\n• ${Object.keys(estoquesImportados).length} estoque(s) ajustado(s)` : "") +
+      (catalogoDivergente ? "\n\n⚠️ Este arquivo é de outra versão do catálogo — preços/estoque podem cair em produtos diferentes. Confira depois de importar." : "") +
+      "\n\nIsso substitui os dados deste aparelho. Um backup do estado atual será baixado antes.";
+    if(!confirm(resumo)) return;
+    const backup = new Blob([JSON.stringify({loja:"Lótus Cosméticos", versao:2, catalogoIds:PRODUTOS.map(p=>p.id),
+      produtos:produtosAdmin, precos:ajustesPrecos, estoques:ajustesEstoque}, null, 2)], {type:"application/json"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(backup);
+    a.download = "produtos-lotus-backup-antes-de-importar.json";
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+    if(validos.length || Array.isArray(dados.produtos)) produtosAdmin = validos;
     if(precosImportados){ ajustesPrecos = precosImportados; salvarPrecos(); }
     if(estoquesImportados){ ajustesEstoque = estoquesImportados; salvarEstoque(); }
     depoisDeMudarAdmin();
-    alert("Produtos importados! 🪷");
+    mostrarToast("✓ Importação concluída neste aparelho.");
   }).catch(()=>alert("Não consegui ler esse arquivo. Confira se é o arquivo exportado da Lótus (produtos-lotus.json)."));
   e.target.value = "";
 });
@@ -1356,6 +1597,7 @@ function paraInputDataHora(iso){
 }
 // Fluxo reduzido: escolher a marca -> buscar -> tocar no item -> colocar o valor.
 let precoMarcaSel = "Todas";
+let precoFiltroSel = "todos";
 let precoItemSel = null;
 const PRECO_MARCAS = ["Todas","Natura","O Boticário","Avon","Eudora","Cadastrados"];
 function promoErradaDe(p){
@@ -1370,6 +1612,41 @@ function selecionarItemPreco(id, rolar){
     const painel = document.getElementById("painel-preco");
     if(painel && painel.firstChild) painel.scrollIntoView({behavior:"smooth", block:"start"});
   }
+}
+function renderDashboardAdmin(produtos){
+  const caixa = document.getElementById("adm-dashboard");
+  if(!caixa) return;
+  const promos = produtos.filter(p=>p.promoAtiva).length;
+  const baixo = produtos.filter(p=>{const q=estoqueDoProduto(p); return q>0 && q<=2;}).length;
+  const esgotados = produtos.filter(p=>estoqueDoProduto(p)<=0).length;
+  const alterados = produtos.filter(p=>p.precoAlterado).length;
+  const cartoes = [
+    [produtos.length, "materiais na loja", "todos", false],
+    [promos, "promoções ativas", "promocoes", false],
+    [baixo, "estoque baixo (1–2)", "baixo", baixo>0],
+    [esgotados, "esgotados", "esgotados", esgotados>0],
+    [alterados, "preços alterados", "alterados", false],
+    [produtosAdmin.length, "cadastrados por você", "cadastrados", false]
+  ];
+  caixa.innerHTML = cartoes.map(([n,rot,filtro,alerta])=>
+    `<button type="button" class="adm-cartao${alerta ? " alerta" : ""}" data-dash-filtro="${filtro}"><strong>${n}</strong><span>${rot}</span></button>`).join("");
+  caixa.querySelectorAll("[data-dash-filtro]").forEach(b=>b.addEventListener("click",()=>{
+    if(b.dataset.dashFiltro === "cadastrados"){ precoMarcaSel = "Cadastrados"; precoFiltroSel = "todos"; }
+    else { precoMarcaSel = "Todas"; precoFiltroSel = b.dataset.dashFiltro; }
+    precoItemSel = null;
+    renderPrecosAdmin();
+    document.getElementById("adm-precos").scrollIntoView({behavior:"smooth"});
+  }));
+}
+function renderFiltrosPreco(){
+  const caixa = document.getElementById("preco-filtros");
+  if(!caixa) return;
+  const opcoes = [["todos","Todos"],["promocoes","🔥 Promoções"],["baixo","⚠️ Estoque baixo"],["esgotados","❌ Esgotados"],["alterados","💲 Preço alterado"]];
+  caixa.innerHTML = opcoes.map(([v,rot])=>
+    `<button type="button" data-preco-filtro="${v}" class="${precoFiltroSel===v ? "ativo" : ""}">${rot}</button>`).join("");
+  caixa.querySelectorAll("[data-preco-filtro]").forEach(b=>b.addEventListener("click",()=>{
+    precoFiltroSel = b.dataset.precoFiltro; precoItemSel = null; renderPrecosAdmin();
+  }));
 }
 function renderResumoPromosAdmin(produtos){
   const caixa = document.getElementById("resumo-promos-adm");
@@ -1423,23 +1700,76 @@ function renderEditorPreco(p){
       (!promoSalva && aj.promoPreco && aj.promoFim ? `<div class="promo-ativa" style="color:var(--texto-suave)">Promoção encerrada em ${formatarDataHora(aj.promoFim)} — preço já voltou ao normal.</div>` : "")}
     ${p.precoAlterado ? `<div><small>Preço alterado por você: ${fmt(p.precoBase)} (catálogo: ${fmt(p.precoCatalogo)})</small></div>` : ""}
     <div class="campos">
-      <div><label>Novo preço permanente (R$)</label>
-        <input type="text" inputmode="decimal" autocomplete="off" class="campo-novo" placeholder="Ex.: 149,90" value="${formatarValorInput(aj.precoNovo)}"></div>
-      <div><label>Preço promocional (R$)</label>
-        <input type="text" inputmode="decimal" autocomplete="off" class="campo-promo" placeholder="Ex.: 119,90" value="${formatarValorInput(aj.promoPreco)}"></div>
-      <div><label>Promoção até (data e hora)</label>
-        <input type="datetime-local" class="campo-fim" value="${aj.promoFim ? paraInputDataHora(aj.promoFim) : ""}"></div>
-      <div><label>📦 Quantidade em estoque</label>
-        <input type="number" min="0" step="1" inputmode="numeric" class="campo-estoque" value="${estoqueDoProduto(p)}">
+      <div><label for="campo-novo-${escapar(p.id)}">Novo preço permanente (R$)</label>
+        <input id="campo-novo-${escapar(p.id)}" type="text" inputmode="decimal" autocomplete="off" class="campo-novo" placeholder="Ex.: 149,90" value="${formatarValorInput(aj.precoNovo)}"></div>
+      <div><label for="campo-promo-${escapar(p.id)}">Preço promocional (R$)</label>
+        <input id="campo-promo-${escapar(p.id)}" type="text" inputmode="decimal" autocomplete="off" class="campo-promo" placeholder="Ex.: 119,90" value="${formatarValorInput(aj.promoPreco)}">
+        <div class="atalhos-editor">
+          <button type="button" data-promo-pct="10">−10%</button>
+          <button type="button" data-promo-pct="20">−20%</button>
+          <button type="button" data-promo-pct="30">−30%</button>
+        </div></div>
+      <div><label for="campo-fim-${escapar(p.id)}">Promoção até (data e hora)</label>
+        <input id="campo-fim-${escapar(p.id)}" type="datetime-local" class="campo-fim" value="${aj.promoFim ? paraInputDataHora(aj.promoFim) : ""}">
+        <div class="atalhos-editor">
+          <button type="button" data-promo-dias="1">+24h</button>
+          <button type="button" data-promo-dias="3">3 dias</button>
+          <button type="button" data-promo-dias="7">7 dias</button>
+        </div></div>
+      <div><label for="campo-estoque-${escapar(p.id)}">📦 Quantidade em estoque</label>
+        <input id="campo-estoque-${escapar(p.id)}" type="number" min="0" step="1" inputmode="numeric" class="campo-estoque" value="${estoqueDoProduto(p)}">
+        <div class="estoque-rapido">
+          <button type="button" data-estoque-delta="-1" aria-label="Diminuir estoque">−</button>
+          <button type="button" data-estoque-delta="1" aria-label="Aumentar estoque">+</button>
+          <button type="button" data-estoque-zero style="width:auto;border-radius:999px;padding:0 14px;font-size:13.5px">Esgotou</button>
+        </div>
         <small>A cliente vê essa quantidade no card. 0 = esgotado.</small></div>
     </div>
+    <div class="previa-editor" aria-live="polite"></div>
+    <small>Apagar um campo não remove o ajuste já salvo — use “Encerrar promoção” ou “Voltar ao preço do catálogo”.</small>
     <div class="botoes">
       <button type="button" class="btn-salvar salvar-preco">Salvar preço e estoque</button>
-      <button type="button" class="btn-claro restaurar-preco">Restaurar preço original</button>
+      ${aj.promoPreco ? `<button type="button" class="btn-claro encerrar-promo">Encerrar promoção</button>` : ""}
+      ${aj.precoNovo ? `<button type="button" class="btn-claro voltar-catalogo">Voltar ao preço do catálogo</button>` : ""}
+      <button type="button" class="btn-claro restaurar-preco">Restaurar tudo ao original</button>
       <button type="button" class="btn-claro voltar-lista-preco">↩️ Voltar à lista</button>
     </div>`;
   formatarCampoAoSair(linha.querySelector(".campo-novo"));
   formatarCampoAoSair(linha.querySelector(".campo-promo"));
+  const campoNovoEl = linha.querySelector(".campo-novo");
+  const campoPromoEl = linha.querySelector(".campo-promo");
+  const campoFimEl = linha.querySelector(".campo-fim");
+  const campoEstoqueEl = linha.querySelector(".campo-estoque");
+  function atualizarPrevia(){
+    const novo = valorInputPreco(campoNovoEl.value);
+    const promo = valorInputPreco(campoPromoEl.value);
+    const base = novo > 0 ? novo : p.precoBase;
+    const baseFinal = p.desconto > 0 ? base*(1-p.desconto/100) : base;
+    let txt = `👀 A cliente verá: <strong>${fmt(promo > 0 ? promo : baseFinal)}</strong>`;
+    if(promo > 0 && promo < baseFinal) txt += ` (−${Math.round((1-promo/baseFinal)*100)}%, de ${fmt(baseFinal)})`;
+    if(promo > 0 && campoFimEl.value) txt += ` até ${formatarDataHora(new Date(campoFimEl.value).toISOString())}`;
+    txt += ` • estoque ${campoEstoqueEl.value || 0}`;
+    linha.querySelector(".previa-editor").innerHTML = txt;
+  }
+  [campoNovoEl, campoPromoEl, campoFimEl, campoEstoqueEl].forEach(c=>c.addEventListener("input", atualizarPrevia));
+  atualizarPrevia();
+  linha.querySelectorAll("[data-promo-pct]").forEach(b=>b.addEventListener("click",()=>{
+    const novo = valorInputPreco(campoNovoEl.value);
+    const base = novo > 0 ? novo : p.precoBase;
+    const baseFinal = p.desconto > 0 ? base*(1-p.desconto/100) : base;
+    campoPromoEl.value = formatarValorInput(Math.round(baseFinal*(1-Number(b.dataset.promoPct)/100)*100)/100);
+    atualizarPrevia();
+  }));
+  linha.querySelectorAll("[data-promo-dias]").forEach(b=>b.addEventListener("click",()=>{
+    campoFimEl.value = paraInputDataHora(new Date(Date.now() + Number(b.dataset.promoDias)*86400000).toISOString());
+    atualizarPrevia();
+  }));
+  linha.querySelectorAll("[data-estoque-delta]").forEach(b=>b.addEventListener("click",()=>{
+    campoEstoqueEl.value = Math.max(0, (parseInt(campoEstoqueEl.value,10)||0) + Number(b.dataset.estoqueDelta));
+    atualizarPrevia();
+  }));
+  const btnZero = linha.querySelector("[data-estoque-zero]");
+  if(btnZero) btnZero.addEventListener("click",()=>{ campoEstoqueEl.value = 0; atualizarPrevia(); });
   linha.querySelector(".voltar-lista-preco").addEventListener("click",()=>{
     precoItemSel = null;
     renderPrecosAdmin();
@@ -1472,6 +1802,9 @@ function renderEditorPreco(p){
       campoNovo.focus(); campoNovo.select();
       return;
     }
+    if(((promo !== null && p.precoCatalogo > 0 && promo < p.precoCatalogo*0.3) ||
+        (novo !== null && p.precoCatalogo > 0 && novo < p.precoCatalogo*0.3)) &&
+       !confirm(`⚠️ Valor bem abaixo do catálogo (${fmt(p.precoCatalogo)}). Confira a vírgula — ex.: 149,90, não 1,49.\n\nSalvar mesmo assim?`)) return;
     if(promo !== null && !fimTxt){ alert("Informe até quando vai a promoção (data e hora)."); return; }
     const promoVencidaIgual = promo !== null && fimTxt && new Date(fimTxt).getTime() <= Date.now()
       && Math.round(promo*100)/100 === Number(aj.promoPreco);
@@ -1496,16 +1829,35 @@ function renderEditorPreco(p){
     construirCards(); aplicarFiltro(); atualizar();
     precoItemSel = null;
     renderPrecosAdmin();
-    alert(`"${p.nome}" salvo! Preço e estoque já aparecem na loja, aqui mesmo neste aparelho. 🪷`);
+    mostrarToast(`✓ ${p.nome} salvo — já aparece na loja neste aparelho. Lembre de exportar para publicar.`);
   });
-  linha.querySelector(".restaurar-preco").addEventListener("click",()=>{
-    if(!ajustesPrecos[p.id]){ alert("Este produto já está com o preço original."); return; }
-    delete ajustesPrecos[p.id];
-    salvarPrecos();
+  function aposAjuste(msg){
     construirCards(); aplicarFiltro(); atualizar();
     precoItemSel = null;
     renderPrecosAdmin();
-    alert(`"${p.nome}" voltou ao preço original. 🪷`);
+    mostrarToast(msg);
+  }
+  const btnEncerrar = linha.querySelector(".encerrar-promo");
+  if(btnEncerrar) btnEncerrar.addEventListener("click",()=>{
+    if(!confirm(`Encerrar a promoção de "${p.nome}" agora?`)) return;
+    const reg = {...(ajustesPrecos[p.id] || {})};
+    delete reg.promoPreco; delete reg.promoFim;
+    if(Object.keys(reg).length) ajustesPrecos[p.id] = reg; else delete ajustesPrecos[p.id];
+    salvarPrecos(); aposAjuste(`✓ Promoção de ${p.nome} encerrada.`);
+  });
+  const btnCatalogo = linha.querySelector(".voltar-catalogo");
+  if(btnCatalogo) btnCatalogo.addEventListener("click",()=>{
+    if(!confirm(`Voltar "${p.nome}" ao preço do catálogo (${fmt(p.precoCatalogo)})?`)) return;
+    const reg = {...(ajustesPrecos[p.id] || {})};
+    delete reg.precoNovo;
+    if(Object.keys(reg).length) ajustesPrecos[p.id] = reg; else delete ajustesPrecos[p.id];
+    salvarPrecos(); aposAjuste(`✓ ${p.nome} voltou ao preço do catálogo.`);
+  });
+  linha.querySelector(".restaurar-preco").addEventListener("click",()=>{
+    if(!ajustesPrecos[p.id]){ alert("Este produto já está com o preço original."); return; }
+    if(!confirm(`Restaurar "${p.nome}" ao original? Isso apaga o preço novo E a promoção salvos.`)) return;
+    delete ajustesPrecos[p.id];
+    salvarPrecos(); aposAjuste(`✓ ${p.nome} voltou ao preço original.`);
   });
   painel.appendChild(linha);
 }
@@ -1513,13 +1865,19 @@ function renderPrecosAdmin(){
   const caixa = document.getElementById("lista-precos");
   if(!caixa) return;
   const produtos = todosProdutos();
+  renderDashboardAdmin(produtos);
   renderResumoPromosAdmin(produtos);
   renderMarcasPreco(produtos);
+  renderFiltrosPreco();
   const termo = normalizar(document.getElementById("preco-busca").value.trim());
   const filtrados = produtos.filter(p=>{
     if(precoMarcaSel === "Cadastrados" && !p.id.startsWith("adm-")) return false;
     if(precoMarcaSel !== "Todas" && precoMarcaSel !== "Cadastrados" && p.marca !== precoMarcaSel) return false;
-    if(termo && !normalizar(p.nome + " " + p.marca).includes(termo)) return false;
+    if(termo && !termo.split(/\s+/).every(w=>normalizar(p.nome + " " + p.marca).includes(w))) return false;
+    if(precoFiltroSel === "promocoes" && !(p.promoAtiva || promoErradaDe(p)>0)) return false;
+    if(precoFiltroSel === "baixo" && !(estoqueDoProduto(p)>0 && estoqueDoProduto(p)<=2)) return false;
+    if(precoFiltroSel === "esgotados" && estoqueDoProduto(p)>0) return false;
+    if(precoFiltroSel === "alterados" && !p.precoAlterado) return false;
     return true;
   });
   caixa.innerHTML = filtrados.length===0
@@ -1547,7 +1905,7 @@ function renderPrecosAdmin(){
   });
   renderEditorPreco(precoItemSel ? produtos.find(p=>p.id===precoItemSel) : null);
 }
-document.getElementById("preco-busca").addEventListener("input", renderPrecosAdmin);
+let _buscaAdmT; document.getElementById("preco-busca").addEventListener("input", ()=>{ clearTimeout(_buscaAdmT); _buscaAdmT = setTimeout(renderPrecosAdmin, 130); });
 
 
 // ===== Administrador escondido: 5 toques no logo + codigo de 6 digitos =====
@@ -1573,6 +1931,10 @@ function trancarAdmin(){
   try{ localStorage.removeItem("lotus-adm-liberado"); }catch(e){}
   try{ sessionStorage.removeItem("lotus-adm-liberado"); }catch(e){}
 }
+document.querySelectorAll("[data-adm-ir]").forEach(b=>b.addEventListener("click",()=>{
+  const alvo = document.getElementById(b.dataset.admIr);
+  if(alvo) alvo.scrollIntoView({behavior:"smooth", block:"start"});
+}));
 function abrirModoAdmin(){
   renderListaAdmin();
   renderPrecosAdmin();
@@ -1591,15 +1953,30 @@ function fecharCodigoAdmin(){
   document.getElementById("adm-codigo-fundo").classList.add("oculto");
   document.getElementById("campo-codigo-adm").value = "";
 }
+let errosCodigoAdm = 0, bloqueioCodigoAte = 0;
+document.getElementById("campo-codigo-adm").addEventListener("input", e=>{
+  e.target.value = e.target.value.replace(/\D/g,"").slice(0,6);
+  if(e.target.value.length === 6) document.getElementById("form-codigo-adm").requestSubmit();
+});
 document.getElementById("form-codigo-adm").addEventListener("submit", e=>{
   e.preventDefault();
   const campo = document.getElementById("campo-codigo-adm");
+  const erro = document.getElementById("erro-codigo-adm");
+  if(Date.now() < bloqueioCodigoAte){
+    erro.textContent = "Muitas tentativas. Aguarde alguns segundos e tente de novo.";
+    erro.hidden = false;
+    return;
+  }
   if(hashAdm("lotus-adm::" + campo.value.trim()) === ADM_HASH){
+    errosCodigoAdm = 0;
     admDesbloqueadoNestaPagina = true;
     fecharCodigoAdmin();
     abrirModoAdmin();
   } else {
-    document.getElementById("erro-codigo-adm").hidden = false;
+    errosCodigoAdm++;
+    if(errosCodigoAdm >= 3) bloqueioCodigoAte = Date.now() + Math.min(60000, (errosCodigoAdm-2)*5000);
+    erro.textContent = "Código incorreto. Tente de novo.";
+    erro.hidden = false;
     campo.select();
   }
 });
@@ -1614,7 +1991,7 @@ document.addEventListener("keydown", e=>{
   document.getElementById(id).addEventListener("click", ()=>{
     trancarAdmin();
     abrirAba("inicio");
-    alert("Administrador trancado. 🔒 Para abrir de novo: 5 toques no logo + o código. O código será pedido sempre.");
+    mostrarToast("🔒 Administrador trancado.");
   }));
 // Se o navegador restaurar a pagina da memoria (voltar/avancar), tranca tambem.
 window.addEventListener("pageshow", e=>{
@@ -2826,7 +3203,7 @@ QRCode.createBytes = function(buffer, rsBlocks) {
 const PIX_CHAVE = "f3e333b3-f731-4b10-b06f-bf134aa22429";
 const PIX_RECEBEDOR = "MAX FELIPE DA SILVA";
 const PIX_CIDADE = "BEZERROS";
-const PIX_TXID = "LOTUS" + Date.now().toString(36).toUpperCase().slice(-8);
+let pixTxidAtual = ""; let pixTotalGerado = null;
 
 function pixCampo(id, valor){
   return id + String(valor.length).padStart(2, "0") + valor;
@@ -2844,7 +3221,7 @@ function pixCRC16(texto){
 }
 function gerarCodigoPix(valor){
   const conta = pixCampo("00", "br.gov.bcb.pix") + pixCampo("01", PIX_CHAVE);
-  const adicional = pixCampo("05", PIX_TXID);
+  const adicional = pixCampo("05", pixTxidAtual || "LOTUS");
   let payload =
     pixCampo("00", "01") +
     pixCampo("26", conta) +
@@ -2900,28 +3277,37 @@ function atualizarPix(){
   document.getElementById("pix-vazio").hidden = !vazio;
   document.getElementById("pix-conteudo").hidden = vazio;
   if(vazio){
+    pixTotalGerado = null;
     document.getElementById("pix-qr").innerHTML = "";
     document.getElementById("pix-codigo").value = "";
     document.getElementById("pix-valor").textContent = fmt(0);
     return;
   }
-  const codigo = gerarCodigoPix(totalPedidoAtual);
-  document.getElementById("pix-codigo").value = codigo;
-  document.getElementById("pix-valor").textContent = fmt(totalPedidoAtual);
-  desenharQrPix(codigo);
+  const totalCentavos = Math.round(totalPedidoAtual*100);
+  if(pixTotalGerado === totalCentavos && document.getElementById("pix-codigo").value) return;
+  pixTotalGerado = totalCentavos;
+  pixTxidAtual = "LOTUS" + Date.now().toString(36).toUpperCase().slice(-8);
+  try{
+    const codigo = gerarCodigoPix(totalCentavos/100);
+    document.getElementById("pix-codigo").value = codigo;
+    document.getElementById("pix-valor").textContent = fmt(totalCentavos/100);
+    desenharQrPix(codigo);
+  }catch(e){
+    document.getElementById("pix-codigo").value = "";
+    alert("Não consegui gerar o código Pix agora. Confira os itens ou pague na entrega e avise no WhatsApp. 🙂");
+  }
 }
 document.getElementById("pix-copiar").addEventListener("click", async ()=>{
   const campo = document.getElementById("pix-codigo");
   const botao = document.getElementById("pix-copiar");
-  try{
-    await navigator.clipboard.writeText(campo.value);
-  }catch(e){
-    campo.select();
-    document.execCommand("copy");
-  }
-  const original = botao.textContent;
-  botao.textContent = "✅ Código copiado!";
-  setTimeout(()=>{ botao.textContent = original; }, 2200);
+  let copiou = false;
+  try{ await navigator.clipboard.writeText(campo.value); copiou = true; }
+  catch(e){ campo.select(); try{ copiou = document.execCommand("copy"); }catch(err){ copiou = false; } }
+  const original = botao.dataset.textoOriginal || botao.textContent;
+  botao.dataset.textoOriginal = original;
+  botao.textContent = copiou ? "✅ Código copiado!" : "Selecione o código acima e copie manualmente";
+  clearTimeout(botao._t);
+  botao._t = setTimeout(()=>{ botao.textContent = original; }, 2600);
 });
 
 atualizar();
