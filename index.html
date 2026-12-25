@@ -237,6 +237,8 @@
   .preco-linha .cab{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
   .preco-linha .atual{font-weight:850}
   .preco-linha .promo-ativa{color:#c62828;font-weight:800;font-size:13px}
+  .preco-linha.promo-errada{border:2px solid #e63946;background:#fff5f5}
+  .preco-linha .promo-aviso-erro{margin-top:8px;padding:10px 12px;border-radius:12px;background:#ffe3e3;color:#8f1d1d;font-weight:850;font-size:13.5px;line-height:1.45}
   .preco-linha .campos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 12px}
   @media(max-width:640px){.preco-linha .campos{grid-template-columns:1fr}}
   .preco-linha input[type=datetime-local]{width:100%;padding:13px 16px;border:1.5px solid var(--borda);border-radius:14px;font-size:16px;background:#fff;color:var(--texto);font-family:inherit}
@@ -1164,6 +1166,7 @@ document.getElementById("form-admin").addEventListener("submit", e=>{
   const desconto = Math.min(100, Math.max(0, descontoBruto || 0));
   if(!nome){ alert("Informe o nome do material."); return; }
   if(!(preco > 0)){ alert("Informe um valor válido, maior que zero. Use vírgula para os centavos, ex.: 150,90."); document.getElementById("adm-valor").focus(); return; }
+  if(preco > 5000 && !confirm(`⚠️ Confira o valor de "${nome}": ${fmt(preco)}.\n\nÉ um valor bem alto para um cosmético. Confira a vírgula dos centavos (ex.: 149,90).\n\nSalvar mesmo assim?`)){ document.getElementById("adm-valor").focus(); return; }
   if(isNaN(descontoBruto)){ alert("O desconto precisa ser um número de 0 a 100, ex.: 10 ou 10,5."); document.getElementById("adm-desconto").focus(); return; }
   const dados = {nome, marca, preco, ml, peso, estoque, desconto, img: fotoAtual, icone:"🪷"};
   if(editandoId){
@@ -1230,13 +1233,16 @@ function renderPrecosAdmin(){
     if(termo && !normalizar(p.nome + " " + p.marca).includes(termo)) return;
     mostrados++;
     const aj = ajustesPrecos[p.id] || {};
+    const promoSalva = Number(aj.promoPreco) || 0;
+    const promoErrada = promoSalva > 0 && promoSalva >= p.precoAntigo;
     const linha = document.createElement("div");
-    linha.className = "preco-linha";
+    linha.className = "preco-linha" + (promoErrada ? " promo-errada" : "");
     linha.innerHTML = `
       <div class="cab">
         <span><strong>${escapar(p.nome)}</strong><br><small>${escapar(p.marca)} • preço do catálogo: ${fmt(p.precoCatalogo)}</small></span>
         <span class="atual">${fmt(precoFinal(p))}</span>
       </div>
+      ${promoErrada ? `<div class="promo-aviso-erro">⚠️ promoção acima do preço original — corrija ou restaure<br><small>Promoção salva: ${fmt(promoSalva)} • preço original: ${fmt(p.precoAntigo)}. Digite o valor certo com vírgula (ex.: 149,90) e salve, ou toque em “Restaurar preço original”.</small></div>` : ""}
       ${p.promoAtiva ? `<div class="promo-ativa">🔥 Em promoção (-${p.descontoPct}%) até ${formatarDataHora(p.promoFim)}</div>` :
         (aj.promoPreco && aj.promoFim ? `<div class="promo-ativa" style="color:var(--texto-suave)">Promoção encerrada em ${formatarDataHora(aj.promoFim)} — preço já voltou ao normal.</div>` : "")}
       ${p.precoAlterado ? `<div><small>Preço alterado por você: ${fmt(p.precoBase)} (catálogo: ${fmt(p.precoCatalogo)})</small></div>` : ""}
@@ -1260,9 +1266,25 @@ function renderPrecosAdmin(){
       const fimTxt = linha.querySelector(".campo-fim").value;
       if(novo !== null && !(novo > 0)){ alert("O novo preço precisa ser um valor maior que zero. Use vírgula para os centavos, ex.: 150,90."); linha.querySelector(".campo-novo").focus(); return; }
       if(promo !== null && !(promo > 0)){ alert("O preço promocional precisa ser um valor maior que zero. Use vírgula para os centavos, ex.: 150,90."); linha.querySelector(".campo-promo").focus(); return; }
+      if(novo === null && promo === null){ alert("Preencha o novo preço ou o preço promocional para salvar."); return; }
+      // Trava de sanidade: promocao nunca pode ser maior/igual ao preco atual.
+      // Evita o erro classico da virgula (149,90 virar 14990).
+      const basePromo = novo !== null ? novo : p.precoBase;
+      const precoAtualPromo = p.desconto > 0 ? basePromo * (1 - p.desconto/100) : basePromo;
+      if(promo !== null && promo >= precoAtualPromo){
+        alert(`O preço promocional precisa ser menor que o preço atual de ${fmt(precoAtualPromo)}.\n\nVocê digitou ${fmt(promo)}. Confira a vírgula dos centavos, ex.: 149,90.`);
+        const campoPromo = linha.querySelector(".campo-promo");
+        campoPromo.focus(); campoPromo.select();
+        return;
+      }
+      if(novo !== null && p.precoCatalogo > 0 && novo > p.precoCatalogo * 3 &&
+         !confirm(`⚠️ Confira o novo preço de "${p.nome}".\n\nPreço original: ${fmt(p.precoCatalogo)}\nNovo preço digitado: ${fmt(novo)}\n\nIsso é mais de 3 vezes o preço original. Confira a vírgula dos centavos (ex.: 149,90).\n\nSalvar mesmo assim?`)){
+        const campoNovo = linha.querySelector(".campo-novo");
+        campoNovo.focus(); campoNovo.select();
+        return;
+      }
       if(promo !== null && !fimTxt){ alert("Informe até quando vai a promoção (data e hora)."); return; }
       if(promo !== null && new Date(fimTxt).getTime() <= Date.now()){ alert("O fim da promoção precisa ser uma data/hora futura."); return; }
-      if(novo === null && promo === null){ alert("Preencha o novo preço ou o preço promocional para salvar."); return; }
       const registro = {};
       if(novo !== null) registro.precoNovo = Math.round(novo*100)/100;
       if(promo !== null){ registro.promoPreco = Math.round(promo*100)/100; registro.promoFim = new Date(fimTxt).toISOString(); }
