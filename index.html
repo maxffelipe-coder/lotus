@@ -236,7 +236,11 @@
   /* ===== Pagamento via Pix ===== */
 .pix-box{margin-top:16px;border:1.5px solid #bfe8e2;background:#f2fbfa;border-radius:18px;
     padding:20px 18px;text-align:center}
-.pix-box h4{font-size:18px;font-weight:850;margin-bottom:4px}
+.pix-box h4{font-size:18px;font-weight:850;margin-bottom:4px;display:flex;align-items:center;gap:9px}
+.logo-pix{width:30px;height:30px;flex-shrink:0;display:block}
+.pix-box .logo-pix{width:28px;height:28px}
+.btn-voltar-inicio{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:11px 20px;font-weight:850;cursor:pointer;margin-bottom:14px;font-size:15px}
+.btn-voltar-inicio .ic{width:18px;height:18px}
 .pix-box .pix-sub{color:var(--texto-suave);font-size:14.5px;line-height:1.5;margin-bottom:14px}
 .pix-box .pix-valor{font-size:26px;font-weight:900;color:#0b7a6e;margin:6px 0 2px}
 .pix-box .pix-recebedor{font-size:14.5px;color:var(--texto-suave);margin-bottom:14px}
@@ -578,11 +582,12 @@
   </section>
 
   <section class="pedido oculto" id="pedido">
+    <button type="button" class="btn-claro btn-voltar-inicio" id="voltar-inicio-pedido"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg>Voltar para a loja</button>
     <h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.6H8a1.8 1.8 0 0 1-1.8-1.6L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>Meu pedido</h3>
     <p class="sub">Confira os itens, preencha seus dados e envie. O pedido chega prontinho no WhatsApp da loja.</p>
     <div class="confirmacao-envio" id="confirmacao-envio" role="status" aria-live="polite" hidden></div>
     <ul id="itens-carrinho"></ul>
-    <p class="vazio" id="carrinho-vazio">Seu carrinho está vazio.<br>Escolha uma marca acima e toque em “Adicionar” nos produtos que você quer.<br><br><button type="button" class="btn-claro" id="ver-produtos-vazio" style="border-radius:999px;padding:12px 22px;font-weight:850;cursor:pointer">Ver produtos</button></p>
+    <p class="vazio" id="carrinho-vazio">Seu carrinho está vazio.<br>Volte para a loja e toque em “Adicionar” nos produtos que você quer.<br><br><button type="button" class="btn-claro" id="ver-produtos-vazio" style="border-radius:999px;padding:12px 22px;font-weight:850;cursor:pointer">Ver produtos</button></p>
     <div class="resumo-valores" id="resumo-valores" hidden>
       <div class="linha"><span>Subtotal dos produtos</span><strong id="subtotal">R$ 0,00</strong></div>
       <div class="linha"><span id="taxa-rotulo">Taxa de entrega (Bezerros/PE)</span><strong id="taxa-valor">R$ 8,00</strong></div>
@@ -618,7 +623,7 @@
         <span class="simbolo"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 9.5h.01M18 14.5h.01"/></svg></span>Dinheiro na entrega
       </button>
       <button type="button" role="radio" aria-checked="true" data-pagamento="Pix" class="selecionado">
-        <span class="simbolo"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="9" width="14" height="14" rx="2.5" transform="rotate(45 16 16)" fill="none" stroke="#159b8c" stroke-width="2.6"/><rect x="12.6" y="12.6" width="6.8" height="6.8" rx="1.4" transform="rotate(45 16 16)" fill="#159b8c"/></svg></span>Pix
+        <span class="simbolo"><svg class="logo-pix" viewBox="0 0 32 32" role="img" aria-label="Pix" focusable="false"><defs><clipPath id="pix-recorte-pagamento"><path d="M16 1.6c.9 0 1.7.4 2.3 1L29.4 13.7c.6.6 1 1.4 1 2.3s-.4 1.7-1 2.3L18.3 29.4c-.6.6-1.4 1-2.3 1s-1.7-.4-2.3-1L2.6 18.3c-.6-.6-1-1.4-1-2.3s.4-1.7 1-2.3L13.7 2.6c.6-.6 1.4-1 2.3-1Z"/></clipPath></defs><g clip-path="url(#pix-recorte-pagamento)"><rect x="0" y="0" width="32" height="32" fill="#32BCAD"/><path d="M4.5 4.5Q16 13.2 27.5 27.5" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M27.5 4.5Q16 13.2 4.5 27.5" fill="none" stroke="#fff" stroke-width="2.4"/></g></svg></span>Pix
       </button>
       <button type="button" role="radio" aria-checked="false" data-pagamento="Cartão na entrega">
         <span class="simbolo"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M2.5 10h19M6 15h4"/></svg></span>Cartão na entrega
@@ -648,7 +653,7 @@
     </div>
 
     <div class="pix-box" id="pix-box">
-      <h4>Pagamento via Pix</h4>
+      <h4><svg class="logo-pix" viewBox="0 0 32 32" role="img" aria-label="Pix" focusable="false"><defs><clipPath id="pix-recorte-caixa"><path d="M16 1.6c.9 0 1.7.4 2.3 1L29.4 13.7c.6.6 1 1.4 1 2.3s-.4 1.7-1 2.3L18.3 29.4c-.6.6-1.4 1-2.3 1s-1.7-.4-2.3-1L2.6 18.3c-.6-.6-1-1.4-1-2.3s.4-1.7 1-2.3L13.7 2.6c.6-.6 1.4-1 2.3-1Z"/></clipPath></defs><g clip-path="url(#pix-recorte-caixa)"><rect x="0" y="0" width="32" height="32" fill="#32BCAD"/><path d="M4.5 4.5Q16 13.2 27.5 27.5" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M27.5 4.5Q16 13.2 4.5 27.5" fill="none" stroke="#fff" stroke-width="2.4"/></g></svg>Pagamento via Pix</h4>
       <p class="pix-sub">Pague pelo QR Code ou pelo código copia e cola, já com o valor total do pedido.</p>
       <p class="pix-sub" id="pix-vazio">Adicione produtos ao carrinho para gerar o código Pix com o valor do pedido.</p>
       <div id="pix-conteudo" hidden>
@@ -1392,6 +1397,9 @@ function abrirAba(aba){
   const inicioExtraAba = document.getElementById("inicio-extra");
   if(inicioExtraAba) inicioExtraAba.classList.toggle("oculto", aba!== "inicio");
   document.getElementById("pedido").classList.toggle("oculto",!ehPedido);
+  // No Meu Pedido as abas das marcas somem: a cliente fica so no pedido.
+  // Elas voltam ao voltar para a loja (botao/logo) ou finalizar o pedido.
+  document.querySelector(".categorias").classList.toggle("oculto", ehPedido);
   document.getElementById("afiliados").classList.toggle("oculto",!ehAfiliados);
   document.getElementById("admin").classList.toggle("oculto",!ehAdmin);
   atualizarBannerPromos();
@@ -1433,6 +1441,7 @@ document.getElementById("hero-ver-produtos").addEventListener("click",()=>{
 });
 aplicarFiltro();
 document.getElementById("topo-pedido").addEventListener("click",()=>abrirAba("pedido"));
+document.getElementById("voltar-inicio-pedido").addEventListener("click",()=>abrirAba("inicio"));
 let toquesLogo = 0, ultimoToqueLogo = 0;
 document.getElementById("logo-inicio").addEventListener("click",e=>{
   e.preventDefault();
@@ -1613,7 +1622,11 @@ function zerarCarrinhoAposEnvio(foiPix){
     ? "Pedido aberto no WhatsApp! Confira e toque em enviar por lá. Seu carrinho aqui já foi zerado. Se ainda não anexou o comprovante, volte ao WhatsApp e envie por lá."
     : "Pedido aberto no WhatsApp! Confira e toque em enviar por lá. Seu carrinho aqui já foi zerado para uma nova compra.";
   confirmacao.hidden = false;
-  document.getElementById("pedido").scrollIntoView({behavior:"smooth", block:"start"});
+  // Pedido finalizado: volta para a loja e as abas das marcas reaparecem.
+  abrirAba("inicio");
+  mostrarToast(foiPix
+    ? "Pedido aberto no WhatsApp! Envie a mensagem e anexe o comprovante por lá."
+    : "Pedido aberto no WhatsApp! Confira e toque em enviar por lá.");
 }
 
 function enviarPedidoWhatsApp(){
