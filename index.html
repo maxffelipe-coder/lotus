@@ -2177,11 +2177,13 @@ function renderDashboardAdmin(produtos){
 function renderFiltrosPreco(){
   const caixa = document.getElementById("preco-filtros");
   if(!caixa) return;
-  const opcoes = [["todos","Todos"],["promocoes","Promoções"],["baixo","Estoque baixo"],["esgotados","Esgotados"],["ocultos","Ocultos"],["alterados","Preço alterado"]];
+  const opcoes = [["promocoes","Promoções"],["baixo","Estoque baixo"],["esgotados","Esgotados"],["ocultos","Ocultos"],["alterados","Preço alterado"]];
   caixa.innerHTML = opcoes.map(([v,rot])=>
-    `<button type="button" data-preco-filtro="${v}" class="${precoFiltroSel===v ? "ativo" : ""}">${rot}</button>`).join("");
+    `<button type="button" data-preco-filtro="${v}" aria-pressed="${precoFiltroSel===v}" class="${precoFiltroSel===v ? "ativo" : ""}">${rot}</button>`).join("");
   caixa.querySelectorAll("[data-preco-filtro]").forEach(b=>b.addEventListener("click",()=>{
-    precoFiltroSel = b.dataset.precoFiltro; precoItemSel = null; renderPrecosAdmin();
+    // Sem botão "Todos": tocar de novo no filtro ativo volta à lista da marca.
+    precoFiltroSel = precoFiltroSel===b.dataset.precoFiltro ? "todos" : b.dataset.precoFiltro;
+    precoItemSel = null; renderPrecosAdmin();
   }));
 }
 function renderResumoPromosAdmin(produtos){
