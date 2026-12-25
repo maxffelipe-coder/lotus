@@ -204,6 +204,26 @@
 .pagamentos button:hover{border-color:var(--lavanda)}
 .pagamentos button.selecionado{background:#f4effb;border-color:var(--roxo);color:var(--texto);
     box-shadow:0 4px 14px rgba(118,82,173,.18)}
+.aviso-pagamento{margin-top:14px;border:1.5px solid #d9c8f5;background:#f8f3fe;border-radius:16px;
+    padding:16px;color:#4c356e;line-height:1.5}
+.aviso-pagamento h4{font-size:16.5px;font-weight:850;margin-bottom:5px;display:flex;align-items:center;gap:8px}
+.aviso-pagamento p{font-size:14.5px;color:var(--texto-suave)}
+.opcoes-troco{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.opcoes-troco button{border:1.5px solid var(--borda);background:#fff;color:var(--texto);border-radius:999px;
+    padding:11px 15px;font-size:14.5px;font-weight:800;min-height:46px;cursor:pointer}
+.opcoes-troco button.selecionado{background:var(--roxo);border-color:var(--roxo);color:#fff}
+.troco-outro{margin-top:12px}
+.troco-outro label{margin-top:0}
+.troco-resultado{margin-top:10px;font-size:14.5px;font-weight:800;color:#17663a}
+.troco-resultado.erro{color:#b42318}
+.preco-item .selo.oculto{background:#ece7f3;color:#4c356e}
+.preco-item.item-oculto{opacity:.72;background:#f4f1f8}
+.visibilidade-editor{border:1.5px solid #d9c8f5;background:#f8f3fe;border-radius:14px;padding:14px;margin-top:14px;line-height:1.5}
+.visibilidade-editor strong{display:block;margin-bottom:4px}
+.visibilidade-editor p{font-size:14px;color:var(--texto-suave);margin-bottom:10px}
+.visibilidade-editor button{border:0;border-radius:999px;padding:12px 18px;font-size:14.5px;font-weight:850;cursor:pointer}
+.btn-ocultar-loja{background:#4c2a85;color:#fff}
+.btn-mostrar-loja{background:#e7f6ec;color:#17663a;border:1.5px solid #a8dfba!important}
   label{display:block;font-size:14px;font-weight:700;margin:14px 0 6px}
   input[type=text]{width:100%;padding:13px 16px;border:1.5px solid var(--borda);border-radius:14px;
     font-size:16px;background:#fff;color:var(--texto);font-family:inherit}
@@ -605,6 +625,27 @@
       </button>
     </div>
 
+    <div class="aviso-pagamento" id="aviso-dinheiro" hidden>
+      <h4>Pagamento em dinheiro na entrega</h4>
+      <p>Precisa de troco? Selecione abaixo para a loja já levar o troco certo.</p>
+      <div class="opcoes-troco" id="opcoes-troco" role="radiogroup" aria-label="Precisa de troco?">
+        <button type="button" role="radio" aria-checked="true" data-troco="0" class="selecionado">Não precisa</button>
+        <button type="button" role="radio" aria-checked="false" data-troco="50">Troco para R$ 50</button>
+        <button type="button" role="radio" aria-checked="false" data-troco="100">Troco para R$ 100</button>
+        <button type="button" role="radio" aria-checked="false" data-troco="200">Troco para R$ 200</button>
+        <button type="button" role="radio" aria-checked="false" data-troco="outro">Outro valor</button>
+      </div>
+      <div class="troco-outro" id="troco-outro" hidden>
+        <label for="troco-valor">Troco para quanto? (R$)</label>
+        <input id="troco-valor" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex.: 150,00">
+      </div>
+      <p class="troco-resultado" id="troco-resultado" aria-live="polite"></p>
+    </div>
+
+    <div class="aviso-pagamento" id="aviso-cartao" hidden>
+      <h4>Pagamento no cartão na entrega</h4>
+      <p><strong>A cobrança será efetuada na hora da entrega.</strong> A loja leva a maquininha e você paga quando receber o pedido.</p>
+    </div>
 
     <div class="pix-box" id="pix-box">
       <h4>Pagamento via Pix</h4>
@@ -703,8 +744,8 @@
 
 
     <h3 id="adm-precos" style="margin-top:34px;font-size:20px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 12.5v-9h9L21 12l-8.5 8.5-9-8Z"/><circle cx="8" cy="8" r="1.6"/></svg>Edição de preços, promoções e estoque</h3>
-    <p class="sub">Altere o preço, a <strong>quantidade em estoque</strong> ou coloque qualquer material em <strong>promoção por tempo limitado</strong>. Cada material do catálogo começa com <strong>5 unidades em estoque</strong>, e a cliente vê essa quantidade no card. Ao salvar, a alteração <strong>reflete na loja imediatamente neste aparelho</strong> — promoção vencida volta sozinha ao preço normal.</p>
-    <p class="aviso-admin"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8h.01"/></svg> <strong>Importante:</strong> como o site ainda não tem banco de dados online, as alterações de preço e de estoque aparecem na loja <strong>neste mesmo aparelho</strong>. Para <strong>todas as clientes</strong> receberem a alteração, toque em <strong>“Exportar produtos”</strong> (o arquivo já leva os preços e o estoque junto) e envie para publicar no site.</p>
+    <p class="sub">Altere o preço, a <strong>quantidade em estoque</strong>, oculte um material que acabou ou coloque qualquer material em <strong>promoção por tempo limitado</strong>. Cada material do catálogo começa com <strong>5 unidades em estoque</strong>, e a cliente vê essa quantidade no card. Ao salvar, a alteração <strong>reflete na loja imediatamente neste aparelho</strong> — promoção vencida volta sozinha ao preço normal.</p>
+    <p class="aviso-admin"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8h.01"/></svg> <strong>Importante:</strong> como o site ainda não tem banco de dados online, as alterações de preço e de estoque aparecem na loja <strong>neste mesmo aparelho</strong>. Para <strong>todas as clientes</strong> receberem a alteração, toque em <strong>“Exportar produtos”</strong> (o arquivo já leva preços, estoque e materiais ocultos junto) e envie para publicar no site.</p>
     <div id="resumo-promos-adm"></div>
     <p class="preco-passos">1. Escolha a marca &nbsp;→&nbsp; 2. ache o item &nbsp;→&nbsp; 3. toque nele e coloque o valor e o estoque</p>
     <div class="preco-marcas" id="preco-marcas" role="group" aria-label="Escolher a marca"></div>
@@ -979,6 +1020,7 @@ function sanearAjustes(obj, tipo){
   if(!obj || typeof obj!== "object" || Array.isArray(obj)) return saida;
   Object.entries(obj).forEach(([id,v])=>{
     if(tipo === "estoque"){ const q = parseInt(v,10); if(!isNaN(q)) saida[id] = Math.max(0,q); return; }
+    if(tipo === "ocultos"){ if(v === true) saida[id] = true; return; }
     if(!v || typeof v!== "object") return;
     const reg = {};
     if(Number(v.precoNovo) > 0 && isFinite(Number(v.precoNovo))) reg.precoNovo = Math.round(Number(v.precoNovo)*100)/100;
@@ -1034,6 +1076,16 @@ function estoqueDoProduto(p){
   const q = parseInt(salvo,10);
   return (salvo === undefined || isNaN(q)) ? ESTOQUE_PADRAO : Math.max(0,q);
 }
+// ===== Visibilidade na loja (ADM pode ocultar material que acabou) =====
+const CHAVE_VISIBILIDADE = "lotus_visibilidade";
+let produtosOcultos = {};
+try{ produtosOcultos = JSON.parse(localStorage.getItem(CHAVE_VISIBILIDADE) || "{}"); }catch(e){ produtosOcultos = {}; }
+produtosOcultos = sanearAjustes(produtosOcultos, "ocultos");
+function salvarVisibilidade(){
+  try{ localStorage.setItem(CHAVE_VISIBILIDADE, JSON.stringify(produtosOcultos)); return true; }
+  catch(e){ alert("Não foi possível salvar a visibilidade neste aparelho (memória cheia?)."); return false; }
+}
+function produtoOculto(p){ return !!(p && produtosOcultos[p.id]); }
 function textoEstoque(p){
   const q = estoqueDoProduto(p);
   if(q <= 0) return {q, classe:"esgotado", texto:`${icone("x")} Esgotado`};
@@ -1064,11 +1116,12 @@ function aplicarAjustePreco(p){
 const precoFinal = p => (p.precoVigente!== undefined ? p.precoVigente : (p.desconto > 0 ? p.preco * (1 - p.desconto/100) : p.preco));
 function todosProdutos(){
   return [
-...PRODUTOS.map((p,i)=>{ const id=p.id || ("base-"+i); return aplicarAjustePreco({...p, id, desconto:0, estoque:estoqueDoProduto({id})}); }),
-...produtosAdmin.map(p=>aplicarAjustePreco({...p, id:"adm-"+p.id, estoque:estoqueDoProduto({...p, id:"adm-"+p.id})}))
+...PRODUTOS.map((p,i)=>{ const id=p.id || ("base-"+i); return aplicarAjustePreco({...p, id, desconto:0, estoque:estoqueDoProduto({id}), oculto:!!produtosOcultos[id]}); }),
+...produtosAdmin.map(p=>{ const id="adm-"+p.id; return aplicarAjustePreco({...p, id, estoque:estoqueDoProduto({...p, id}), oculto:!!produtosOcultos[id]}); })
   ];
 }
 function produtoPorId(id){ return todosProdutos().find(p=>p.id===id); }
+function produtosVisiveisLoja(){ return todosProdutos().filter(p=>!p.oculto); }
 
 function criarCardProduto(p, indice){
     const est = textoEstoque(p);
@@ -1127,7 +1180,7 @@ function construirPrateleiras(produtos){
   if(!area) return;
   area.innerHTML = "";
   const porId = new Map(produtos.map(p=>[p.id,p]));
-  const promos = produtos.filter(p=>(p.promoAtiva || p.desconto > 0) && estoqueDoProduto(p) > 0);
+  const promos = produtos.filter(p=>!p.oculto && (p.promoAtiva || p.desconto > 0) && estoqueDoProduto(p) > 0);
   const idsDestaque = [...new Set([...promos.map(p=>p.id), ...DESTAQUES_INICIO,
     ...produtos.filter(p=>p.id.startsWith("adm-")).map(p=>p.id)])].slice(0,14);
   const prateleiras = [
@@ -1155,7 +1208,7 @@ function construirPrateleiras(produtos){
   area.appendChild(fragmento);
 }
 function construirCards(){
-  const produtos = todosProdutos();
+  const produtos = produtosVisiveisLoja();
   grade.innerHTML = "";
   const fragmento = document.createDocumentFragment();
   produtos.forEach((p, indice)=>fragmento.appendChild(criarCardProduto(p, indice)));
@@ -1165,7 +1218,7 @@ function construirCards(){
   atualizarBannerPromos();
 }
 function produtosEmPromocao(){
-  return todosProdutos().filter(p=>(p.promoAtiva || p.desconto > 0) && estoqueDoProduto(p) > 0);
+  return produtosVisiveisLoja().filter(p=>(p.promoAtiva || p.desconto > 0) && estoqueDoProduto(p) > 0);
 }
 
 // ===== Banner principal: SO aparece com item promocional =====
@@ -1402,10 +1455,13 @@ document.getElementById("busca").addEventListener("input",()=>{
 function taxaAtual(){ return TAXA_ENTREGA; }
 
 function atualizar(){
+  let removidosOcultos = [];
   // Se o estoque diminuiu, o carrinho nao passa do disponivel.
+  // Produto ocultado pelo ADM sai do carrinho para nao ser vendido sem aparecer na loja.
   [...carrinho.entries()].forEach(([id,qtd])=>{
     const p = produtoPorId(id);
     if(!p){ carrinho.delete(id); return; }
+    if(p.oculto){ removidosOcultos.push(p.nome); carrinho.delete(id); return; }
     const disp = estoqueDoProduto(p);
     if(disp <= 0) carrinho.delete(id);
     else if(qtd > disp) carrinho.set(id, disp);
@@ -1461,6 +1517,8 @@ function atualizar(){
   if(mostrarBarra) barra.innerHTML = `${icone("sacola")} Ver meu pedido • ${qtdTotal} ${qtdTotal===1 ? "item" : "itens"} • ${fmt(totalPedidoAtual)}`;
   atualizarPendenciasPix();
   atualizarPix();
+  atualizarAvisosPagamento();
+  if(removidosOcultos.length) mostrarToast(`Produto retirado do pedido por estar indisponível: ${removidosOcultos.join(", ")}.`);
 }
 
 function camposFaltandoPedido(){
@@ -1483,6 +1541,46 @@ function atualizarPendenciasPix(){
 document.getElementById("barra-pedido").addEventListener("click", ()=>abrirAba("pedido"));
 document.getElementById("ver-produtos-vazio").addEventListener("click", ()=>abrirAba("inicio"));
 let pagamentoSelecionado = "Pix";
+let trocoSelecionado = 0; // 0 = nao precisa; numero = troco para; "outro" = campo livre
+function valorTrocoSelecionado(){
+  if(trocoSelecionado === "outro"){
+    const campo = document.getElementById("troco-valor");
+    return campo ? parseValorBR(campo.value) : null;
+  }
+  return Number(trocoSelecionado) || 0;
+}
+function atualizarAvisosPagamento(){
+  const avisoDinheiro = document.getElementById("aviso-dinheiro");
+  const avisoCartao = document.getElementById("aviso-cartao");
+  if(!avisoDinheiro || !avisoCartao) return;
+  avisoDinheiro.hidden = pagamentoSelecionado !== "Dinheiro na entrega";
+  avisoCartao.hidden = pagamentoSelecionado !== "Cartão na entrega";
+  const outro = document.getElementById("troco-outro");
+  if(outro) outro.hidden = trocoSelecionado !== "outro";
+  document.querySelectorAll("#opcoes-troco button").forEach(b=>{
+    const ativo = String(b.dataset.troco) === String(trocoSelecionado);
+    b.classList.toggle("selecionado", ativo);
+    b.setAttribute("aria-checked", ativo ? "true" : "false");
+  });
+  const resultado = document.getElementById("troco-resultado");
+  if(!resultado) return;
+  resultado.classList.remove("erro");
+  const valor = valorTrocoSelecionado();
+  if(valor === 0){ resultado.textContent = "Sem troco: pague o valor exato do pedido na entrega."; return; }
+  if(valor === null || isNaN(valor) || valor <= 0){
+    resultado.textContent = "Informe um valor válido para o troco, maior que o total do pedido.";
+    resultado.classList.add("erro");
+    return;
+  }
+  if(totalPedidoAtual > 0 && valor <= totalPedidoAtual){
+    resultado.textContent = `O valor do troco precisa ser maior que o total do pedido (${fmt(totalPedidoAtual)}).`;
+    resultado.classList.add("erro");
+    return;
+  }
+  resultado.textContent = totalPedidoAtual > 0
+    ? `Troco para ${fmt(valor)}: a loja levará ${fmt(valor - totalPedidoAtual)} de troco.`
+    : `Troco para ${fmt(valor)}.`;
+}
 document.querySelectorAll("#pagamentos button").forEach(btn=>{
   btn.addEventListener("click",()=>{
     pagamentoSelecionado = btn.dataset.pagamento;
@@ -1492,8 +1590,18 @@ document.querySelectorAll("#pagamentos button").forEach(btn=>{
       b.setAttribute("aria-checked", ativo ? "true" : "false");
     });
     atualizarPix();
+    atualizarAvisosPagamento();
   });
 });
+document.querySelectorAll("#opcoes-troco button").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    trocoSelecionado = btn.dataset.troco === "outro" ? "outro" : Number(btn.dataset.troco);
+    atualizarAvisosPagamento();
+    if(trocoSelecionado === "outro") document.getElementById("troco-valor").focus();
+  });
+});
+document.getElementById("troco-valor").addEventListener("input", atualizarAvisosPagamento);
+formatarCampoAoSair(document.getElementById("troco-valor"));
 
 function zerarCarrinhoAposEnvio(foiPix){
   // A mensagem já foi montada e o WhatsApp já foi aberto antes desta limpeza.
@@ -1527,6 +1635,21 @@ function enviarPedidoWhatsApp(){
     return;
   }
 
+  const totalParaTroco = [...carrinho.entries()].reduce((soma,[id,qtd])=>{
+    const p = produtoPorId(id); return p && !p.oculto ? soma + precoFinal(p)*qtd : soma;
+  }, taxaAtual());
+  if(pagamentoSelecionado === "Dinheiro na entrega"){
+    const valorTroco = valorTrocoSelecionado();
+    if(valorTroco !== 0 && (valorTroco === null || isNaN(valorTroco) || valorTroco <= totalParaTroco)){
+      alert(`Confira o troco: informe um valor maior que o total do pedido (${fmt(totalParaTroco)}), ou selecione “Não precisa”.`);
+      atualizarAvisosPagamento();
+      const alvo = trocoSelecionado === "outro" ? document.getElementById("troco-valor") : document.getElementById("aviso-dinheiro");
+      alvo.scrollIntoView({behavior:"smooth", block:"center"});
+      if(trocoSelecionado === "outro") setTimeout(()=>alvo.focus(), 350);
+      return;
+    }
+  }
+
   let subtotal = 0;
   const linhas = ["Olá, Lótus Cosméticos! Quero fazer um pedido:", ""];
   carrinho.forEach((qtd,id)=>{
@@ -1549,6 +1672,14 @@ function enviarPedidoWhatsApp(){
   if(pagamentoSelecionado === "Pix"){
     linhas.push("Pagamento: Pix — já paguei pelo código gerado no site.");
     linhas.push("Vou anexar o comprovante aqui na conversa.");
+  } else if(pagamentoSelecionado === "Dinheiro na entrega") {
+    linhas.push("Pagamento: Dinheiro na entrega.");
+    const valorTroco = valorTrocoSelecionado();
+    if(valorTroco > 0) linhas.push(`Troco para: ${fmt(valorTroco)} (levar ${fmt(valorTroco - (subtotal + taxaMsg))} de troco).`);
+    else linhas.push("Troco: não precisa.");
+  } else if(pagamentoSelecionado === "Cartão na entrega") {
+    linhas.push("Pagamento: Cartão na entrega.");
+    linhas.push("A cobrança será efetuada na hora da entrega (levar a maquininha).");
   } else {
     linhas.push(`Pagamento: ${pagamentoSelecionado}`);
   }
@@ -1567,10 +1698,10 @@ document.getElementById("pix-ja-paguei").addEventListener("click", enviarPedidoW
 
 // Promoção vencida volta sozinha ao preço normal; alterações do ADM em outra
 // aba deste mesmo aparelho aparecem aqui sem precisar recarregar.
-let assinaturaPromos = JSON.stringify(todosProdutos().map(p=>[p.id,p.promoAtiva,p.precoVigente,p.promoFim,p.desconto,p.estoque]));
+let assinaturaPromos = JSON.stringify(todosProdutos().map(p=>[p.id,p.promoAtiva,p.precoVigente,p.promoFim,p.desconto,p.estoque,p.oculto]));
 function revalidarPrecos(){
   if(document.hidden) return;
-  const nova = JSON.stringify(todosProdutos().map(p=>[p.id,p.promoAtiva,p.precoVigente,p.promoFim,p.desconto,p.estoque]));
+  const nova = JSON.stringify(todosProdutos().map(p=>[p.id,p.promoAtiva,p.precoVigente,p.promoFim,p.desconto,p.estoque,p.oculto]));
   if(nova!== assinaturaPromos){
     assinaturaPromos = nova;
     construirCards();
@@ -1588,6 +1719,11 @@ window.addEventListener("storage", e=>{
   if(e.key === CHAVE_ESTOQUE){
     try{ ajustesEstoque = sanearAjustes(JSON.parse(e.newValue || "{}"), "estoque"); }catch(err){ ajustesEstoque = {}; }
     revalidarPrecos();
+  }
+  if(e.key === CHAVE_VISIBILIDADE){
+    try{ produtosOcultos = sanearAjustes(JSON.parse(e.newValue || "{}"), "ocultos"); }catch(err){ produtosOcultos = {}; }
+    construirCards(); aplicarFiltro(); atualizar();
+    if(admLiberado()) renderPrecosAdmin();
   }
   if(e.key === CHAVE_ADMIN){
     try{ produtosAdmin = sanearListaAdmin(JSON.parse(e.newValue || "[]")); }catch(err){ produtosAdmin = []; }
@@ -1616,13 +1752,13 @@ function renderListaAdmin(){
   lista.innerHTML = "";
   document.getElementById("adm-vazio").hidden = produtosAdmin.length > 0;
   produtosAdmin.forEach(pCad=>{
-    const p = aplicarAjustePreco({...pCad, id:"adm-"+pCad.id, estoque:estoqueDoProduto({...pCad, id:"adm-"+pCad.id})});
+    const p = aplicarAjustePreco({...pCad, id:"adm-"+pCad.id, estoque:estoqueDoProduto({...pCad, id:"adm-"+pCad.id}), oculto:!!produtosOcultos["adm-"+pCad.id]});
     const li = document.createElement("li");
     const det = [p.ml,p.peso].filter(Boolean).join(" • ");
     li.innerHTML = `
       ${p.img ? `<img src="${escapar(p.img)}" alt="">` : `<span class="mini-vazia">${icone("flor")}</span>`}
       <span class="info"><strong>${escapar(p.nome)}</strong><br>
-      <small>${escapar(p.marca)}${det ? " • "+escapar(det) : ""} • ${fmt(precoFinal(p))}${p.desconto>0 ? " (-"+p.desconto+"%, de "+fmt(p.preco)+")" : ""} • estoque: ${p.estoque}${p.estoque<=0 ? " (esgotado)" : ""}</small></span>
+      <small>${escapar(p.marca)}${det ? " • "+escapar(det) : ""} • ${fmt(precoFinal(p))}${p.desconto>0 ? " (-"+p.desconto+"%, de "+fmt(p.preco)+")" : ""} • estoque: ${p.estoque}${p.estoque<=0 ? " (esgotado)" : ""}${p.oculto ? " • OCULTO DA LOJA" : ""}</small></span>
       <span class="acoes">
         <button type="button" class="editar">Editar</button>
         <button type="button" class="excluir">Excluir</button>
@@ -1644,8 +1780,8 @@ function renderListaAdmin(){
     li.querySelector(".excluir").addEventListener("click",()=>{
       if(!confirm(`Excluir "${p.nome}" da página?`)) return;
       produtosAdmin = produtosAdmin.filter(x=>x.id!==pCad.id);
-      delete ajustesPrecos[p.id]; delete ajustesEstoque[p.id];
-      salvarPrecos(); salvarEstoque();
+      delete ajustesPrecos[p.id]; delete ajustesEstoque[p.id]; delete produtosOcultos[p.id];
+      salvarPrecos(); salvarEstoque(); salvarVisibilidade();
       if(editandoId === pCad.id) limparFormularioAdmin();
       carrinho.delete(p.id);
       depoisDeMudarAdmin();
@@ -1734,11 +1870,11 @@ document.getElementById("form-admin").addEventListener("submit", e=>{
   mostrarToast(`✓ ${nome} salvo — já aparece na vitrine neste aparelho.`);
 });
 document.getElementById("adm-exportar").addEventListener("click",()=>{
-  if(produtosAdmin.length===0 && Object.keys(ajustesPrecos).length===0 && Object.keys(ajustesEstoque).length===0){ alert("Nenhum produto cadastrado, alteração de preço ou de estoque para exportar ainda."); return; }
+  if(produtosAdmin.length===0 && Object.keys(ajustesPrecos).length===0 && Object.keys(ajustesEstoque).length===0 && Object.keys(produtosOcultos).length===0){ alert("Nenhum produto cadastrado, alteração de preço, de estoque ou material oculto para exportar ainda."); return; }
   const agora = new Date();
   const carimbo = agora.toISOString().slice(0,10) + "-" + String(agora.getHours()).padStart(2,"0") + String(agora.getMinutes()).padStart(2,"0");
-  const blob = new Blob([JSON.stringify({loja:"Lótus Cosméticos", versao:2, catalogoIds:PRODUTOS.map(p=>p.id),
-    exportadoEm:agora.toISOString(), produtos:produtosAdmin, precos:ajustesPrecos, estoques:ajustesEstoque}, null, 2)], {type:"application/json"});
+  const blob = new Blob([JSON.stringify({loja:"Lótus Cosméticos", versao:3, catalogoIds:PRODUTOS.map(p=>p.id),
+    exportadoEm:agora.toISOString(), produtos:produtosAdmin, precos:ajustesPrecos, estoques:ajustesEstoque, ocultos:produtosOcultos}, null, 2)], {type:"application/json"});
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = `produtos-lotus-${carimbo}.json`;
@@ -1758,17 +1894,20 @@ document.getElementById("adm-importar-arquivo").addEventListener("change", e=>{
     const temEstoques = dados && dados.estoques && typeof dados.estoques==="object" &&!Array.isArray(dados.estoques);
     const precosImportados = temPrecos ? sanearAjustes(dados.precos, "precos") : null;
     const estoquesImportados = temEstoques ? sanearAjustes(dados.estoques, "estoque") : null;
-    if(validos.length===0 &&!precosImportados &&!estoquesImportados) throw new Error("vazio");
+    const temOcultos = dados && dados.ocultos && typeof dados.ocultos==="object" &&!Array.isArray(dados.ocultos);
+    const ocultosImportados = temOcultos ? sanearAjustes(dados.ocultos, "ocultos") : null;
+    if(validos.length===0 &&!precosImportados &&!estoquesImportados &&!ocultosImportados) throw new Error("vazio");
     const catalogoDivergente = dados && Array.isArray(dados.catalogoIds) &&
       JSON.stringify(dados.catalogoIds)!== JSON.stringify(PRODUTOS.map(p=>p.id));
     const resumo = `Importar deste arquivo:\n• ${validos.length} produto(s) cadastrado(s)` +
       (precosImportados ? `\n• ${Object.keys(precosImportados).length} alteração(ões) de preço` : "") +
       (estoquesImportados ? `\n• ${Object.keys(estoquesImportados).length} estoque(s) ajustado(s)` : "") +
+      (ocultosImportados ? `\n• ${Object.keys(ocultosImportados).length} material(is) oculto(s) da loja` : "") +
       (catalogoDivergente ? "\n\nAtenção: este arquivo é de outra versão do catálogo — preços/estoque podem cair em produtos diferentes. Confira depois de importar." : "") +
       "\n\nIsso substitui os dados deste aparelho. Um backup do estado atual será baixado antes.";
     if(!confirm(resumo)) return;
-    const backup = new Blob([JSON.stringify({loja:"Lótus Cosméticos", versao:2, catalogoIds:PRODUTOS.map(p=>p.id),
-      produtos:produtosAdmin, precos:ajustesPrecos, estoques:ajustesEstoque}, null, 2)], {type:"application/json"});
+    const backup = new Blob([JSON.stringify({loja:"Lótus Cosméticos", versao:3, catalogoIds:PRODUTOS.map(p=>p.id),
+      produtos:produtosAdmin, precos:ajustesPrecos, estoques:ajustesEstoque, ocultos:produtosOcultos}, null, 2)], {type:"application/json"});
     const a = document.createElement("a");
     a.href = URL.createObjectURL(backup);
     a.download = "produtos-lotus-backup-antes-de-importar.json";
@@ -1777,6 +1916,7 @@ document.getElementById("adm-importar-arquivo").addEventListener("change", e=>{
     if(validos.length || Array.isArray(dados.produtos)) produtosAdmin = validos;
     if(precosImportados){ ajustesPrecos = precosImportados; salvarPrecos(); }
     if(estoquesImportados){ ajustesEstoque = estoquesImportados; salvarEstoque(); }
+    if(ocultosImportados){ produtosOcultos = ocultosImportados; salvarVisibilidade(); }
     depoisDeMudarAdmin();
     mostrarToast("✓ Importação concluída neste aparelho.");
   }).catch(()=>alert("Não consegui ler esse arquivo. Confira se é o arquivo exportado da Lótus (produtos-lotus.json)."));
@@ -1816,13 +1956,15 @@ function renderDashboardAdmin(produtos){
   const baixo = produtos.filter(p=>{const q=estoqueDoProduto(p); return q>0 && q<=2;}).length;
   const esgotados = produtos.filter(p=>estoqueDoProduto(p)<=0).length;
   const alterados = produtos.filter(p=>p.precoAlterado).length;
+  const ocultos = produtos.filter(p=>p.oculto).length;
   const cartoes = [
     [produtos.length, "materiais na loja", "todos", false],
     [promos, "promoções ativas", "promocoes", false],
     [baixo, "estoque baixo (1–2)", "baixo", baixo>0],
     [esgotados, "esgotados", "esgotados", esgotados>0],
     [alterados, "preços alterados", "alterados", false],
-    [produtosAdmin.length, "cadastrados por você", "cadastrados", false]
+    [produtosAdmin.length, "cadastrados por você", "cadastrados", false],
+    [ocultos, "ocultos da loja", "ocultos", ocultos>0]
   ];
   caixa.innerHTML = cartoes.map(([n,rot,filtro,alerta])=>
     `<button type="button" class="adm-cartao${alerta ? " alerta" : ""}" data-dash-filtro="${filtro}"><strong>${n}</strong><span>${rot}</span></button>`).join("");
@@ -1837,7 +1979,7 @@ function renderDashboardAdmin(produtos){
 function renderFiltrosPreco(){
   const caixa = document.getElementById("preco-filtros");
   if(!caixa) return;
-  const opcoes = [["todos","Todos"],["promocoes","Promoções"],["baixo","Estoque baixo"],["esgotados","Esgotados"],["alterados","Preço alterado"]];
+  const opcoes = [["todos","Todos"],["promocoes","Promoções"],["baixo","Estoque baixo"],["esgotados","Esgotados"],["ocultos","Ocultos"],["alterados","Preço alterado"]];
   caixa.innerHTML = opcoes.map(([v,rot])=>
     `<button type="button" data-preco-filtro="${v}" class="${precoFiltroSel===v ? "ativo" : ""}">${rot}</button>`).join("");
   caixa.querySelectorAll("[data-preco-filtro]").forEach(b=>b.addEventListener("click",()=>{
@@ -1921,6 +2063,11 @@ function renderEditorPreco(p){
         </div>
         <small>A cliente vê essa quantidade no card. 0 = esgotado.</small></div>
     </div>
+    <div class="visibilidade-editor">
+      <strong>${p.oculto ? "Este material está oculto da loja" : "Visibilidade na loja"}</strong>
+      <p>${p.oculto ? "A cliente não vê este material no Início, nas marcas, na busca nem nas promoções. Ele continua aqui no administrador para você mostrar de novo quando voltar." : "Se o material acabou e você não quer que ele ocupe espaço na tela da cliente, oculte da loja. Ele continua aqui no administrador e pode voltar depois."}</p>
+      <button type="button" class="${p.oculto ? "btn-mostrar-loja" : "btn-ocultar-loja"} alternar-visibilidade">${p.oculto ? "Mostrar na loja" : "Ocultar da loja"}</button>
+    </div>
     <div class="previa-editor" aria-live="polite"></div>
     <small>Apagar um campo não remove o ajuste já salvo — use “Encerrar promoção” ou “Voltar ao preço do catálogo”.</small>
     <div class="botoes">
@@ -1945,6 +2092,7 @@ function renderEditorPreco(p){
     if(promo > 0 && promo < baseFinal) txt += ` (−${Math.round((1-promo/baseFinal)*100)}%, de ${fmt(baseFinal)})`;
     if(promo > 0 && campoFimEl.value) txt += ` até ${formatarDataHora(new Date(campoFimEl.value).toISOString())}`;
     txt += ` • estoque ${campoEstoqueEl.value || 0}`;
+    if(p.oculto) txt += ` • <strong>oculto da loja (a cliente não vê)</strong>`;
     linha.querySelector(".previa-editor").innerHTML = txt;
   }
   [campoNovoEl, campoPromoEl, campoFimEl, campoEstoqueEl].forEach(c=>c.addEventListener("input", atualizarPrevia));
@@ -1970,6 +2118,23 @@ function renderEditorPreco(p){
     precoItemSel = null;
     renderPrecosAdmin();
     document.getElementById("preco-marcas").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+  linha.querySelector(".alternar-visibilidade").addEventListener("click",()=>{
+    if(produtosOcultos[p.id]){
+      delete produtosOcultos[p.id];
+      if(!salvarVisibilidade()) return;
+      carrinho.delete(p.id);
+      construirCards(); aplicarFiltro(); atualizar(); renderListaAdmin(); renderPrecosAdmin();
+      mostrarToast(`✓ ${p.nome} voltou a aparecer na loja neste aparelho. Lembre de exportar para publicar.`);
+    } else {
+      if(!confirm(`Ocultar "${p.nome}" da loja?\n\nA cliente não verá mais este material no Início, nas marcas, na busca nem nas promoções. Ele continua no administrador e você pode mostrar de novo depois.`)) return;
+      produtosOcultos[p.id] = true;
+      if(!salvarVisibilidade()){ delete produtosOcultos[p.id]; return; }
+      const estavaNoCarrinho = carrinho.has(p.id);
+      carrinho.delete(p.id);
+      construirCards(); aplicarFiltro(); atualizar(); renderListaAdmin(); renderPrecosAdmin();
+      mostrarToast(estavaNoCarrinho ? `✓ ${p.nome} ocultado e retirado do pedido neste aparelho.` : `✓ ${p.nome} ocultado da loja neste aparelho. Lembre de exportar para publicar.`);
+    }
   });
   linha.querySelector(".salvar-preco").addEventListener("click",()=>{
     const novo = valorInputPreco(linha.querySelector(".campo-novo").value);
@@ -2073,6 +2238,7 @@ function renderPrecosAdmin(){
     if(precoFiltroSel === "promocoes" &&!(p.promoAtiva || promoErradaDe(p)>0)) return false;
     if(precoFiltroSel === "baixo" &&!(estoqueDoProduto(p)>0 && estoqueDoProduto(p)<=2)) return false;
     if(precoFiltroSel === "esgotados" && estoqueDoProduto(p)>0) return false;
+    if(precoFiltroSel === "ocultos" &&!p.oculto) return false;
     if(precoFiltroSel === "alterados" &&!p.precoAlterado) return false;
     return true;
   });
@@ -2083,13 +2249,14 @@ function renderPrecosAdmin(){
     const promoSalva = promoErradaDe(p);
     const item = document.createElement("button");
     item.type = "button";
-    item.className = "preco-item" + (promoSalva ? " promo-errada" : "") + (precoItemSel===p.id ? " selecionado" : "");
+    item.className = "preco-item" + (promoSalva ? " promo-errada" : "") + (p.oculto ? " item-oculto" : "") + (precoItemSel===p.id ? " selecionado" : "");
     item.innerHTML = `
       ${p.img ? `<img src="${escapar(p.img)}" alt="" loading="lazy">` : `<span class="foto-vazia" aria-hidden="true">${icone("flor")}</span>`}
       <span class="info">
         <span class="nome">${escapar(p.nome)}</span>
         <span class="detalhe" style="display:block">${escapar(p.marca)}${p.id.startsWith("adm-") ? " • cadastrado por você" : ""}</span>
         <span class="selo ${estoqueDoProduto(p)<=2 ? "estoque-baixo" : "estoque"}">${textoEstoque(p).texto}</span>
+        ${p.oculto ? `<span class="selo oculto">Oculto da loja</span>` : ""}
         ${promoSalva ? `<span class="selo erro">${icone("alerta")} promoção errada: ${fmt(promoSalva)} — corrigir</span>` :
           p.promoAtiva ? `<span class="selo promo">${icone("etiqueta")} -${p.descontoPct}% até ${formatarDataHora(p.promoFim)}</span>` :
           p.precoAlterado ? `<span class="selo alterado">preço alterado (catálogo ${fmt(p.precoCatalogo)})</span>` : ""}
