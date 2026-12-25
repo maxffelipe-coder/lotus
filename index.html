@@ -451,7 +451,7 @@
         </div>
         <div>
           <label for="adm-valor">Valor (R$) *</label>
-          <input id="adm-valor" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Ex.: 149,90" required>
+          <input id="adm-valor" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex.: 149,90" required>
         </div>
         <div>
           <label for="adm-ml">ML (tamanho)</label>
@@ -467,7 +467,7 @@
         </div>
         <div>
           <label for="adm-desconto">Desconto (%)</label>
-          <input id="adm-desconto" type="number" min="0" max="100" step="1" inputmode="numeric" value="0" placeholder="0 = sem desconto">
+          <input id="adm-desconto" type="text" inputmode="decimal" autocomplete="off" value="0" placeholder="0 = sem desconto">
         </div>
       </div>
       <label for="adm-foto">Foto do produto (opcional)</label>
@@ -597,6 +597,59 @@ let abaAtual = "inicio";
 const grade = document.getElementById("grade");
 const fmt = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const normalizar = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+
+// ===== Valores em reais: aceita virgula brasileira ("150,90"), ponto
+// decimal ("150.90") e milhar ("1.500,90"). Campo vazio = null;
+// texto invalido = NaN (para a validacao avisar com exemplo).
+function parseValorBR(v){
+  if(typeof v === "number") return isFinite(v) ? v : NaN;
+  let t = String(v ?? "").trim().replace(/R\$/gi,"").replace(/\s+/g,"");
+  if(t === "") return null;
+  if(!/^-?[0-9.,]+$/.test(t) || !/[0-9]/.test(t) || /[.,]$/.test(t)) return NaN;
+  const negativo = t.startsWith("-");
+  if(negativo) t = t.slice(1);
+  const temVirgula = t.includes(","), temPonto = t.includes(".");
+  let inteiro = t, decimal = "";
+  if(temVirgula && temPonto){
+    // O ultimo separador e o decimal: "1.500,90" ou "1,500.90".
+    const sep = t.lastIndexOf(",") > t.lastIndexOf(".") ? "," : ".";
+    const i = t.lastIndexOf(sep);
+    inteiro = t.slice(0,i).replace(/[.,]/g,"");
+    decimal = t.slice(i+1);
+  } else if(temVirgula){
+    const i = t.lastIndexOf(",");
+    inteiro = t.slice(0,i).replace(/,/g,"");
+    decimal = t.slice(i+1);
+  } else if(temPonto){
+    if(/^\d{1,3}(\.\d{3})+$/.test(t)){
+      inteiro = t.replace(/\./g,""); // "1.500" = milhar, sem centavos
+    } else {
+      const i = t.lastIndexOf(".");
+      inteiro = t.slice(0,i).replace(/\./g,"");
+      decimal = t.slice(i+1);
+    }
+  }
+  if(inteiro === "" && decimal === "") return NaN;
+  const n = parseFloat((inteiro || "0") + (decimal !== "" ? "." + decimal : ""));
+  if(isNaN(n)) return NaN;
+  return negativo ? -n : n;
+}
+const valorInputPreco = parseValorBR;
+// Mostra o valor no campo com virgula: 150.9 -> "150,90"; 1500.9 -> "1.500,90".
+function formatarValorInput(v){
+  if(v === null || v === undefined || v === "") return "";
+  const n = Number(v);
+  if(!isFinite(n)) return "";
+  return n.toLocaleString("pt-BR",{minimumFractionDigits:2, maximumFractionDigits:2});
+}
+// Ao sair do campo, arruma o que foi digitado para o formato com virgula.
+function formatarCampoAoSair(campo){
+  if(!campo) return;
+  campo.addEventListener("blur", ()=>{
+    const n = parseValorBR(campo.value);
+    if(n !== null && !isNaN(n)) campo.value = formatarValorInput(n);
+  });
+}
 
 // ===== Produtos cadastrados pela loja (salvos neste aparelho) =====
 const CHAVE_ADMIN = "lotus-admin-produtos";
@@ -1054,11 +1107,11 @@ function renderListaAdmin(){
       editandoId = p.id; fotoAtual = p.img || "";
       document.getElementById("adm-nome").value = p.nome;
       document.getElementById("adm-marca").value = ["Natura","O Boticário","Avon"].includes(p.marca) ? p.marca : "Outra";
-      document.getElementById("adm-valor").value = p.preco;
+      document.getElementById("adm-valor").value = formatarValorInput(p.preco);
       document.getElementById("adm-ml").value = p.ml || "";
       document.getElementById("adm-peso").value = p.peso || "";
       document.getElementById("adm-estoque").value = p.estoque;
-      document.getElementById("adm-desconto").value = p.desconto || 0;
+      document.getElementById("adm-desconto").value = p.desconto ? String(p.desconto).replace(".",",") : 0;
       document.getElementById("adm-foto").value = "";
       document.getElementById("adm-salvar").textContent = "Salvar alterações";
       document.getElementById("adm-cancelar").classList.remove("oculto");
@@ -1081,6 +1134,7 @@ function limparFormularioAdmin(){
   document.getElementById("adm-cancelar").classList.add("oculto");
 }
 document.getElementById("adm-cancelar").addEventListener("click", limparFormularioAdmin);
+formatarCampoAoSair(document.getElementById("adm-valor"));
 document.getElementById("adm-foto").addEventListener("change", e=>{
   const arquivo = e.target.files[0];
   if(!arquivo) return;
@@ -1101,13 +1155,16 @@ document.getElementById("form-admin").addEventListener("submit", e=>{
   e.preventDefault();
   const nome = document.getElementById("adm-nome").value.trim();
   const marca = document.getElementById("adm-marca").value;
-  const preco = parseFloat(String(document.getElementById("adm-valor").value).replace(",","."));
+  const precoBruto = parseValorBR(document.getElementById("adm-valor").value);
+  const preco = precoBruto === null ? NaN : Math.round(precoBruto*100)/100;
   const ml = document.getElementById("adm-ml").value.trim();
   const peso = document.getElementById("adm-peso").value.trim();
   const estoque = Math.max(0, parseInt(document.getElementById("adm-estoque").value,10) || 0);
-  const desconto = Math.min(100, Math.max(0, parseFloat(document.getElementById("adm-desconto").value) || 0));
+  const descontoBruto = parseValorBR(document.getElementById("adm-desconto").value);
+  const desconto = Math.min(100, Math.max(0, descontoBruto || 0));
   if(!nome){ alert("Informe o nome do material."); return; }
-  if(!(preco > 0)){ alert("Informe um valor válido, maior que zero."); return; }
+  if(!(preco > 0)){ alert("Informe um valor válido, maior que zero. Use vírgula para os centavos, ex.: 150,90."); document.getElementById("adm-valor").focus(); return; }
+  if(isNaN(descontoBruto)){ alert("O desconto precisa ser um número de 0 a 100, ex.: 10 ou 10,5."); document.getElementById("adm-desconto").focus(); return; }
   const dados = {nome, marca, preco, ml, peso, estoque, desconto, img: fotoAtual, icone:"🪷"};
   if(editandoId){
     const i = produtosAdmin.findIndex(x=>x.id===editandoId);
@@ -1157,10 +1214,6 @@ document.getElementById("adm-importar-arquivo").addEventListener("change", e=>{
 
 
 // ===== Edição de preços e promoções =====
-function valorInputPreco(v){
-  const n = parseFloat(String(v ?? "").trim().replace(/\./g,"").replace(",","."));
-  return isNaN(n) ? null : n;
-}
 function paraInputDataHora(iso){
   const d = new Date(iso);
   if(isNaN(d)) return "";
@@ -1189,9 +1242,9 @@ function renderPrecosAdmin(){
       ${p.precoAlterado ? `<div><small>Preço alterado por você: ${fmt(p.precoBase)} (catálogo: ${fmt(p.precoCatalogo)})</small></div>` : ""}
       <div class="campos">
         <div><label>Novo preço permanente (R$)</label>
-          <input type="number" min="0" step="0.01" inputmode="decimal" class="campo-novo" placeholder="Ex.: 149,90" value="${aj.precoNovo ?? ""}"></div>
+          <input type="text" inputmode="decimal" autocomplete="off" class="campo-novo" placeholder="Ex.: 149,90" value="${formatarValorInput(aj.precoNovo)}"></div>
         <div><label>Preço promocional (R$)</label>
-          <input type="number" min="0" step="0.01" inputmode="decimal" class="campo-promo" placeholder="Ex.: 119,90" value="${aj.promoPreco ?? ""}"></div>
+          <input type="text" inputmode="decimal" autocomplete="off" class="campo-promo" placeholder="Ex.: 119,90" value="${formatarValorInput(aj.promoPreco)}"></div>
         <div><label>Promoção até (data e hora)</label>
           <input type="datetime-local" class="campo-fim" value="${aj.promoFim ? paraInputDataHora(aj.promoFim) : ""}"></div>
       </div>
@@ -1199,12 +1252,14 @@ function renderPrecosAdmin(){
         <button type="button" class="btn-salvar salvar-preco">Salvar preço</button>
         <button type="button" class="btn-claro restaurar-preco">Restaurar preço original</button>
       </div>`;
+    formatarCampoAoSair(linha.querySelector(".campo-novo"));
+    formatarCampoAoSair(linha.querySelector(".campo-promo"));
     linha.querySelector(".salvar-preco").addEventListener("click",()=>{
       const novo = valorInputPreco(linha.querySelector(".campo-novo").value);
       const promo = valorInputPreco(linha.querySelector(".campo-promo").value);
       const fimTxt = linha.querySelector(".campo-fim").value;
-      if(novo !== null && !(novo > 0)){ alert("O novo preço precisa ser maior que zero."); return; }
-      if(promo !== null && !(promo > 0)){ alert("O preço promocional precisa ser maior que zero."); return; }
+      if(novo !== null && !(novo > 0)){ alert("O novo preço precisa ser um valor maior que zero. Use vírgula para os centavos, ex.: 150,90."); linha.querySelector(".campo-novo").focus(); return; }
+      if(promo !== null && !(promo > 0)){ alert("O preço promocional precisa ser um valor maior que zero. Use vírgula para os centavos, ex.: 150,90."); linha.querySelector(".campo-promo").focus(); return; }
       if(promo !== null && !fimTxt){ alert("Informe até quando vai a promoção (data e hora)."); return; }
       if(promo !== null && new Date(fimTxt).getTime() <= Date.now()){ alert("O fim da promoção precisa ser uma data/hora futura."); return; }
       if(novo === null && promo === null){ alert("Preencha o novo preço ou o preço promocional para salvar."); return; }
