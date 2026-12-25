@@ -244,6 +244,41 @@
   .preco-linha input[type=datetime-local]{width:100%;padding:13px 16px;border:1.5px solid var(--borda);border-radius:14px;font-size:16px;background:#fff;color:var(--texto);font-family:inherit}
   .preco-linha .botoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
   .preco-linha .botoes button{border:0;border-radius:999px;padding:11px 18px;font-size:14px;font-weight:800;cursor:pointer}
+
+  /* ===== Edição de preços otimizada: marca -> busca -> item -> valor ===== */
+  .preco-resumo{border:1.5px solid #fecdd3;background:linear-gradient(90deg,#fff1f2,#fff7ed);
+    border-radius:16px;padding:13px 15px;margin:14px 0;font-size:14.5px;line-height:1.5;color:#881337}
+  .preco-resumo.sem-promo{border-color:var(--borda);background:#fffdf8;color:var(--texto-suave)}
+  .preco-resumo .itens{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+  .preco-resumo .itens button{background:#fff;border:1.5px solid #fda4af;color:#9f1239;border-radius:999px;
+    padding:8px 13px;font-size:13.5px;font-weight:800;min-height:40px}
+  .preco-resumo .itens button.erro{border-color:#e63946;background:#ffe3e3;color:#8f1d1d}
+  .preco-passos{font-weight:800;color:var(--dourado-escuro);margin:16px 0 4px;font-size:15px}
+  .preco-marcas{display:flex;gap:9px;overflow-x:auto;padding:10px 2px 12px;scrollbar-width:none}
+  .preco-marcas::-webkit-scrollbar{display:none}
+  .preco-marcas button{flex-shrink:0;background:#fff;border:1.5px solid var(--borda);color:var(--texto);
+    border-radius:999px;padding:12px 18px;font-size:15px;font-weight:750;min-height:48px}
+  .preco-marcas button.ativo{background:var(--laranja);border-color:var(--laranja);color:#fff}
+  .preco-marcas button .qtd{opacity:.75;font-weight:700;font-size:13px}
+  .preco-item{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:#fffdf8;
+    border:1.5px solid var(--borda);border-radius:16px;padding:11px 14px;margin:9px 0;min-height:74px;color:var(--texto)}
+  .preco-item:hover,.preco-item.selecionado{border-color:var(--dourado)}
+  .preco-item.selecionado{background:#fff6e5;box-shadow:0 0 0 2px rgba(201,138,45,.25)}
+  .preco-item.promo-errada{border:2px solid #e63946;background:#fff5f5}
+  .preco-item img,.preco-item .foto-vazia{width:54px;height:54px;object-fit:contain;border-radius:12px;
+    background:#fff;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:28px}
+  .preco-item .info{flex:1;min-width:0}
+  .preco-item .nome{font-weight:800;font-size:15.5px;line-height:1.3}
+  .preco-item .detalhe{color:var(--texto-suave);font-size:13px;margin-top:2px}
+  .preco-item .selo{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:850;margin-top:5px}
+  .preco-item .selo.promo{background:#ffe4e6;color:#c62828}
+  .preco-item .selo.erro{background:#e63946;color:#fff}
+  .preco-item .selo.alterado{background:#fef3c7;color:#92400e}
+  .preco-item .valor{font-weight:900;font-size:16.5px;white-space:nowrap}
+  .preco-item .seta{color:var(--dourado);font-size:22px;font-weight:900;flex-shrink:0}
+  .preco-editor-cab{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .preco-editor-cab img,.preco-editor-cab .foto-vazia{width:72px;height:72px;object-fit:contain;
+    border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:36px}
   footer{max-width:1180px;margin:0 auto;padding:0 20px 46px;color:var(--texto-suave);
     font-size:13.5px;line-height:1.6;text-align:center}
 
@@ -486,9 +521,13 @@
     <h3 style="margin-top:34px;font-size:20px">💲 Edição de preços e promoções</h3>
     <p class="sub">Altere o preço de qualquer material ou coloque em <strong>promoção por tempo limitado</strong>. Ao salvar, a alteração <strong>reflete na loja imediatamente neste aparelho</strong> — promoção vencida volta sozinha ao preço normal.</p>
     <p class="aviso-admin">📱 <strong>Importante:</strong> como o site ainda não tem banco de dados online, as alterações de preço aparecem na loja <strong>neste mesmo aparelho</strong>. Para <strong>todas as clientes</strong> receberem a alteração, toque em <strong>“Exportar produtos”</strong> (o arquivo já leva os preços junto) e envie para publicar no site.</p>
-    <label for="preco-busca">Buscar material para editar o preço</label>
+    <div id="resumo-promos-adm"></div>
+    <p class="preco-passos">1️⃣ Escolha a marca &nbsp;→&nbsp; 2️⃣ ache o item &nbsp;→&nbsp; 3️⃣ toque nele e coloque o valor</p>
+    <div class="preco-marcas" id="preco-marcas" role="group" aria-label="Escolher a marca"></div>
+    <label for="preco-busca">🔎 Buscar o item pelo nome</label>
     <input id="preco-busca" type="text" placeholder="Ex.: Kaiak, Malbec, Renew...">
     <div id="lista-precos"></div>
+    <div id="painel-preco"></div>
 
     <h3 style="margin-top:30px;font-size:20px">Produtos cadastrados por você</h3>
     <p class="sub" id="adm-vazio">Nenhum produto cadastrado ainda neste aparelho.</p>
@@ -1262,86 +1301,176 @@ function paraInputDataHora(iso){
   const pad = n => String(n).padStart(2,"0");
   return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
+// Fluxo reduzido: escolher a marca -> buscar -> tocar no item -> colocar o valor.
+let precoMarcaSel = "Todas";
+let precoItemSel = null;
+const PRECO_MARCAS = ["Todas","Natura","O Boticário","Avon","Eudora","Cadastrados"];
+function promoErradaDe(p){
+  const aj = ajustesPrecos[p.id] || {};
+  const promoSalva = Number(aj.promoPreco) || 0;
+  return promoSalva > 0 && promoSalva >= p.precoAntigo ? promoSalva : 0;
+}
+function selecionarItemPreco(id, rolar){
+  precoItemSel = id;
+  renderPrecosAdmin();
+  if(rolar){
+    const painel = document.getElementById("painel-preco");
+    if(painel && painel.firstChild) painel.scrollIntoView({behavior:"smooth", block:"start"});
+  }
+}
+function renderResumoPromosAdmin(produtos){
+  const caixa = document.getElementById("resumo-promos-adm");
+  if(!caixa) return;
+  const erradas = produtos.filter(p=>promoErradaDe(p) > 0);
+  const ativas = produtos.filter(p=>p.promoAtiva && promoErradaDe(p) === 0);
+  if(ativas.length===0 && erradas.length===0){
+    caixa.innerHTML = `<div class="preco-resumo sem-promo">🔥 Nenhuma promoção ativa no momento. Para colocar um item em promoção: escolha a marca, toque no item e informe o preço promocional e o prazo.</div>`;
+    return;
+  }
+  caixa.innerHTML = `
+    <div class="preco-resumo">
+      <strong>🔥 ${ativas.length} promoç${ativas.length===1 ? "ão ativa" : "ões ativas"} agora</strong>${erradas.length ? ` &nbsp;•&nbsp; <strong>⚠️ ${erradas.length} com valor errado para corrigir</strong>` : ""}
+      <div class="itens">
+        ${ativas.map(p=>`<button type="button" data-resumo-item="${escapar(p.id)}">${escapar(p.nome)} • ${fmt(precoFinal(p))} (-${p.descontoPct}%) até ${formatarDataHora(p.promoFim)}</button>`).join("")}
+        ${erradas.map(p=>`<button type="button" class="erro" data-resumo-item="${escapar(p.id)}">⚠️ ${escapar(p.nome)} • promoção salva ${fmt(promoErradaDe(p))} — corrigir</button>`).join("")}
+      </div>
+      <small>Toque numa promoção para abrir e ajustar o valor ou o prazo.</small>
+    </div>`;
+  caixa.querySelectorAll("[data-resumo-item]").forEach(b=>
+    b.addEventListener("click",()=>selecionarItemPreco(b.dataset.resumoItem, true)));
+}
+function renderMarcasPreco(produtos){
+  const caixa = document.getElementById("preco-marcas");
+  if(!caixa) return;
+  const conta = m => m==="Todas" ? produtos.length
+    : m==="Cadastrados" ? produtos.filter(p=>p.id.startsWith("adm-")).length
+    : produtos.filter(p=>p.marca===m).length;
+  caixa.innerHTML = PRECO_MARCAS.map(m=>
+    `<button type="button" data-preco-marca="${escapar(m)}" class="${precoMarcaSel===m ? "ativo" : ""}">${escapar(m)} <span class="qtd">(${conta(m)})</span></button>`).join("");
+  caixa.querySelectorAll("[data-preco-marca]").forEach(b=>
+    b.addEventListener("click",()=>{ precoMarcaSel = b.dataset.precoMarca; precoItemSel = null; renderPrecosAdmin(); }));
+}
+function renderEditorPreco(p){
+  const painel = document.getElementById("painel-preco");
+  if(!painel) return;
+  painel.innerHTML = "";
+  if(!p) return;
+  const aj = ajustesPrecos[p.id] || {};
+  const promoSalva = promoErradaDe(p);
+  const linha = document.createElement("div");
+  linha.className = "preco-linha" + (promoSalva ? " promo-errada" : "");
+  linha.innerHTML = `
+    <div class="preco-editor-cab">
+      ${p.img ? `<img src="${escapar(p.img)}" alt="">` : `<div class="foto-vazia" aria-hidden="true">${escapar(p.icone || "🪷")}</div>`}
+      <span style="flex:1;min-width:200px"><strong style="font-size:17px">${escapar(p.nome)}</strong><br>
+      <small>${escapar(p.marca)} • preço do catálogo: ${fmt(p.precoCatalogo)} • preço atual: <strong>${fmt(precoFinal(p))}</strong></small></span>
+    </div>
+    ${promoSalva ? `<div class="promo-aviso-erro">⚠️ promoção acima do preço original — corrija ou restaure<br><small>Promoção salva: ${fmt(promoSalva)} • preço original: ${fmt(p.precoAntigo)}. Digite o valor certo com vírgula (ex.: 149,90) e salve, ou toque em “Restaurar preço original”.</small></div>` : ""}
+    ${p.promoAtiva && !promoSalva ? `<div class="promo-ativa">🔥 Em promoção (-${p.descontoPct}%) até ${formatarDataHora(p.promoFim)}</div>` :
+      (!promoSalva && aj.promoPreco && aj.promoFim ? `<div class="promo-ativa" style="color:var(--texto-suave)">Promoção encerrada em ${formatarDataHora(aj.promoFim)} — preço já voltou ao normal.</div>` : "")}
+    ${p.precoAlterado ? `<div><small>Preço alterado por você: ${fmt(p.precoBase)} (catálogo: ${fmt(p.precoCatalogo)})</small></div>` : ""}
+    <div class="campos">
+      <div><label>Novo preço permanente (R$)</label>
+        <input type="text" inputmode="decimal" autocomplete="off" class="campo-novo" placeholder="Ex.: 149,90" value="${formatarValorInput(aj.precoNovo)}"></div>
+      <div><label>Preço promocional (R$)</label>
+        <input type="text" inputmode="decimal" autocomplete="off" class="campo-promo" placeholder="Ex.: 119,90" value="${formatarValorInput(aj.promoPreco)}"></div>
+      <div><label>Promoção até (data e hora)</label>
+        <input type="datetime-local" class="campo-fim" value="${aj.promoFim ? paraInputDataHora(aj.promoFim) : ""}"></div>
+    </div>
+    <div class="botoes">
+      <button type="button" class="btn-salvar salvar-preco">Salvar preço</button>
+      <button type="button" class="btn-claro restaurar-preco">Restaurar preço original</button>
+      <button type="button" class="btn-claro voltar-lista-preco">↩️ Voltar à lista</button>
+    </div>`;
+  formatarCampoAoSair(linha.querySelector(".campo-novo"));
+  formatarCampoAoSair(linha.querySelector(".campo-promo"));
+  linha.querySelector(".voltar-lista-preco").addEventListener("click",()=>{
+    precoItemSel = null;
+    renderPrecosAdmin();
+    document.getElementById("preco-marcas").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+  linha.querySelector(".salvar-preco").addEventListener("click",()=>{
+    const novo = valorInputPreco(linha.querySelector(".campo-novo").value);
+    const promo = valorInputPreco(linha.querySelector(".campo-promo").value);
+    const fimTxt = linha.querySelector(".campo-fim").value;
+    if(novo !== null && !(novo > 0)){ alert("O novo preço precisa ser um valor maior que zero. Use vírgula para os centavos, ex.: 150,90."); linha.querySelector(".campo-novo").focus(); return; }
+    if(promo !== null && !(promo > 0)){ alert("O preço promocional precisa ser um valor maior que zero. Use vírgula para os centavos, ex.: 150,90."); linha.querySelector(".campo-promo").focus(); return; }
+    if(novo === null && promo === null){ alert("Preencha o novo preço ou o preço promocional para salvar."); return; }
+    // Trava de sanidade: promocao nunca pode ser maior/igual ao preco atual.
+    // Evita o erro classico da virgula (149,90 virar 14990).
+    const basePromo = novo !== null ? novo : p.precoBase;
+    const precoAtualPromo = p.desconto > 0 ? basePromo * (1 - p.desconto/100) : basePromo;
+    if(promo !== null && promo >= precoAtualPromo){
+      alert(`O preço promocional precisa ser menor que o preço atual de ${fmt(precoAtualPromo)}.\n\nVocê digitou ${fmt(promo)}. Confira a vírgula dos centavos, ex.: 149,90.`);
+      const campoPromo = linha.querySelector(".campo-promo");
+      campoPromo.focus(); campoPromo.select();
+      return;
+    }
+    if(novo !== null && p.precoCatalogo > 0 && novo > p.precoCatalogo * 3 &&
+       !confirm(`⚠️ Confira o novo preço de "${p.nome}".\n\nPreço original: ${fmt(p.precoCatalogo)}\nNovo preço digitado: ${fmt(novo)}\n\nIsso é mais de 3 vezes o preço original. Confira a vírgula dos centavos (ex.: 149,90).\n\nSalvar mesmo assim?`)){
+      const campoNovo = linha.querySelector(".campo-novo");
+      campoNovo.focus(); campoNovo.select();
+      return;
+    }
+    if(promo !== null && !fimTxt){ alert("Informe até quando vai a promoção (data e hora)."); return; }
+    if(promo !== null && new Date(fimTxt).getTime() <= Date.now()){ alert("O fim da promoção precisa ser uma data/hora futura."); return; }
+    const registro = {};
+    if(novo !== null) registro.precoNovo = Math.round(novo*100)/100;
+    if(promo !== null){ registro.promoPreco = Math.round(promo*100)/100; registro.promoFim = new Date(fimTxt).toISOString(); }
+    ajustesPrecos[p.id] = registro;
+    salvarPrecos();
+    construirCards(); aplicarFiltro(); atualizar();
+    precoItemSel = null;
+    renderPrecosAdmin();
+    alert(`Preço de "${p.nome}" salvo! Já aparece na loja, aqui mesmo neste aparelho. 🪷`);
+  });
+  linha.querySelector(".restaurar-preco").addEventListener("click",()=>{
+    if(!ajustesPrecos[p.id]){ alert("Este produto já está com o preço original."); return; }
+    delete ajustesPrecos[p.id];
+    salvarPrecos();
+    construirCards(); aplicarFiltro(); atualizar();
+    precoItemSel = null;
+    renderPrecosAdmin();
+    alert(`"${p.nome}" voltou ao preço original. 🪷`);
+  });
+  painel.appendChild(linha);
+}
 function renderPrecosAdmin(){
   const caixa = document.getElementById("lista-precos");
   if(!caixa) return;
+  const produtos = todosProdutos();
+  renderResumoPromosAdmin(produtos);
+  renderMarcasPreco(produtos);
   const termo = normalizar(document.getElementById("preco-busca").value.trim());
-  caixa.innerHTML = "";
-  let mostrados = 0;
-  todosProdutos().forEach(p=>{
-    if(termo && !normalizar(p.nome + " " + p.marca).includes(termo)) return;
-    mostrados++;
-    const aj = ajustesPrecos[p.id] || {};
-    const promoSalva = Number(aj.promoPreco) || 0;
-    const promoErrada = promoSalva > 0 && promoSalva >= p.precoAntigo;
-    const linha = document.createElement("div");
-    linha.className = "preco-linha" + (promoErrada ? " promo-errada" : "");
-    linha.innerHTML = `
-      <div class="cab">
-        <span><strong>${escapar(p.nome)}</strong><br><small>${escapar(p.marca)} • preço do catálogo: ${fmt(p.precoCatalogo)}</small></span>
-        <span class="atual">${fmt(precoFinal(p))}</span>
-      </div>
-      ${promoErrada ? `<div class="promo-aviso-erro">⚠️ promoção acima do preço original — corrija ou restaure<br><small>Promoção salva: ${fmt(promoSalva)} • preço original: ${fmt(p.precoAntigo)}. Digite o valor certo com vírgula (ex.: 149,90) e salve, ou toque em “Restaurar preço original”.</small></div>` : ""}
-      ${p.promoAtiva ? `<div class="promo-ativa">🔥 Em promoção (-${p.descontoPct}%) até ${formatarDataHora(p.promoFim)}</div>` :
-        (aj.promoPreco && aj.promoFim ? `<div class="promo-ativa" style="color:var(--texto-suave)">Promoção encerrada em ${formatarDataHora(aj.promoFim)} — preço já voltou ao normal.</div>` : "")}
-      ${p.precoAlterado ? `<div><small>Preço alterado por você: ${fmt(p.precoBase)} (catálogo: ${fmt(p.precoCatalogo)})</small></div>` : ""}
-      <div class="campos">
-        <div><label>Novo preço permanente (R$)</label>
-          <input type="text" inputmode="decimal" autocomplete="off" class="campo-novo" placeholder="Ex.: 149,90" value="${formatarValorInput(aj.precoNovo)}"></div>
-        <div><label>Preço promocional (R$)</label>
-          <input type="text" inputmode="decimal" autocomplete="off" class="campo-promo" placeholder="Ex.: 119,90" value="${formatarValorInput(aj.promoPreco)}"></div>
-        <div><label>Promoção até (data e hora)</label>
-          <input type="datetime-local" class="campo-fim" value="${aj.promoFim ? paraInputDataHora(aj.promoFim) : ""}"></div>
-      </div>
-      <div class="botoes">
-        <button type="button" class="btn-salvar salvar-preco">Salvar preço</button>
-        <button type="button" class="btn-claro restaurar-preco">Restaurar preço original</button>
-      </div>`;
-    formatarCampoAoSair(linha.querySelector(".campo-novo"));
-    formatarCampoAoSair(linha.querySelector(".campo-promo"));
-    linha.querySelector(".salvar-preco").addEventListener("click",()=>{
-      const novo = valorInputPreco(linha.querySelector(".campo-novo").value);
-      const promo = valorInputPreco(linha.querySelector(".campo-promo").value);
-      const fimTxt = linha.querySelector(".campo-fim").value;
-      if(novo !== null && !(novo > 0)){ alert("O novo preço precisa ser um valor maior que zero. Use vírgula para os centavos, ex.: 150,90."); linha.querySelector(".campo-novo").focus(); return; }
-      if(promo !== null && !(promo > 0)){ alert("O preço promocional precisa ser um valor maior que zero. Use vírgula para os centavos, ex.: 150,90."); linha.querySelector(".campo-promo").focus(); return; }
-      if(novo === null && promo === null){ alert("Preencha o novo preço ou o preço promocional para salvar."); return; }
-      // Trava de sanidade: promocao nunca pode ser maior/igual ao preco atual.
-      // Evita o erro classico da virgula (149,90 virar 14990).
-      const basePromo = novo !== null ? novo : p.precoBase;
-      const precoAtualPromo = p.desconto > 0 ? basePromo * (1 - p.desconto/100) : basePromo;
-      if(promo !== null && promo >= precoAtualPromo){
-        alert(`O preço promocional precisa ser menor que o preço atual de ${fmt(precoAtualPromo)}.\n\nVocê digitou ${fmt(promo)}. Confira a vírgula dos centavos, ex.: 149,90.`);
-        const campoPromo = linha.querySelector(".campo-promo");
-        campoPromo.focus(); campoPromo.select();
-        return;
-      }
-      if(novo !== null && p.precoCatalogo > 0 && novo > p.precoCatalogo * 3 &&
-         !confirm(`⚠️ Confira o novo preço de "${p.nome}".\n\nPreço original: ${fmt(p.precoCatalogo)}\nNovo preço digitado: ${fmt(novo)}\n\nIsso é mais de 3 vezes o preço original. Confira a vírgula dos centavos (ex.: 149,90).\n\nSalvar mesmo assim?`)){
-        const campoNovo = linha.querySelector(".campo-novo");
-        campoNovo.focus(); campoNovo.select();
-        return;
-      }
-      if(promo !== null && !fimTxt){ alert("Informe até quando vai a promoção (data e hora)."); return; }
-      if(promo !== null && new Date(fimTxt).getTime() <= Date.now()){ alert("O fim da promoção precisa ser uma data/hora futura."); return; }
-      const registro = {};
-      if(novo !== null) registro.precoNovo = Math.round(novo*100)/100;
-      if(promo !== null){ registro.promoPreco = Math.round(promo*100)/100; registro.promoFim = new Date(fimTxt).toISOString(); }
-      ajustesPrecos[p.id] = registro;
-      salvarPrecos();
-      construirCards(); aplicarFiltro(); atualizar(); renderPrecosAdmin();
-      alert(`Preço de "${p.nome}" salvo! Já aparece na loja, aqui mesmo neste aparelho. 🪷`);
-    });
-    linha.querySelector(".restaurar-preco").addEventListener("click",()=>{
-      if(!ajustesPrecos[p.id]){ alert("Este produto já está com o preço original."); return; }
-      delete ajustesPrecos[p.id];
-      salvarPrecos();
-      construirCards(); aplicarFiltro(); atualizar(); renderPrecosAdmin();
-      alert(`"${p.nome}" voltou ao preço original. 🪷`);
-    });
-    caixa.appendChild(linha);
+  const filtrados = produtos.filter(p=>{
+    if(precoMarcaSel === "Cadastrados" && !p.id.startsWith("adm-")) return false;
+    if(precoMarcaSel !== "Todas" && precoMarcaSel !== "Cadastrados" && p.marca !== precoMarcaSel) return false;
+    if(termo && !normalizar(p.nome + " " + p.marca).includes(termo)) return false;
+    return true;
   });
-  if(mostrados===0) caixa.innerHTML = `<p class="sub">Nenhum material encontrado para essa busca. 🙂</p>`;
+  caixa.innerHTML = filtrados.length===0
+    ? `<p class="sub">Nenhum item encontrado${precoMarcaSel!=="Todas" ? " em " + escapar(precoMarcaSel) : ""}${termo ? " para essa busca" : ""}. 🙂</p>`
+    : `<p class="sub" style="margin:4px 0 2px">${filtrados.length} item(ns) — toque num item para colocar o valor:</p>`;
+  filtrados.forEach(p=>{
+    const promoSalva = promoErradaDe(p);
+    const item = document.createElement("button");
+    item.type = "button";
+    item.className = "preco-item" + (promoSalva ? " promo-errada" : "") + (precoItemSel===p.id ? " selecionado" : "");
+    item.innerHTML = `
+      ${p.img ? `<img src="${escapar(p.img)}" alt="" loading="lazy">` : `<span class="foto-vazia" aria-hidden="true">${escapar(p.icone || "🪷")}</span>`}
+      <span class="info">
+        <span class="nome">${escapar(p.nome)}</span>
+        <span class="detalhe" style="display:block">${escapar(p.marca)}${p.id.startsWith("adm-") ? " • cadastrado por você" : ""}</span>
+        ${promoSalva ? `<span class="selo erro">⚠️ promoção errada: ${fmt(promoSalva)} — corrigir</span>` :
+          p.promoAtiva ? `<span class="selo promo">🔥 -${p.descontoPct}% até ${formatarDataHora(p.promoFim)}</span>` :
+          p.precoAlterado ? `<span class="selo alterado">preço alterado (catálogo ${fmt(p.precoCatalogo)})</span>` : ""}
+      </span>
+      <span class="valor">${fmt(precoFinal(p))}</span>
+      <span class="seta" aria-hidden="true">›</span>`;
+    item.addEventListener("click",()=>selecionarItemPreco(p.id, true));
+    caixa.appendChild(item);
+  });
+  renderEditorPreco(precoItemSel ? produtos.find(p=>p.id===precoItemSel) : null);
 }
 document.getElementById("preco-busca").addEventListener("input", renderPrecosAdmin);
 
