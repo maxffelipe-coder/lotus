@@ -19,6 +19,7 @@
   button{font-family:inherit;cursor:pointer}
   button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--dourado);outline-offset:2px}
   .oculto{display:none !important}
+  [hidden]{display:none !important}
   .so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
   /* ===== Cabeçalho ===== */
@@ -528,7 +529,7 @@
       </div>
     </div>
 
-    <button class="enviar" id="enviar" type="button">Enviar pedido pelo WhatsApp 💬</button>
+    <button class="enviar" id="enviar" type="button" hidden>Enviar pedido pelo WhatsApp 💬</button>
   </section>
 
   <section class="afiliados oculto" id="afiliados">
