@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lótus Cosméticos — Bezerros/PE</title>
-<meta name="description" content="Lótus Cosméticos: Natura, O Boticário e Avon com entregas em Bezerros/PE. Faça seu pedido pelo WhatsApp.">
+<meta name="description" content="Lótus Cosméticos: Natura, O Boticário, Avon e Eudora com entregas em Bezerros/PE. Faça seu pedido pelo WhatsApp.">
 <meta name="theme-color" content="#fdf6ec">
 <link rel="icon" type="image/svg+xml" href="favicon-lotus.svg">
 <style>
@@ -288,7 +288,7 @@
 </head>
 <body>
 
-<div class="barra-topo">🪷 <strong>Lótus Cosméticos</strong> — Natura, O Boticário e Avon com entrega em Bezerros/PE</div>
+<div class="barra-topo">🪷 <strong>Lótus Cosméticos</strong> — Natura, O Boticário, Avon e Eudora com entrega em Bezerros/PE</div>
 
 <header>
   <div class="cabecalho">
@@ -314,6 +314,7 @@
     <button type="button" data-aba="Natura">Natura</button>
     <button type="button" data-aba="O Boticário">O Boticário</button>
     <button type="button" data-aba="Avon">Avon</button>
+    <button type="button" data-aba="Eudora">Eudora</button>
     <button type="button" data-aba="promocoes">🔥 Promoções<span class="conta-promo" id="conta-promo" hidden>0</span></button>
     <button type="button" data-aba="pedido">Meu Pedido</button>
     <button type="button" data-aba="afiliados">🔒 Afiliados</button>
@@ -448,6 +449,7 @@
             <option>Natura</option>
             <option>O Boticário</option>
             <option>Avon</option>
+            <option>Eudora</option>
             <option>Outra</option>
           </select>
         </div>
@@ -592,6 +594,42 @@ const PRODUTOS = [
   {marca:"Avon", nome:"Renew Reversalist Creme Facial Dia 50g", preco:100, icone:"💎", img:"produtos/avon-renew-reversalist.svg"},
   {marca:"Avon", nome:"Naturals Erva Doce Loção Corporal 300ml", preco:30, icone:"🌿", img:"produtos/avon-naturals-erva-doce.svg"},
   {marca:"Avon", nome:"Today Tomorrow Always Eau de Parfum 50ml", preco:160, icone:"🌸", img:"produtos/avon-today-tomorrow-always.svg"}
+  ,
+  // Natura (novos 2)
+  {marca:"Natura", nome:"Una Instinct Deo Parfum Feminino 75ml", preco:329.90, icone:"🌹", img:"produtos/natura-una-instinct.svg"},
+  {marca:"Natura", nome:"Homem Cor.agio Deo Parfum Masculino 100ml", preco:339.90, icone:"🖤", img:"produtos/natura-homem-coragio.svg"},
+  {marca:"Natura", nome:"Lumina Shampoo Estimulante Antiqueda 300ml", preco:56.90, icone:"🧴", img:"produtos/natura-lumina-shampoo-antiqueda.svg"},
+  {marca:"Natura", nome:"Una Batom Matte Powder 3,4g", preco:69.90, icone:"💄", img:"produtos/natura-una-batom-matte-powder.svg"},
+  {marca:"Natura", nome:"Ekos Cacau Manteiga Hidratante Corporal 200g", preco:97.90, icone:"🍫", img:"produtos/natura-ekos-cacau-manteiga.svg"},
+  // O Boticário (novos 2)
+  {marca:"O Boticário", nome:"Linda Desodorante Colônia 100ml", preco:219.90, icone:"✨", img:"produtos/boticario-linda.svg"},
+  {marca:"O Boticário", nome:"Clash Desodorante Colônia 100ml", preco:179.90, icone:"💙", img:"produtos/boticario-clash.svg"},
+  {marca:"O Boticário", nome:"Match Máscara Capilar Nutrição Regeneradora 250g", preco:67.90, icone:"🧡", img:"produtos/boticario-match-nutricao-regeneradora.svg"},
+  {marca:"O Boticário", nome:"Make B. Batom Líquido Mate Vermelho Red Boost 5ml", preco:69.90, icone:"💄", img:"produtos/boticario-make-b-batom-red-boost.svg"},
+  {marca:"O Boticário", nome:"Nativa SPA Jasmim Sambac Body Splash 200ml", preco:109.90, icone:"🌼", img:"produtos/boticario-nativa-spa-jasmim-sambac.svg"},
+  // Avon (novos 2)
+  {marca:"Avon", nome:"Black Essential Original Deo Colônia 100ml", preco:99.90, icone:"🖤", img:"produtos/avon-black-essential-original.svg"},
+  {marca:"Avon", nome:"Batom Líquido Matte Power Stay Vermelhaço 7ml", preco:49.99, icone:"💄", img:"produtos/avon-batom-liquido-power-stay-vermelhaco.svg"},
+  {marca:"Avon", nome:"Renew Power Sérum Facial 30ml", preco:169.90, icone:"✨", img:"produtos/avon-renew-power-serum.svg"},
+  {marca:"Avon", nome:"Avon Care Luvas de Silicone Creme para as Mãos 120g", preco:24.99, icone:"🤲", img:"produtos/avon-luvas-de-silicone-maos.svg"},
+  {marca:"Avon", nome:"Aquavibe Chypre Body Splash 300ml", preco:39.99, icone:"🌿", img:"produtos/avon-aquavibe-chypre-body-splash.svg"},
+  // Eudora (nova marca)
+  {marca:"Eudora", nome:"Imensi Desodorante Colônia 100ml", preco:174.90, icone:"🌸", img:"produtos/eudora-imensi.svg"},
+  {marca:"Eudora", nome:"Magnific Eau de Parfum 75ml", preco:229.90, icone:"✨", img:"produtos/eudora-magnific.svg"},
+  {marca:"Eudora", nome:"Eudora Eau de Parfum 75ml", preco:249.90, icone:"💜", img:"produtos/eudora-eau-de-parfum.svg"},
+  {marca:"Eudora", nome:"Velvet Sensual Intense Desodorante Colônia 100ml", preco:139.90, icone:"🌹", img:"produtos/eudora-velvet-sensual-intense.svg"},
+  {marca:"Eudora", nome:"Kiss Me Cabernet Desodorante Colônia 50ml", preco:114.90, icone:"💋", img:"produtos/eudora-kiss-me-cabernet.svg"},
+  {marca:"Eudora", nome:"Club 6 Voyage Desodorante Colônia 95ml", preco:159.90, icone:"🥃", img:"produtos/eudora-club-6-voyage.svg"},
+  {marca:"Eudora", nome:"Impression In Black Eau de Parfum 100ml", preco:259.90, icone:"🖤", img:"produtos/eudora-impression-in-black.svg"},
+  {marca:"Eudora", nome:"Eudora H Desodorante Colônia 100ml", preco:134.90, icone:"🌊", img:"produtos/eudora-eudora-h.svg"},
+  {marca:"Eudora", nome:"Instance Karité Creme Hidratante Corporal 400ml", preco:64.99, icone:"🧴", img:"produtos/eudora-instance-karite.svg"},
+  {marca:"Eudora", nome:"Instance Cereja e Amêndoas Creme Hidratante Corporal 400ml", preco:64.99, icone:"🍒", img:"produtos/eudora-instance-cereja-amendoas.svg"},
+  {marca:"Eudora", nome:"Instance Baunilha Creme Hidratante Corporal 400ml", preco:64.99, icone:"🍦", img:"produtos/eudora-instance-baunilha.svg"},
+  {marca:"Eudora", nome:"Siàge Shampoo Cica-Therapy 250ml", preco:49.99, icone:"💆‍♀️", img:"produtos/eudora-siage-shampoo-cica-therapy.svg"},
+  {marca:"Eudora", nome:"Siàge Máscara Capilar Cica-Therapy 250g", preco:74.99, icone:"🫧", img:"produtos/eudora-siage-mascara-cica-therapy.svg"},
+  {marca:"Eudora", nome:"Siàge Leave-In Cica-Therapy 100ml", preco:55.99, icone:"💧", img:"produtos/eudora-siage-leave-in-cica-therapy.svg"},
+  {marca:"Eudora", nome:"Neo Dermo Sérum Preenchedor Active Pro 30ml", preco:144.90, icone:"🧪", img:"produtos/eudora-neo-dermo-serum-preenchedor.svg"},
+  {marca:"Eudora", nome:"Glam Batom Líquido Duo Clinical Vermelho 3,5g", preco:64.99, icone:"💄", img:"produtos/eudora-glam-batom-duo-clinical-vermelho.svg"}
 ];
 
 const carrinho = new Map();
@@ -847,7 +885,8 @@ const TITULOS = {
   "inicio":     ["Destaques da loja", "todas as marcas", null],
   "Natura":     ["Natura", "perfumaria e cuidados", ["logo-natura-escura.svg", "Logo Natura", "alta"]],
   "O Boticário":["O Boticário", "perfumaria e cuidados", ["logo-boticario-escura.svg", "Logo O Boticário", ""]],
-  "Avon":       ["Avon", "beleza e cuidados", null],
+  "Avon":       ["Avon", "beleza e cuidados", ["logo-avon-escura.svg", "Logo Avon", ""]],
+  "Eudora":     ["Eudora", "perfumaria e cuidados", ["logo-eudora-escura.svg", "Logo Eudora", ""]],
   "promocoes":  ["🔥 Promoções", "ofertas por tempo limitado", null]
 };
 function aplicarFiltro(){
@@ -1108,7 +1147,7 @@ function renderListaAdmin(){
     li.querySelector(".editar").addEventListener("click",()=>{
       editandoId = p.id; fotoAtual = p.img || "";
       document.getElementById("adm-nome").value = p.nome;
-      document.getElementById("adm-marca").value = ["Natura","O Boticário","Avon"].includes(p.marca) ? p.marca : "Outra";
+      document.getElementById("adm-marca").value = ["Natura","O Boticário","Avon","Eudora"].includes(p.marca) ? p.marca : "Outra";
       document.getElementById("adm-valor").value = formatarValorInput(p.preco);
       document.getElementById("adm-ml").value = p.ml || "";
       document.getElementById("adm-peso").value = p.peso || "";
