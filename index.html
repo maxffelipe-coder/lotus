@@ -430,10 +430,9 @@
     <div class="faixa-adm">🔐 Modo administrador <span>área escondida da loja — a cliente não vê isto</span></div>
     <h3>Administrador da loja</h3>
     <p class="sub">Cadastre aqui o material que você tem em estoque. Ele entra na vitrine da página, na marca correspondente, com preço, desconto e quantidade.</p>
-    <p class="aviso-admin">🔐 <strong>Esta área é escondida e protegida por código.</strong> Não compartilhe o código nem o jeito de abrir com as clientes — para elas, existe só a loja.</p>
+    <p class="aviso-admin">🔐 <strong>Esta área é escondida e protegida por código.</strong> O código é pedido <strong>sempre</strong> ao abrir o administrador — inclusive depois de atualizar a página ou voltar para a loja. Não compartilhe o código nem o jeito de abrir com as clientes — para elas, existe só a loja.</p>
     <div class="acoes-adm-topo">
-      <button type="button" class="btn-voltar-loja" id="adm-voltar-loja">🛍️ Voltar para a loja</button>
-      <button type="button" class="btn-sair-adm" id="adm-sair">🔒 Sair do administrador (trancar)</button>
+      <button type="button" class="btn-sair-adm" id="adm-voltar-loja">🔒 Sair e voltar para a loja (trancar)</button>
     </div>
     <p class="aviso-admin">📱 <strong>Importante:</strong> os produtos cadastrados ficam salvos <strong>neste aparelho</strong> e aparecem na loja aqui mesmo. Para aparecerem para <strong>todas as clientes</strong>, toque em <strong>“Exportar produtos”</strong> e envie o arquivo baixado para publicar no site.</p>
 
@@ -498,8 +497,7 @@
     </div>
     <p class="sub" style="margin-top:12px">Exportar baixa um arquivo com seus produtos (serve de cópia de segurança e para publicar no site). Importar carrega esse arquivo em outro aparelho.</p>
     <div class="acoes-adm-topo">
-      <button type="button" class="btn-voltar-loja" id="adm-voltar-loja-2">🛍️ Voltar para a loja</button>
-      <button type="button" class="btn-sair-adm" id="adm-sair-2">🔒 Sair do administrador (trancar)</button>
+      <button type="button" class="btn-sair-adm" id="adm-voltar-loja-2">🔒 Sair e voltar para a loja (trancar)</button>
     </div>
   </section>
 </main>
@@ -509,7 +507,7 @@
   <div class="adm-codigo-caixa">
     <div class="cadeado" aria-hidden="true">🔐</div>
     <h3 id="adm-codigo-titulo">Área restrita</h3>
-    <p>Digite o código de acesso de 6 dígitos para abrir o administrador.</p>
+    <p>Digite o código de acesso de 6 dígitos para abrir o administrador. Ele é pedido sempre, inclusive depois de atualizar a página.</p>
     <form id="form-codigo-adm">
       <input id="campo-codigo-adm" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6"
              autocomplete="off" placeholder="••••••" aria-label="Código de acesso">
@@ -531,6 +529,11 @@
 <script>
 const WHATSAPP = "5581991485229";
 const TAXA_ENTREGA = 8;
+// Administrador: desbloqueio somente nesta pagina aberta, nunca salvo no aparelho.
+// Limpa a liberacao antiga de versoes anteriores para ela nao valer mais.
+let admDesbloqueadoNestaPagina = false;
+try{ localStorage.removeItem("lotus-adm-liberado"); }catch(e){}
+try{ sessionStorage.removeItem("lotus-adm-liberado"); }catch(e){}
 // Preços aproximados de referência (podem variar por ciclo/promoção).
 const PRODUTOS = [
   // Natura
@@ -811,6 +814,7 @@ function aplicarFiltro(){
   }
 }
 function abrirAba(aba){
+  if(aba !== "admin") admDesbloqueadoNestaPagina = false;
   abaAtual = aba;
   document.querySelectorAll(".categorias button").forEach(b=>
     b.classList.toggle("ativo", b.dataset.aba===aba));
@@ -1229,7 +1233,6 @@ document.getElementById("preco-busca").addEventListener("input", renderPrecosAdm
 // ===== Administrador escondido: 5 toques no logo + codigo de 6 digitos =====
 // O codigo nao fica escrito na pagina, so um hash dele. Pagina estatica nao e
 // cofre: e uma trava contra curiosos, nao contra quem entende de codigo.
-const CHAVE_ADM_LIBERADO = "lotus-adm-liberado";
 const ADM_HASH = "06142e5ec3725e5a";
 function hashAdm(texto){
   let h1 = 0xdeadbeef ^ 7, h2 = 0x41c6ce57 ^ 7;
@@ -1243,7 +1246,12 @@ function hashAdm(texto){
   return (h2>>>0).toString(16).padStart(8,"0") + (h1>>>0).toString(16).padStart(8,"0");
 }
 function admLiberado(){
-  try{ return localStorage.getItem(CHAVE_ADM_LIBERADO) === ADM_HASH; }catch(e){ return false; }
+  return admDesbloqueadoNestaPagina === true;
+}
+function trancarAdmin(){
+  admDesbloqueadoNestaPagina = false;
+  try{ localStorage.removeItem("lotus-adm-liberado"); }catch(e){}
+  try{ sessionStorage.removeItem("lotus-adm-liberado"); }catch(e){}
 }
 function abrirModoAdmin(){
   renderListaAdmin();
@@ -1251,7 +1259,8 @@ function abrirModoAdmin(){
   abrirAba("admin");
 }
 function tentarAbrirAdmin(){
-  if(admLiberado()){ abrirModoAdmin(); return; }
+  // Sempre pede o codigo: atualizar, reabrir ou voltar para a loja tranca.
+  trancarAdmin();
   const fundo = document.getElementById("adm-codigo-fundo");
   document.getElementById("erro-codigo-adm").hidden = true;
   document.getElementById("campo-codigo-adm").value = "";
@@ -1266,7 +1275,7 @@ document.getElementById("form-codigo-adm").addEventListener("submit", e=>{
   e.preventDefault();
   const campo = document.getElementById("campo-codigo-adm");
   if(hashAdm("lotus-adm::" + campo.value.trim()) === ADM_HASH){
-    try{ localStorage.setItem(CHAVE_ADM_LIBERADO, ADM_HASH); }catch(err){}
+    admDesbloqueadoNestaPagina = true;
     fecharCodigoAdmin();
     abrirModoAdmin();
   } else {
@@ -1282,13 +1291,20 @@ document.addEventListener("keydown", e=>{
   if(e.key === "Escape") fecharCodigoAdmin();
 });
 ["adm-voltar-loja","adm-voltar-loja-2"].forEach(id=>
-  document.getElementById(id).addEventListener("click", ()=>abrirAba("inicio")));
-["adm-sair","adm-sair-2"].forEach(id=>
   document.getElementById(id).addEventListener("click", ()=>{
-    try{ localStorage.removeItem(CHAVE_ADM_LIBERADO); }catch(e){}
+    trancarAdmin();
     abrirAba("inicio");
-    alert("Administrador trancado. 🔒 Para abrir de novo: 5 toques no logo + o código.");
+    alert("Administrador trancado. 🔒 Para abrir de novo: 5 toques no logo + o código. O código será pedido sempre.");
   }));
+// Se o navegador restaurar a pagina da memoria (voltar/avancar), tranca tambem.
+window.addEventListener("pageshow", e=>{
+  if(e.persisted){
+    trancarAdmin();
+    fecharCodigoAdmin();
+    if(abaAtual === "admin") abrirAba("inicio");
+    else document.getElementById("admin").classList.add("oculto");
+  }
+});
 
 // QR Code generator — Kazuhiko Arase (MIT license), embutido na pagina
 var QRMode = {
