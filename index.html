@@ -467,7 +467,11 @@
 .adm-nav::-webkit-scrollbar{display:none}
 .adm-nav button{flex-shrink:0;border:1.5px solid #d9c8f5;background:#f5efff;color:#4c2a85;border-radius:999px;
     padding:11px 16px;font-size:14.5px;font-weight:850;min-height:46px;cursor:pointer}
-.adm-dashboard{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin:12px 0}
+.adm-dashboard{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
+@media(min-width:640px){.adm-dashboard{grid-template-columns:repeat(4,1fr)}}
+details.adm-mais{margin:14px 0;border:1.5px dashed var(--borda);border-radius:14px;padding:4px 14px 10px}
+details.adm-mais summary{cursor:pointer;font-weight:800;color:var(--lavanda-escura);padding:10px 0;font-size:15px}
+.adm-nota-curta{color:var(--texto-suave);font-size:13.5px;margin:8px 0 0}
 .adm-cartao{border:1.5px solid var(--borda);background:#fdfbff;border-radius:16px;padding:13px 10px;text-align:center;cursor:pointer;color:var(--texto);transition:border-color.15s,box-shadow.15s,background.15s}
 .adm-cartao:hover{border-color:#cbb6ec;background:#f7f2fd;box-shadow:0 6px 16px rgba(93,64,140,.12)}
 .adm-cartao strong{display:block;font-size:24px;font-weight:900}
@@ -715,10 +719,7 @@
   </section>
 
   <section class="admin oculto" id="admin">
-    <div class="faixa-adm"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/><path d="M12 14.5v2"/></svg>Modo administrador <span>área escondida da loja — a cliente não vê isto</span></div>
-    <h3>Administrador da loja</h3>
-    <p class="sub">Cadastre aqui o material que você tem em estoque. Ele entra na vitrine da página, na marca correspondente, com preço, desconto e quantidade.</p>
-    <p class="aviso-admin"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/><path d="M12 14.5v2"/></svg> <strong>Esta área é escondida e protegida por código.</strong> O código é pedido <strong>sempre</strong> ao abrir o administrador — inclusive depois de atualizar a página ou voltar para a loja. Não compartilhe o código nem o jeito de abrir com as clientes — para elas, existe só a loja.</p>
+    <div class="faixa-adm"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/><path d="M12 14.5v2"/></svg>Modo administrador</div>
     <nav class="adm-nav" aria-label="Atalhos do administrador">
       <button type="button" data-adm-ir="adm-resumo"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4v16h16"/><path d="M8 16v-5M12 16V8M16 16v-8"/></svg>Resumo</button>
       <button type="button" data-adm-ir="adm-precos"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 12.5v-9h9L21 12l-8.5 8.5-9-8Z"/><circle cx="8" cy="8" r="1.6"/></svg>Preços e estoque</button>
@@ -726,14 +727,11 @@
       <button type="button" data-adm-ir="adm-backup"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 19h16"/></svg>Exportar</button>
     </nav>
     <div id="adm-resumo"><div class="adm-dashboard" id="adm-dashboard"></div></div>
-    <div class="acoes-adm-topo">
-      <button type="button" class="btn-sair-adm" id="adm-voltar-loja"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/><path d="M12 14.5v2"/></svg>Sair e voltar para a loja (trancar)</button>
-    </div>
-    <p class="aviso-admin"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8h.01"/></svg> <strong>Importante:</strong> os produtos cadastrados ficam salvos <strong>neste aparelho</strong> e aparecem na loja aqui mesmo. Para aparecerem para <strong>todas as clientes</strong>, toque em <strong>“Exportar produtos”</strong> e envie o arquivo baixado para publicar no site.</p>
+    <p class="adm-nota-curta">As alterações valem neste aparelho. Para valer para todas as clientes, exporte e envie para publicar.</p>
 
     <h3 id="adm-cadastro" style="margin-top:26px;font-size:20px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>Cadastrar material</h3>
     <form id="form-admin">
-      <label for="adm-nome">Nome do material *</label>
+      <label for="adm-nome">Nome *</label>
       <input id="adm-nome" type="text" placeholder="Ex.: Kaiak Aventura Feminino" required>
       <div class="grade-campos">
         <div>
@@ -751,54 +749,55 @@
           <input id="adm-valor" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex.: 149,90" required>
         </div>
         <div>
-          <label for="adm-ml">ML (tamanho)</label>
-          <input id="adm-ml" type="text" placeholder="Ex.: 100ml">
-        </div>
-        <div>
-          <label for="adm-peso">Peso</label>
-          <input id="adm-peso" type="text" placeholder="Ex.: 400g">
-        </div>
-        <div>
-          <label for="adm-estoque">Quantidade em estoque *</label>
+          <label for="adm-estoque">Estoque *</label>
           <input id="adm-estoque" type="number" min="0" step="1" inputmode="numeric" value="5" required>
         </div>
-        <div>
-          <label for="adm-desconto">Desconto (%) — permanente, sem prazo</label>
-          <input id="adm-desconto" type="text" inputmode="decimal" autocomplete="off" value="0" placeholder="0 = sem desconto">
-        </div>
       </div>
-      <label for="adm-foto">Foto do produto (opcional)</label>
-      <input id="adm-foto" type="file" accept="image/*">
-      <div id="adm-foto-previa"></div>
+      <details class="adm-mais" id="adm-mais-detalhes">
+        <summary>Mais detalhes (ml, peso, desconto, foto)</summary>
+        <div class="grade-campos">
+          <div>
+            <label for="adm-ml">ML</label>
+            <input id="adm-ml" type="text" placeholder="Ex.: 100ml">
+          </div>
+          <div>
+            <label for="adm-peso">Peso</label>
+            <input id="adm-peso" type="text" placeholder="Ex.: 400g">
+          </div>
+          <div>
+            <label for="adm-desconto">Desconto (%)</label>
+            <input id="adm-desconto" type="text" inputmode="decimal" autocomplete="off" value="0" placeholder="0 = sem desconto">
+          </div>
+        </div>
+        <label for="adm-foto">Foto (opcional)</label>
+        <input id="adm-foto" type="file" accept="image/*">
+        <div id="adm-foto-previa"></div>
+      </details>
       <div class="botoes-admin">
-        <button type="submit" class="btn-salvar" id="adm-salvar">Adicionar produto à página</button>
+        <button type="submit" class="btn-salvar" id="adm-salvar">Adicionar produto</button>
         <button type="button" class="btn-claro oculto" id="adm-cancelar">Cancelar edição</button>
       </div>
     </form>
 
 
-    <h3 id="adm-precos" style="margin-top:34px;font-size:20px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 12.5v-9h9L21 12l-8.5 8.5-9-8Z"/><circle cx="8" cy="8" r="1.6"/></svg>Edição de preços, promoções e estoque</h3>
-    <p class="sub">Altere o preço, a <strong>quantidade em estoque</strong>, oculte um material que acabou ou coloque qualquer material em <strong>promoção por tempo limitado</strong>. Cada material do catálogo começa com <strong>5 unidades em estoque</strong>, e a cliente vê essa quantidade no card. Ao salvar, a alteração <strong>reflete na loja imediatamente neste aparelho</strong> — promoção vencida volta sozinha ao preço normal.</p>
-    <p class="aviso-admin"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8h.01"/></svg> <strong>Importante:</strong> como o site ainda não tem banco de dados online, as alterações de preço e de estoque aparecem na loja <strong>neste mesmo aparelho</strong>. Para <strong>todas as clientes</strong> receberem a alteração, toque em <strong>“Exportar produtos”</strong> (o arquivo já leva preços, estoque e materiais ocultos junto) e envie para publicar no site.</p>
+    <h3 id="adm-precos" style="margin-top:34px;font-size:20px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 12.5v-9h9L21 12l-8.5 8.5-9-8Z"/><circle cx="8" cy="8" r="1.6"/></svg>Preço, promoção e estoque</h3>
     <div id="resumo-promos-adm"></div>
-    <p class="preco-passos">1. Escolha a marca &nbsp;→&nbsp; 2. ache o item &nbsp;→&nbsp; 3. toque nele e coloque o valor e o estoque</p>
     <div class="preco-marcas" id="preco-marcas" role="group" aria-label="Escolher a marca"></div>
-    <label for="preco-busca"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg> Buscar o item pelo nome</label>
-    <input id="preco-busca" type="search" placeholder="Ex.: Kaiak, Malbec, Renew...">
+    <label for="preco-busca"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg> Buscar item</label>
+    <input id="preco-busca" type="search" placeholder="Buscar">
     <div class="preco-filtros" id="preco-filtros" role="group" aria-label="Filtros rápidos"></div>
     <div id="lista-precos"></div>
     <div id="painel-preco"></div>
 
-    <h3 id="adm-backup" style="margin-top:30px;font-size:20px">Produtos cadastrados por você</h3>
-    <p class="sub" id="adm-vazio">Nenhum produto cadastrado ainda neste aparelho.</p>
+    <h3 id="adm-backup" style="margin-top:30px;font-size:20px">Cadastrados por você</h3>
+    <p class="sub" id="adm-vazio">Nenhum produto cadastrado ainda.</p>
     <ul class="lista-admin" id="lista-admin"></ul>
 
     <div class="botoes-admin">
-      <button type="button" class="btn-claro" id="adm-exportar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 19h16"/></svg>Exportar produtos</button>
-      <label class="botao btn-claro" for="adm-importar-arquivo"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5"/><path d="M4 19h16"/></svg>Importar produtos</label>
+      <button type="button" class="btn-claro" id="adm-exportar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 19h16"/></svg>Exportar</button>
+      <label class="botao btn-claro" for="adm-importar-arquivo"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5"/><path d="M4 19h16"/></svg>Importar</label>
       <input id="adm-importar-arquivo" type="file" accept="application/json,.json" class="oculto">
     </div>
-    <p class="sub" style="margin-top:12px">Exportar baixa um arquivo com seus produtos (serve de cópia de segurança e para publicar no site). Importar carrega esse arquivo em outro aparelho.</p>
     <div class="acoes-adm-topo">
       <button type="button" class="btn-sair-adm" id="adm-voltar-loja-2"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/><path d="M12 14.5v2"/></svg>Sair e voltar para a loja (trancar)</button>
     </div>
@@ -810,10 +809,10 @@
   <div class="adm-codigo-caixa">
     <div class="cadeado" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/><path d="M12 14.5v2"/></svg></div>
     <h3 id="adm-codigo-titulo">Área restrita</h3>
-    <p>Digite o código de acesso de 6 dígitos para abrir o administrador. Ele é pedido sempre, inclusive depois de atualizar a página.</p>
+    <p>Digite o código de 8 dígitos. Ele é pedido sempre.</p>
     <form id="form-codigo-adm">
-      <input id="campo-codigo-adm" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6"
-             autocomplete="off" placeholder="••••••" aria-label="Código de acesso">
+      <input id="campo-codigo-adm" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8"
+             autocomplete="off" placeholder="••••••••" aria-label="Código de acesso">
       <p class="adm-codigo-erro" id="erro-codigo-adm" hidden>Código incorreto. Tente de novo.</p>
       <div class="adm-codigo-botoes">
         <button type="button" class="cancelar" id="adm-codigo-cancelar">Cancelar</button>
@@ -1975,6 +1974,7 @@ function renderListaAdmin(){
       document.getElementById("adm-foto").value = "";
       document.getElementById("adm-salvar").textContent = "Salvar alterações";
       document.getElementById("adm-cancelar").classList.remove("oculto");
+      document.getElementById("adm-mais-detalhes").open = !!(p.ml || p.peso || p.desconto || p.img);
       document.getElementById("form-admin").scrollIntoView({behavior:"smooth"});
     });
     li.querySelector(".excluir").addEventListener("click",()=>{
@@ -2003,8 +2003,9 @@ function limparFormularioAdmin(){
   document.getElementById("form-admin").reset();
   document.getElementById("adm-estoque").value = 1;
   document.getElementById("adm-desconto").value = 0;
-  document.getElementById("adm-salvar").textContent = "Adicionar produto à página";
+  document.getElementById("adm-salvar").textContent = "Adicionar produto";
   document.getElementById("adm-cancelar").classList.add("oculto");
+  document.getElementById("adm-mais-detalhes").open = false;
   document.getElementById("adm-estoque").value = 5;
   mostrarPreviaFotoAdmin();
 }
@@ -2018,7 +2019,7 @@ document.getElementById("adm-foto").addEventListener("change", e=>{
   const img = new Image();
   img.onerror = ()=>{
     btnSalvar.disabled = false;
-    btnSalvar.textContent = editandoId ? "Salvar alterações" : "Adicionar produto à página";
+    btnSalvar.textContent = editandoId ? "Salvar alterações" : "Adicionar produto";
     alert("Não consegui ler essa foto. Tente outra imagem (JPG ou PNG).");
     e.target.value = "";
   };
@@ -2032,7 +2033,7 @@ document.getElementById("adm-foto").addEventListener("change", e=>{
     fotoAtual = canvas.toDataURL("image/jpeg",.82);
     URL.revokeObjectURL(img.src);
     btnSalvar.disabled = false;
-    btnSalvar.textContent = editandoId ? "Salvar alterações" : "Adicionar produto à página";
+    btnSalvar.textContent = editandoId ? "Salvar alterações" : "Adicionar produto";
     mostrarPreviaFotoAdmin();
   };
   img.src = URL.createObjectURL(arquivo);
@@ -2158,13 +2159,10 @@ function renderDashboardAdmin(produtos){
   const alterados = produtos.filter(p=>p.precoAlterado).length;
   const ocultos = produtos.filter(p=>p.oculto).length;
   const cartoes = [
-    [produtos.length, "materiais na loja", "todos", false],
+    [produtos.length, "materiais", "todos", false],
     [promos, "promoções ativas", "promocoes", false],
-    [baixo, "estoque baixo (1–2)", "baixo", baixo>0],
-    [esgotados, "esgotados", "esgotados", esgotados>0],
-    [alterados, "preços alterados", "alterados", false],
-    [produtosAdmin.length, "cadastrados por você", "cadastrados", false],
-    [ocultos, "ocultos da loja", "ocultos", ocultos>0]
+    [baixo, "estoque baixo", "baixo", baixo>0],
+    [esgotados, "esgotados", "esgotados", esgotados>0]
   ];
   caixa.innerHTML = cartoes.map(([n,rot,filtro,alerta])=>
     `<button type="button" class="adm-cartao${alerta ? " alerta" : ""}" data-dash-filtro="${filtro}"><strong>${n}</strong><span>${rot}</span></button>`).join("");
@@ -2191,10 +2189,7 @@ function renderResumoPromosAdmin(produtos){
   if(!caixa) return;
   const erradas = produtos.filter(p=>promoErradaDe(p) > 0);
   const ativas = produtos.filter(p=>p.promoAtiva && promoErradaDe(p) === 0);
-  if(ativas.length===0 && erradas.length===0){
-    caixa.innerHTML = `<div class="preco-resumo sem-promo">${icone("etiqueta")} Nenhuma promoção ativa no momento. Para colocar um item em promoção: escolha a marca, toque no item e informe o preço promocional e o prazo.</div>`;
-    return;
-  }
+  if(ativas.length===0 && erradas.length===0){ caixa.innerHTML = ""; return; }
   caixa.innerHTML = `
     <div class="preco-resumo">
       <strong>${icone("etiqueta")} ${ativas.length} promoç${ativas.length===1 ? "ão ativa" : "ões ativas"} agora</strong>${erradas.length ? ` &nbsp;•&nbsp; <strong>${icone("alerta")} ${erradas.length} com valor errado para corrigir</strong>` : ""}
@@ -2202,7 +2197,6 @@ function renderResumoPromosAdmin(produtos){
         ${ativas.map(p=>`<button type="button" data-resumo-item="${escapar(p.id)}">${escapar(p.nome)} • ${fmt(precoFinal(p))} (-${p.descontoPct}%) até ${formatarDataHora(p.promoFim)}</button>`).join("")}
         ${erradas.map(p=>`<button type="button" class="erro" data-resumo-item="${escapar(p.id)}">${icone("alerta")} ${escapar(p.nome)} • promoção salva ${fmt(promoErradaDe(p))} — corrigir</button>`).join("")}
       </div>
-      <small>Toque numa promoção para abrir e ajustar o valor ou o prazo.</small>
     </div>`;
   caixa.querySelectorAll("[data-resumo-item]").forEach(b=>
     b.addEventListener("click",()=>selecionarItemPreco(b.dataset.resumoItem, true)));
@@ -2231,52 +2225,53 @@ function renderEditorPreco(p){
     <div class="preco-editor-cab">
       ${p.img ? `<img src="${escapar(p.img)}" alt="">` : `<div class="foto-vazia" aria-hidden="true">${icone("flor")}</div>`}
       <span style="flex:1;min-width:200px"><strong style="font-size:17px">${escapar(p.nome)}</strong><br>
-      <small>${escapar(p.marca)} • preço do catálogo: ${fmt(p.precoCatalogo)} • preço atual: <strong>${fmt(precoFinal(p))}</strong></small></span>
+      <small>${escapar(p.marca)} • catálogo: ${fmt(p.precoCatalogo)} • atual: <strong>${fmt(precoFinal(p))}</strong></small></span>
     </div>
     ${promoSalva ? `<div class="promo-aviso-erro">${icone("alerta")} promoção acima do preço original — corrija ou restaure<br><small>Promoção salva: ${fmt(promoSalva)} • preço original: ${fmt(p.precoAntigo)}. Digite o valor certo com vírgula (ex.: 149,90) e salve, ou toque em “Restaurar preço original”.</small></div>` : ""}
     ${p.promoAtiva &&!promoSalva ? `<div class="promo-ativa">${icone("etiqueta")} Em promoção (-${p.descontoPct}%) até ${formatarDataHora(p.promoFim)}</div>` :
       (!promoSalva && aj.promoPreco && aj.promoFim ? `<div class="promo-ativa" style="color:var(--texto-suave)">Promoção encerrada em ${formatarDataHora(aj.promoFim)} — preço já voltou ao normal.</div>` : "")}
     ${p.precoAlterado ? `<div><small>Preço alterado por você: ${fmt(p.precoBase)} (catálogo: ${fmt(p.precoCatalogo)})</small></div>` : ""}
     <div class="campos">
-      <div><label for="campo-novo-${escapar(p.id)}">Novo preço permanente (R$)</label>
+      <div><label for="campo-novo-${escapar(p.id)}">Preço (R$)</label>
         <input id="campo-novo-${escapar(p.id)}" type="text" inputmode="decimal" autocomplete="off" class="campo-novo" placeholder="Ex.: 149,90" value="${formatarValorInput(aj.precoNovo)}"></div>
-      <div><label for="campo-promo-${escapar(p.id)}">Preço promocional (R$)</label>
+      <div><label for="campo-promo-${escapar(p.id)}">Promoção (R$)</label>
         <input id="campo-promo-${escapar(p.id)}" type="text" inputmode="decimal" autocomplete="off" class="campo-promo" placeholder="Ex.: 119,90" value="${formatarValorInput(aj.promoPreco)}">
         <div class="atalhos-editor">
           <button type="button" data-promo-pct="10">−10%</button>
           <button type="button" data-promo-pct="20">−20%</button>
           <button type="button" data-promo-pct="30">−30%</button>
         </div></div>
-      <div><label for="campo-fim-${escapar(p.id)}">Promoção até (data e hora)</label>
+      <div><label for="campo-fim-${escapar(p.id)}">Promoção até</label>
         <input id="campo-fim-${escapar(p.id)}" type="datetime-local" class="campo-fim" value="${aj.promoFim ? paraInputDataHora(aj.promoFim) : ""}">
         <div class="atalhos-editor">
           <button type="button" data-promo-dias="1">+24h</button>
           <button type="button" data-promo-dias="3">3 dias</button>
           <button type="button" data-promo-dias="7">7 dias</button>
         </div></div>
-      <div><label for="campo-estoque-${escapar(p.id)}">${icone("caixa")} Quantidade em estoque</label>
+      <div><label for="campo-estoque-${escapar(p.id)}">${icone("caixa")} Estoque</label>
         <input id="campo-estoque-${escapar(p.id)}" type="number" min="0" step="1" inputmode="numeric" class="campo-estoque" value="${estoqueDoProduto(p)}">
         <div class="estoque-rapido">
           <button type="button" data-estoque-delta="-1" aria-label="Diminuir estoque">−</button>
           <button type="button" data-estoque-delta="1" aria-label="Aumentar estoque">+</button>
           <button type="button" data-estoque-zero style="width:auto;border-radius:999px;padding:0 14px;font-size:13.5px">Esgotou</button>
-        </div>
-        <small>A cliente vê essa quantidade no card. 0 = esgotado.</small></div>
+        </div></div>
     </div>
     <div class="visibilidade-editor">
-      <strong>${p.oculto ? "Este material está oculto da loja" : "Visibilidade na loja"}</strong>
-      <p>${p.oculto ? "A cliente não vê este material no Início, nas marcas, na busca nem nas promoções. Ele continua aqui no administrador para você mostrar de novo quando voltar." : "Se o material acabou e você não quer que ele ocupe espaço na tela da cliente, oculte da loja. Ele continua aqui no administrador e pode voltar depois."}</p>
-      <button type="button" class="${p.oculto ? "btn-mostrar-loja" : "btn-ocultar-loja"} alternar-visibilidade">${p.oculto ? "Mostrar na loja" : "Ocultar da loja"}</button>
+      <button type="button" class="${p.oculto ? "btn-mostrar-loja" : "btn-ocultar-loja"} alternar-visibilidade">${p.oculto ? "Oculto — mostrar na loja" : "Ocultar da loja"}</button>
     </div>
     <div class="previa-editor" aria-live="polite"></div>
-    <small>Apagar um campo não remove o ajuste já salvo — use “Encerrar promoção” ou “Voltar ao preço do catálogo”.</small>
     <div class="botoes">
-      <button type="button" class="btn-salvar salvar-preco">Salvar preço e estoque</button>
-      ${aj.promoPreco ? `<button type="button" class="btn-claro encerrar-promo">Encerrar promoção</button>` : ""}
-      ${aj.precoNovo ? `<button type="button" class="btn-claro voltar-catalogo">Voltar ao preço do catálogo</button>` : ""}
-      <button type="button" class="btn-claro restaurar-preco">Restaurar tudo ao original</button>
+      <button type="button" class="btn-salvar salvar-preco">Salvar</button>
       <button type="button" class="btn-claro voltar-lista-preco">↩ Voltar à lista</button>
-    </div>`;
+    </div>
+    <details class="adm-mais">
+      <summary>Mais opções</summary>
+      <div class="botoes">
+        ${aj.promoPreco ? `<button type="button" class="btn-claro encerrar-promo">Encerrar promoção</button>` : ""}
+        ${aj.precoNovo ? `<button type="button" class="btn-claro voltar-catalogo">Voltar ao preço do catálogo</button>` : ""}
+        <button type="button" class="btn-claro restaurar-preco">Restaurar ao original</button>
+      </div>
+    </details>`;
   formatarCampoAoSair(linha.querySelector(".campo-novo"));
   formatarCampoAoSair(linha.querySelector(".campo-promo"));
   const campoNovoEl = linha.querySelector(".campo-novo");
@@ -2288,7 +2283,7 @@ function renderEditorPreco(p){
     const promo = valorInputPreco(campoPromoEl.value);
     const base = novo > 0 ? novo : p.precoBase;
     const baseFinal = p.desconto > 0 ? base*(1-p.desconto/100) : base;
-    let txt = `${icone("olho")} A cliente verá: <strong>${fmt(promo > 0 ? promo : baseFinal)}</strong>`;
+    let txt = `${icone("olho")} Cliente vê: <strong>${fmt(promo > 0 ? promo : baseFinal)}</strong>`;
     if(promo > 0 && promo < baseFinal) txt += ` (−${Math.round((1-promo/baseFinal)*100)}%, de ${fmt(baseFinal)})`;
     if(promo > 0 && campoFimEl.value) txt += ` até ${formatarDataHora(new Date(campoFimEl.value).toISOString())}`;
     txt += ` • estoque ${campoEstoqueEl.value || 0}`;
@@ -2444,7 +2439,7 @@ function renderPrecosAdmin(){
   });
   caixa.innerHTML = filtrados.length===0
     ? `<p class="sub">Nenhum item encontrado${precoMarcaSel!=="Todas" ? " em " + escapar(precoMarcaSel) : ""}${termo ? " para essa busca" : ""}.</p>`
-    : `<p class="sub" style="margin:4px 0 2px">${filtrados.length} item(ns) — toque num item para colocar o valor:</p>`;
+    : `<p class="sub" style="margin:4px 0 2px">${filtrados.length} item(ns):</p>`;
   filtrados.forEach(p=>{
     const promoSalva = promoErradaDe(p);
     const item = document.createElement("button");
@@ -2471,10 +2466,10 @@ function renderPrecosAdmin(){
 let _buscaAdmT; document.getElementById("preco-busca").addEventListener("input", ()=>{ clearTimeout(_buscaAdmT); _buscaAdmT = setTimeout(renderPrecosAdmin, 130); });
 
 
-// ===== Administrador escondido: 5 toques no logo + codigo de 6 digitos =====
+// ===== Administrador escondido: 5 toques no logo + codigo de 8 digitos =====
 // O codigo nao fica escrito na pagina, so um hash dele. Pagina estatica nao e
 // cofre: e uma trava contra curiosos, nao contra quem entende de codigo.
-const ADM_HASH = "06142e5ec3725e5a";
+const ADM_HASH = "1f171b11f900710a";
 function hashAdm(texto){
   let h1 = 0xdeadbeef ^ 7, h2 = 0x41c6ce57 ^ 7;
   for(let i=0;i<texto.length;i++){
@@ -2518,8 +2513,8 @@ function fecharCodigoAdmin(){
 }
 let errosCodigoAdm = 0, bloqueioCodigoAte = 0;
 document.getElementById("campo-codigo-adm").addEventListener("input", e=>{
-  e.target.value = e.target.value.replace(/\D/g,"").slice(0,6);
-  if(e.target.value.length === 6) document.getElementById("form-codigo-adm").requestSubmit();
+  e.target.value = e.target.value.replace(/\D/g,"").slice(0,8);
+  if(e.target.value.length === 8) document.getElementById("form-codigo-adm").requestSubmit();
 });
 document.getElementById("form-codigo-adm").addEventListener("submit", e=>{
   e.preventDefault();
@@ -2550,7 +2545,7 @@ document.getElementById("adm-codigo-fundo").addEventListener("click", e=>{
 document.addEventListener("keydown", e=>{
   if(e.key === "Escape") fecharCodigoAdmin();
 });
-["adm-voltar-loja","adm-voltar-loja-2"].forEach(id=>
+["adm-voltar-loja-2"].forEach(id=>
   document.getElementById(id).addEventListener("click", ()=>{
     trancarAdmin();
     abrirAba("inicio");
