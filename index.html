@@ -233,6 +233,14 @@
 
 
   .card .promo-ate{font-size:12px;font-weight:800;color:#c62828}
+  .card .estoque{font-size:13px;font-weight:800;color:#2e7d32}
+  .card .estoque.baixo{color:#c62828}
+  .card .estoque.esgotado{color:var(--texto-suave)}
+  .banner-promo-item .estoque{display:block;margin-top:6px;font-size:12.5px;font-weight:850;color:#2e7d32}
+  .banner-promo-item .estoque.baixo{color:#c62828}
+  .banner-promo-item .estoque.esgotado{color:var(--texto-suave)}
+  .preco-item .selo.estoque{background:#e8f5e9;color:#2e7d32}
+  .preco-item .selo.estoque-baixo{background:#ffe4e6;color:#c62828}
   .preco-linha{border:1px solid var(--borda);border-radius:16px;padding:14px;margin:12px 0;background:#fffdf8}
   .preco-linha .cab{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
   .preco-linha .atual{font-weight:850}
@@ -356,18 +364,13 @@
   </nav>
 </header>
 
-<div class="banner" id="banner">
+<div class="banner oculto" id="banner">
   <div class="banner-interno" id="banner-interno">
     <div class="banner-texto">
-      <div class="chapeu" id="banner-chapeu">Lótus Cosméticos</div>
-      <h2 id="banner-titulo">Beleza que chega até você</h2>
-      <p id="banner-descricao">Perfumes, cuidados com a pele e maquiagem das suas marcas favoritas — monte o pedido aqui e finalize pelo WhatsApp.</p>
+      <div class="chapeu" id="banner-chapeu">🔥 Promoções por tempo limitado</div>
+      <h2 id="banner-titulo">Ofertas especiais pra você</h2>
+      <p id="banner-descricao">Aproveite enquanto a promoção estiver ativa: toque no item em destaque para ver as ofertas e montar seu pedido pelo WhatsApp.</p>
       <span class="entrega">📍 Entregas apenas em Bezerros/PE</span>
-    </div>
-    <div class="banner-fotos" id="banner-fotos" aria-hidden="true">
-      <img class="menor" src="produtos/boticario-lily.svg" alt="">
-      <img src="produtos/natura-ilia-secreto.svg" alt="">
-      <img class="menor" src="produtos/avon-far-away.svg" alt="">
     </div>
     <div class="banner-promos oculto" id="banner-promos" aria-label="Produtos em promoção"></div>
   </div>
@@ -518,11 +521,11 @@
     </form>
 
 
-    <h3 style="margin-top:34px;font-size:20px">💲 Edição de preços e promoções</h3>
-    <p class="sub">Altere o preço de qualquer material ou coloque em <strong>promoção por tempo limitado</strong>. Ao salvar, a alteração <strong>reflete na loja imediatamente neste aparelho</strong> — promoção vencida volta sozinha ao preço normal.</p>
-    <p class="aviso-admin">📱 <strong>Importante:</strong> como o site ainda não tem banco de dados online, as alterações de preço aparecem na loja <strong>neste mesmo aparelho</strong>. Para <strong>todas as clientes</strong> receberem a alteração, toque em <strong>“Exportar produtos”</strong> (o arquivo já leva os preços junto) e envie para publicar no site.</p>
+    <h3 style="margin-top:34px;font-size:20px">💲 Edição de preços, promoções e estoque</h3>
+    <p class="sub">Altere o preço, a <strong>quantidade em estoque</strong> ou coloque qualquer material em <strong>promoção por tempo limitado</strong>. Cada material do catálogo começa com <strong>5 unidades em estoque</strong>, e a cliente vê essa quantidade no card. Ao salvar, a alteração <strong>reflete na loja imediatamente neste aparelho</strong> — promoção vencida volta sozinha ao preço normal.</p>
+    <p class="aviso-admin">📱 <strong>Importante:</strong> como o site ainda não tem banco de dados online, as alterações de preço e de estoque aparecem na loja <strong>neste mesmo aparelho</strong>. Para <strong>todas as clientes</strong> receberem a alteração, toque em <strong>“Exportar produtos”</strong> (o arquivo já leva os preços e o estoque junto) e envie para publicar no site.</p>
     <div id="resumo-promos-adm"></div>
-    <p class="preco-passos">1️⃣ Escolha a marca &nbsp;→&nbsp; 2️⃣ ache o item &nbsp;→&nbsp; 3️⃣ toque nele e coloque o valor</p>
+    <p class="preco-passos">1️⃣ Escolha a marca &nbsp;→&nbsp; 2️⃣ ache o item &nbsp;→&nbsp; 3️⃣ toque nele e coloque o valor e o estoque</p>
     <div class="preco-marcas" id="preco-marcas" role="group" aria-label="Escolher a marca"></div>
     <label for="preco-busca">🔎 Buscar o item pelo nome</label>
     <input id="preco-busca" type="text" placeholder="Ex.: Kaiak, Malbec, Renew...">
@@ -746,6 +749,33 @@ function salvarPrecos(){
   try{ localStorage.setItem(CHAVE_PRECOS, JSON.stringify(ajustesPrecos)); }
   catch(e){ alert("Não foi possível salvar os preços neste aparelho (memória cheia?)."); }
 }
+// ===== Estoque do catalogo (salvo neste aparelho) =====
+// Padrao: 5 unidades de cada material. O ADM altera item a item; a cliente
+// ve a quantidade no card. Produtos cadastrados usam o estoque do cadastro.
+const ESTOQUE_PADRAO = 5;
+const CHAVE_ESTOQUE = "lotus_estoque";
+let ajustesEstoque = {};
+try{ ajustesEstoque = JSON.parse(localStorage.getItem(CHAVE_ESTOQUE) || "{}"); }catch(e){ ajustesEstoque = {}; }
+if(!ajustesEstoque || typeof ajustesEstoque !== "object" || Array.isArray(ajustesEstoque)) ajustesEstoque = {};
+function salvarEstoque(){
+  try{ localStorage.setItem(CHAVE_ESTOQUE, JSON.stringify(ajustesEstoque)); }
+  catch(e){ alert("Não foi possível salvar o estoque neste aparelho (memória cheia?)."); }
+}
+function estoqueDoProduto(p){
+  if(p.id && p.id.startsWith("adm-")){
+    const q = parseInt(p.estoque,10);
+    return isNaN(q) ? ESTOQUE_PADRAO : Math.max(0,q);
+  }
+  const salvo = ajustesEstoque[p.id];
+  const q = parseInt(salvo,10);
+  return (salvo === undefined || isNaN(q)) ? ESTOQUE_PADRAO : Math.max(0,q);
+}
+function textoEstoque(p){
+  const q = estoqueDoProduto(p);
+  if(q <= 0) return {q, classe:"esgotado", texto:"❌ Esgotado"};
+  if(q <= 2) return {q, classe:"baixo", texto:`⚠️ Só restam ${q}!`};
+  return {q, classe:"", texto:`📦 ${q} em estoque`};
+}
 function formatarDataHora(iso){
   const d = new Date(iso);
   if(isNaN(d)) return "";
@@ -770,8 +800,8 @@ function aplicarAjustePreco(p){
 const precoFinal = p => (p.precoVigente !== undefined ? p.precoVigente : (p.desconto > 0 ? p.preco * (1 - p.desconto/100) : p.preco));
 function todosProdutos(){
   return [
-    ...PRODUTOS.map((p,i)=>aplicarAjustePreco({...p, id:"base-"+i, desconto:0, estoque:null})),
-    ...produtosAdmin.map(p=>aplicarAjustePreco({...p, id:"adm-"+p.id}))
+    ...PRODUTOS.map((p,i)=>{ const id="base-"+i; return aplicarAjustePreco({...p, id, desconto:0, estoque:estoqueDoProduto({id})}); }),
+    ...produtosAdmin.map(p=>aplicarAjustePreco({...p, id:"adm-"+p.id, estoque:estoqueDoProduto({...p, id:"adm-"+p.id})}))
   ];
 }
 function produtoPorId(id){ return todosProdutos().find(p=>p.id===id); }
@@ -779,7 +809,8 @@ function produtoPorId(id){ return todosProdutos().find(p=>p.id===id); }
 function construirCards(){
   grade.innerHTML = "";
   todosProdutos().forEach(p=>{
-    const esgotado = p.estoque !== null && p.estoque <= 0;
+    const est = textoEstoque(p);
+    const esgotado = est.q <= 0;
     const detalhes = [p.ml, p.peso].filter(Boolean).join(" • ");
     const card = document.createElement("article");
     card.className = "card";
@@ -797,10 +828,16 @@ function construirCards(){
       <div class="preco-antigo">${fmt(p.precoBase)}</div>` : "")}
       <div class="preco">${(p.id.startsWith("adm-") || p.precoAlterado || p.promoAtiva) ? "" : "≈ "}${fmt(precoFinal(p))}</div>
       ${p.promoAtiva ? `<div class="promo-ate">🔥 Promoção até ${formatarDataHora(p.promoFim)}</div>` : ""}
-      <div class="ref">${esgotado ? "esgotado no momento" : (p.promoAtiva ? "preço promocional por tempo limitado" : (p.precoAlterado ? "preço atualizado pela loja" : (p.id.startsWith("adm-") ? "em estoque na loja" : "preço de referência — confirme no pedido")))}</div>
+      <div class="estoque ${est.classe}">${est.texto}</div>
+      <div class="ref">${esgotado ? "esgotado no momento" : (p.promoAtiva ? "preço promocional por tempo limitado" : (p.precoAlterado ? "preço atualizado pela loja" : "preço de referência — confirme no pedido"))}</div>
       <button type="button" ${esgotado ? "disabled" : ""}>${esgotado ? "Esgotado" : "Adicionar"}</button>`;
     if(!esgotado) card.querySelector("button").addEventListener("click",()=>{
-      carrinho.set(p.id,(carrinho.get(p.id)||0)+1);
+      const atual = carrinho.get(p.id)||0;
+      if(atual >= est.q){
+        alert(`Você já colocou todas as ${est.q} unidade(s) de "${p.nome}" que temos em estoque. 🪷`);
+        return;
+      }
+      carrinho.set(p.id,atual+1);
       atualizar();
     });
     grade.appendChild(card);
@@ -812,12 +849,9 @@ function produtosEmPromocao(){
   return todosProdutos().filter(p=>p.promoAtiva || p.desconto > 0);
 }
 
-// ===== Banner principal: troca os destaques pelos itens promocionais =====
-const BANNER_ORIGINAL = {
-  chapeu: "Lótus Cosméticos",
-  titulo: "Beleza que chega até você",
-  descricao: "Perfumes, cuidados com a pele e maquiagem das suas marcas favoritas — monte o pedido aqui e finalize pelo WhatsApp."
-};
+// ===== Banner principal: SO aparece com item promocional =====
+// Sem promocao ativa, o banner some por completo e a pagina inicial comeca
+// direto nos Destaques, limpa (nada de material fixo ali).
 function percentualPromocao(p){
   if(p.promoAtiva) return p.descontoPct || 0;
   return Number(p.desconto) || 0;
@@ -847,21 +881,19 @@ function textoTempoRestante(fim, agora=Date.now()){
 }
 function atualizarBannerPromos(){
   const promos = promocoesDoBanner();
+  const banner = document.getElementById("banner");
   const interno = document.getElementById("banner-interno");
-  const fotos = document.getElementById("banner-fotos");
   const area = document.getElementById("banner-promos");
-  if(!interno || !fotos || !area) return;
+  if(!banner || !interno || !area) return;
 
   if(promos.length===0){
+    banner.classList.add("oculto");
     interno.classList.remove("com-promo");
-    document.getElementById("banner-chapeu").textContent = BANNER_ORIGINAL.chapeu;
-    document.getElementById("banner-titulo").textContent = BANNER_ORIGINAL.titulo;
-    document.getElementById("banner-descricao").textContent = BANNER_ORIGINAL.descricao;
-    fotos.classList.remove("oculto");
     area.classList.add("oculto");
     area.innerHTML = "";
     return;
   }
+  banner.classList.toggle("oculto", ["pedido","afiliados","admin"].includes(abaAtual));
 
   interno.classList.add("com-promo");
   document.getElementById("banner-chapeu").textContent = "🔥 Promoções por tempo limitado";
@@ -870,7 +902,6 @@ function atualizarBannerPromos(){
     : "Ofertas especiais pra você";
   document.getElementById("banner-descricao").textContent =
     "Aproveite enquanto a promoção estiver ativa: toque no item em destaque para ver as ofertas e montar seu pedido pelo WhatsApp.";
-  fotos.classList.add("oculto");
   area.classList.remove("oculto");
   area.classList.toggle("um-item", promos.length===1);
   area.innerHTML = promos.map(p=>{
@@ -888,6 +919,7 @@ function atualizarBannerPromos(){
       <span class="nome">${escapar(p.nome)}</span>
       <span class="preco-antigo">${fmt(precoAntesPromocao(p))}</span>
       <span class="preco-promo">${fmt(precoFinal(p))}</span>
+      <span class="estoque ${textoEstoque(p).classe}">${textoEstoque(p).texto}</span>
       ${timer}
     </button>`;
   }).join("");
@@ -959,7 +991,7 @@ function abrirAba(aba){
   document.getElementById("pedido").classList.toggle("oculto", !ehPedido);
   document.getElementById("afiliados").classList.toggle("oculto", !ehAfiliados);
   document.getElementById("admin").classList.toggle("oculto", !ehAdmin);
-  document.getElementById("banner").classList.toggle("oculto", ehPedido || ehAfiliados || ehAdmin);
+  atualizarBannerPromos();
   if(!ehPedido && !ehAfiliados && !ehAdmin){
     const [titulo,sub,logo] = TITULOS[aba];
     const tituloEl = document.getElementById("titulo-vitrine");
@@ -1012,6 +1044,14 @@ document.getElementById("busca").addEventListener("input",()=>{
 function taxaAtual(){ return TAXA_ENTREGA; }
 
 function atualizar(){
+  // Se o estoque diminuiu, o carrinho nao passa do disponivel.
+  [...carrinho.entries()].forEach(([id,qtd])=>{
+    const p = produtoPorId(id);
+    if(!p) return;
+    const disp = estoqueDoProduto(p);
+    if(disp <= 0) carrinho.delete(id);
+    else if(qtd > disp) carrinho.set(id, disp);
+  });
   const lista = document.getElementById("itens-carrinho");
   lista.innerHTML = "";
   let total = 0, qtdTotal = 0;
@@ -1033,7 +1073,14 @@ function atualizar(){
       q<=0 ? carrinho.delete(id) : carrinho.set(id,q);
       atualizar();
     });
-    mais.addEventListener("click",()=>{ carrinho.set(id,carrinho.get(id)+1); atualizar(); });
+    mais.addEventListener("click",()=>{
+      const disp = estoqueDoProduto(p);
+      if(carrinho.get(id) >= disp){
+        alert(`Você já colocou todas as ${disp} unidade(s) de "${p.nome}" que temos em estoque. 🪷`);
+        return;
+      }
+      carrinho.set(id,carrinho.get(id)+1); atualizar();
+    });
     lista.appendChild(li);
   });
   document.getElementById("carrinho-vazio").hidden = qtdTotal>0;
@@ -1130,9 +1177,9 @@ document.getElementById("pix-ja-paguei").addEventListener("click", enviarPedidoW
 
 // Promoção vencida volta sozinha ao preço normal; alterações do ADM em outra
 // aba deste mesmo aparelho aparecem aqui sem precisar recarregar.
-let assinaturaPromos = JSON.stringify(todosProdutos().map(p=>[p.id,p.promoAtiva,p.precoVigente,p.promoFim,p.desconto]));
+let assinaturaPromos = JSON.stringify(todosProdutos().map(p=>[p.id,p.promoAtiva,p.precoVigente,p.promoFim,p.desconto,p.estoque]));
 function revalidarPrecos(){
-  const nova = JSON.stringify(todosProdutos().map(p=>[p.id,p.promoAtiva,p.precoVigente,p.promoFim,p.desconto]));
+  const nova = JSON.stringify(todosProdutos().map(p=>[p.id,p.promoAtiva,p.precoVigente,p.promoFim,p.desconto,p.estoque]));
   if(nova !== assinaturaPromos){
     assinaturaPromos = nova;
     construirCards();
@@ -1144,6 +1191,10 @@ setInterval(revalidarPrecos, 30000);
 window.addEventListener("storage", e=>{
   if(e.key === CHAVE_PRECOS){
     try{ ajustesPrecos = JSON.parse(e.newValue || "{}"); }catch(err){ ajustesPrecos = {}; }
+    revalidarPrecos();
+  }
+  if(e.key === CHAVE_ESTOQUE){
+    try{ ajustesEstoque = JSON.parse(e.newValue || "{}"); }catch(err){ ajustesEstoque = {}; }
     revalidarPrecos();
   }
   if(e.key === CHAVE_ADMIN){
@@ -1258,8 +1309,8 @@ document.getElementById("form-admin").addEventListener("submit", e=>{
   alert("Produto salvo! Ele já aparece na vitrine neste aparelho. 🪷");
 });
 document.getElementById("adm-exportar").addEventListener("click",()=>{
-  if(produtosAdmin.length===0 && Object.keys(ajustesPrecos).length===0){ alert("Nenhum produto cadastrado nem alteração de preço para exportar ainda."); return; }
-  const blob = new Blob([JSON.stringify({loja:"Lótus Cosméticos", produtos:produtosAdmin, precos:ajustesPrecos}, null, 2)], {type:"application/json"});
+  if(produtosAdmin.length===0 && Object.keys(ajustesPrecos).length===0 && Object.keys(ajustesEstoque).length===0){ alert("Nenhum produto cadastrado, alteração de preço ou de estoque para exportar ainda."); return; }
+  const blob = new Blob([JSON.stringify({loja:"Lótus Cosméticos", produtos:produtosAdmin, precos:ajustesPrecos, estoques:ajustesEstoque}, null, 2)], {type:"application/json"});
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = "produtos-lotus.json";
@@ -1283,10 +1334,12 @@ document.getElementById("adm-importar-arquivo").addEventListener("change", e=>{
       icone:"🪷"
     }));
     const precosImportados = (dados && dados.precos && typeof dados.precos==="object" && !Array.isArray(dados.precos)) ? dados.precos : null;
-    if(validos.length===0 && !precosImportados) throw new Error("vazio");
-    if(!confirm(`Importar ${validos.length} produto(s)${precosImportados ? " e as alterações de preço" : ""}? Isso substitui os produtos cadastrados neste aparelho.`)) return;
+    const estoquesImportados = (dados && dados.estoques && typeof dados.estoques==="object" && !Array.isArray(dados.estoques)) ? dados.estoques : null;
+    if(validos.length===0 && !precosImportados && !estoquesImportados) throw new Error("vazio");
+    if(!confirm(`Importar ${validos.length} produto(s)${precosImportados ? ", as alterações de preço" : ""}${estoquesImportados ? " e o estoque" : ""}? Isso substitui os produtos cadastrados neste aparelho.`)) return;
     produtosAdmin = validos;
     if(precosImportados){ ajustesPrecos = precosImportados; salvarPrecos(); }
+    if(estoquesImportados){ ajustesEstoque = estoquesImportados; salvarEstoque(); }
     depoisDeMudarAdmin();
     alert("Produtos importados! 🪷");
   }).catch(()=>alert("Não consegui ler esse arquivo. Confira se é o arquivo exportado da Lótus (produtos-lotus.json)."));
@@ -1376,9 +1429,12 @@ function renderEditorPreco(p){
         <input type="text" inputmode="decimal" autocomplete="off" class="campo-promo" placeholder="Ex.: 119,90" value="${formatarValorInput(aj.promoPreco)}"></div>
       <div><label>Promoção até (data e hora)</label>
         <input type="datetime-local" class="campo-fim" value="${aj.promoFim ? paraInputDataHora(aj.promoFim) : ""}"></div>
+      <div><label>📦 Quantidade em estoque</label>
+        <input type="number" min="0" step="1" inputmode="numeric" class="campo-estoque" value="${estoqueDoProduto(p)}">
+        <small>A cliente vê essa quantidade no card. 0 = esgotado.</small></div>
     </div>
     <div class="botoes">
-      <button type="button" class="btn-salvar salvar-preco">Salvar preço</button>
+      <button type="button" class="btn-salvar salvar-preco">Salvar preço e estoque</button>
       <button type="button" class="btn-claro restaurar-preco">Restaurar preço original</button>
       <button type="button" class="btn-claro voltar-lista-preco">↩️ Voltar à lista</button>
     </div>`;
@@ -1395,7 +1451,11 @@ function renderEditorPreco(p){
     const fimTxt = linha.querySelector(".campo-fim").value;
     if(novo !== null && !(novo > 0)){ alert("O novo preço precisa ser um valor maior que zero. Use vírgula para os centavos, ex.: 150,90."); linha.querySelector(".campo-novo").focus(); return; }
     if(promo !== null && !(promo > 0)){ alert("O preço promocional precisa ser um valor maior que zero. Use vírgula para os centavos, ex.: 150,90."); linha.querySelector(".campo-promo").focus(); return; }
-    if(novo === null && promo === null){ alert("Preencha o novo preço ou o preço promocional para salvar."); return; }
+    const estoqueTxt = linha.querySelector(".campo-estoque").value.trim();
+    const estoqueNovo = estoqueTxt === "" ? null : parseInt(estoqueTxt,10);
+    if(estoqueNovo !== null && (isNaN(estoqueNovo) || estoqueNovo < 0)){ alert("A quantidade em estoque precisa ser um número inteiro, 0 ou mais."); linha.querySelector(".campo-estoque").focus(); return; }
+    const estoqueMudou = estoqueNovo !== null && estoqueNovo !== estoqueDoProduto(p);
+    if(novo === null && promo === null && !estoqueMudou){ alert("Preencha o novo preço, o preço promocional ou mude a quantidade em estoque para salvar."); return; }
     // Trava de sanidade: promocao nunca pode ser maior/igual ao preco atual.
     // Evita o erro classico da virgula (149,90 virar 14990).
     const basePromo = novo !== null ? novo : p.precoBase;
@@ -1413,16 +1473,30 @@ function renderEditorPreco(p){
       return;
     }
     if(promo !== null && !fimTxt){ alert("Informe até quando vai a promoção (data e hora)."); return; }
-    if(promo !== null && new Date(fimTxt).getTime() <= Date.now()){ alert("O fim da promoção precisa ser uma data/hora futura."); return; }
-    const registro = {};
-    if(novo !== null) registro.precoNovo = Math.round(novo*100)/100;
-    if(promo !== null){ registro.promoPreco = Math.round(promo*100)/100; registro.promoFim = new Date(fimTxt).toISOString(); }
-    ajustesPrecos[p.id] = registro;
-    salvarPrecos();
+    const promoVencidaIgual = promo !== null && fimTxt && new Date(fimTxt).getTime() <= Date.now()
+      && Math.round(promo*100)/100 === Number(aj.promoPreco);
+    if(promo !== null && fimTxt && new Date(fimTxt).getTime() <= Date.now() && !promoVencidaIgual){ alert("O fim da promoção precisa ser uma data/hora futura."); return; }
+    if(novo !== null || promo !== null){
+      const registro = {...(ajustesPrecos[p.id] || {})};
+      if(novo !== null) registro.precoNovo = Math.round(novo*100)/100;
+      if(promo !== null && !promoVencidaIgual){ registro.promoPreco = Math.round(promo*100)/100; registro.promoFim = new Date(fimTxt).toISOString(); }
+      if(promoVencidaIgual){ delete registro.promoPreco; delete registro.promoFim; }
+      ajustesPrecos[p.id] = registro;
+      salvarPrecos();
+    }
+    if(estoqueMudou){
+      if(p.id.startsWith("adm-")){
+        const cad = produtosAdmin.find(x=>"adm-"+x.id===p.id);
+        if(cad){ cad.estoque = estoqueNovo; salvarAdmin(); }
+      } else {
+        ajustesEstoque[p.id] = estoqueNovo;
+        salvarEstoque();
+      }
+    }
     construirCards(); aplicarFiltro(); atualizar();
     precoItemSel = null;
     renderPrecosAdmin();
-    alert(`Preço de "${p.nome}" salvo! Já aparece na loja, aqui mesmo neste aparelho. 🪷`);
+    alert(`"${p.nome}" salvo! Preço e estoque já aparecem na loja, aqui mesmo neste aparelho. 🪷`);
   });
   linha.querySelector(".restaurar-preco").addEventListener("click",()=>{
     if(!ajustesPrecos[p.id]){ alert("Este produto já está com o preço original."); return; }
@@ -1461,6 +1535,7 @@ function renderPrecosAdmin(){
       <span class="info">
         <span class="nome">${escapar(p.nome)}</span>
         <span class="detalhe" style="display:block">${escapar(p.marca)}${p.id.startsWith("adm-") ? " • cadastrado por você" : ""}</span>
+        <span class="selo ${estoqueDoProduto(p)<=2 ? "estoque-baixo" : "estoque"}">${textoEstoque(p).texto}</span>
         ${promoSalva ? `<span class="selo erro">⚠️ promoção errada: ${fmt(promoSalva)} — corrigir</span>` :
           p.promoAtiva ? `<span class="selo promo">🔥 -${p.descontoPct}% até ${formatarDataHora(p.promoFim)}</span>` :
           p.precoAlterado ? `<span class="selo alterado">preço alterado (catálogo ${fmt(p.precoCatalogo)})</span>` : ""}
