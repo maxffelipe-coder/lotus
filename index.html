@@ -327,17 +327,6 @@
     justify-content:center;padding:0 6px;margin-left:7px;vertical-align:2px}
 .categorias button.ativo .conta-promo{background:#fff;color:#a51f52}
 
-  /* ===== Afiliados (em breve) ===== */
-  section.afiliados{background:linear-gradient(160deg,#fbf7ff,#f1eafb);border:1px solid #e2d7f1;
-    border-radius:22px;padding:44px 28px;box-shadow:0 4px 16px rgba(118,82,173,.12);
-    max-width:680px;margin:0 auto;text-align:center}
-  section.afiliados .cadeado{font-size:56px;line-height:1;margin-bottom:14px}
-  section.afiliados .chapeu{font-size:12.5px;font-weight:800;letter-spacing:2.4px;
-    text-transform:uppercase;color:#7652ad;margin-bottom:8px}
-  section.afiliados h3{font-size:27px;font-weight:850;color:#4c356e;margin-bottom:12px}
-  section.afiliados p{color:#665b78;font-size:15.5px;line-height:1.65;max-width:480px;margin:0 auto 10px}
-  section.afiliados .flor{margin-top:18px}
-  section.afiliados .flor img{height:54px;width:auto;opacity:.85}
 
 
 .card .promo-ate{font-size:12px;font-weight:800;color:#a51f52}
@@ -447,7 +436,7 @@
   body.com-barra-pedido{padding-bottom:86px}
 .selo.pulsar{animation:pulsar.45s ease}
   @keyframes pulsar{40%{transform:scale(1.45)}}
-  #vitrine,#pedido,#admin,#afiliados{scroll-margin-top:190px}
+  #vitrine,#pedido,#admin{scroll-margin-top:190px}
 .categorias{mask-image:linear-gradient(90deg,#000 92%,transparent)}
   section.admin{background:#fff;border:1px solid var(--borda);border-radius:22px;padding:24px 20px;
     box-shadow:0 4px 16px rgba(93,64,140,.1);max-width:860px;margin:0 auto}
@@ -504,7 +493,7 @@
 .categorias{padding:8px 14px 10px}
 .categorias button{padding:9px 16px;min-height:44px}
 .acao-topo{padding:6px;min-height:44px;min-width:44px}
-    #vitrine,#pedido,#admin,#afiliados{scroll-margin-top:168px}
+    #vitrine,#pedido,#admin{scroll-margin-top:168px}
   }
 
   /* ===== Ícones minimalistas (SVG em linha) ===== */
@@ -521,8 +510,7 @@
 .pagamentos button .simbolo .ic{width:30px;height:30px}
 .pix-copiar,.pix-ja-paguei,.enviar,.barra-pedido{display:flex;align-items:center;justify-content:center;gap:9px}
 .pix-copiar .ic,.pix-ja-paguei .ic,.enviar .ic,.barra-pedido .ic{width:20px;height:20px}
-  section.afiliados .cadeado .ic{width:52px;height:52px;color:#7652ad}
-.adm-codigo-caixa .cadeado .ic{width:40px;height:40px;color:#7652ad}
+  .adm-codigo-caixa .cadeado .ic{width:40px;height:40px;color:#7652ad}
 .faixa-adm .ic{width:20px;height:20px}
 .adm-nav button,.acoes-adm-topo button,.botoes-admin button,.botoes-admin .botao{display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .card .estoque .ic,.banner-promo-item .estoque .ic,.card .promo-ate .ic{width:15px;height:15px;vertical-align:-.25em}
@@ -564,7 +552,6 @@
     <button type="button" data-aba="Avon" aria-pressed="false">Avon</button>
     <button type="button" data-aba="Eudora" aria-pressed="false">Eudora</button>
     <button type="button" data-aba="promocoes" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 12.5v-9h9L21 12l-8.5 8.5-9-8Z"/><circle cx="8" cy="8" r="1.6"/></svg>Promoções<span class="conta-promo" id="conta-promo" hidden>0</span></button>
-    <button type="button" data-aba="afiliados" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/><path d="M12 14.5v2"/></svg>Afiliados</button>
   </nav>
 </header>
 
@@ -727,14 +714,6 @@
     <button class="enviar" id="enviar" type="button" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/></svg>Enviar pedido pelo WhatsApp</button>
   </section>
 
-  <section class="afiliados oculto" id="afiliados">
-    <div class="cadeado" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/><path d="M12 14.5v2"/></svg></div>
-    <div class="chapeu">Programa de Afiliados</div>
-    <h3>Em breve</h3>
-    <p>Estamos preparando o programa de afiliados da <strong>Lótus Cosméticos</strong>: em uma futura atualização, você poderá revender os produtos da loja com um código próprio e ganhar comissão pelas suas indicações.</p>
-    <p>Por enquanto, essa área está fechada. Fique de olho — quando abrir, avisamos por aqui.</p>
-    <div class="flor"><img src="logo-lotus-horizontal-otimizada.svg" alt="Lótus Cosméticos" loading="lazy" decoding="async"></div>
-  </section>
   <section class="admin oculto" id="admin">
     <div class="faixa-adm"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/><path d="M12 14.5v2"/></svg>Modo administrador <span>área escondida da loja — a cliente não vê isto</span></div>
     <h3>Administrador da loja</h3>
@@ -1318,7 +1297,7 @@ function textoTempoRestante(fim, agora=Date.now()){
   return dias > 0 ? `Termina em ${dias}d ${relogio}` : `Termina em ${relogio}`;
 }
 // Parte promocional (banner + faixa): SO na aba Inicio, navegando sem busca.
-// Nas marcas, na busca, em Meu Pedido, Afiliados e ADM, nao aparece.
+// Nas marcas, na busca, em Meu Pedido e ADM, nao aparece.
 function partePromocionalVisivel(){
   const campoBusca = document.getElementById("busca");
   return abaAtual==="inicio" &&!(campoBusca && campoBusca.value.trim());
@@ -1451,20 +1430,18 @@ function abrirAba(aba){
     if(b.dataset.aba===aba) b.scrollIntoView({inline:"nearest", block:"nearest", behavior:"smooth"});
   });
   const ehPedido = aba==="pedido";
-  const ehAfiliados = aba==="afiliados";
   const ehAdmin = aba==="admin" && admLiberado();
   if(aba==="admin" &&!ehAdmin) return;
-  document.getElementById("vitrine").classList.toggle("oculto", ehPedido || ehAfiliados || ehAdmin);
+  document.getElementById("vitrine").classList.toggle("oculto", ehPedido || ehAdmin);
   const inicioExtraAba = document.getElementById("inicio-extra");
   if(inicioExtraAba) inicioExtraAba.classList.toggle("oculto", aba!== "inicio");
   document.getElementById("pedido").classList.toggle("oculto",!ehPedido);
   // No Meu Pedido as abas das marcas somem: a cliente fica so no pedido.
   // Elas voltam ao voltar para a loja (botao/logo) ou finalizar o pedido.
   document.querySelector(".categorias").classList.toggle("oculto", ehPedido);
-  document.getElementById("afiliados").classList.toggle("oculto",!ehAfiliados);
   document.getElementById("admin").classList.toggle("oculto",!ehAdmin);
   atualizarBannerPromos();
-  if(!ehPedido &&!ehAfiliados &&!ehAdmin){
+  if(!ehPedido &&!ehAdmin){
     const [titulo,sub,logo] = TITULOS[aba];
     const tituloEl = document.getElementById("titulo-vitrine");
     const subEl = document.getElementById("sub-vitrine");
@@ -1514,11 +1491,11 @@ document.getElementById("logo-inicio").addEventListener("click",e=>{
 });
 document.getElementById("form-busca").addEventListener("submit",e=>{
   e.preventDefault();
-  if(abaAtual==="pedido" || abaAtual==="afiliados" || abaAtual==="admin") abrirAba("inicio"); else aplicarFiltro();
+  if(abaAtual==="pedido" || abaAtual==="admin") abrirAba("inicio"); else aplicarFiltro();
   document.getElementById("vitrine").scrollIntoView({behavior:"smooth"});
 });
 document.getElementById("busca").addEventListener("input",()=>{
-  if(abaAtual==="pedido" || abaAtual==="afiliados" || abaAtual==="admin") abrirAba("inicio"); else aplicarFiltro();
+  if(abaAtual==="pedido" || abaAtual==="admin") abrirAba("inicio"); else aplicarFiltro();
 });
 
 // Taxa de entrega fixa para entregas em Bezerros/PE.
@@ -1581,7 +1558,7 @@ function atualizar(){
   selo.textContent = qtdTotal;
   totalPedidoAtual = qtdTotal>0 ? total + taxa : 0;
   const barra = document.getElementById("barra-pedido");
-  const mostrarBarra = qtdTotal>0 &&!["pedido","admin","afiliados"].includes(abaAtual);
+  const mostrarBarra = qtdTotal>0 &&!["pedido","admin"].includes(abaAtual);
   barra.classList.toggle("oculto",!mostrarBarra);
   document.body.classList.toggle("com-barra-pedido", mostrarBarra);
   if(mostrarBarra) barra.innerHTML = `${icone("sacola")} Ver meu pedido • ${qtdTotal} ${qtdTotal===1 ? "item" : "itens"} • ${fmt(totalPedidoAtual)}`;
