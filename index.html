@@ -196,6 +196,45 @@
     border:1px solid #d9c8f5;color:#563d80;border-radius:14px;padding:12px 14px;font-size:15px;font-weight:700;line-height:1.45}
 .campos-endereco{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
   @media(max-width:560px){.campos-endereco{grid-template-columns:1fr}}
+.localizacao-box{margin-top:18px;border:1.5px solid #d9c8f5;background:#f8f3fe;border-radius:16px;
+    padding:16px;color:#4c356e;line-height:1.5}
+.localizacao-cabecalho{display:flex;gap:10px;align-items:flex-start}
+.localizacao-cabecalho .ic{width:24px;height:24px;flex-shrink:0;color:var(--roxo);margin-top:1px}
+.localizacao-cabecalho strong{display:block;font-size:16px;font-weight:850}
+.localizacao-cabecalho p{font-size:14px;color:var(--texto-suave);margin-top:2px}
+.btn-localizacao{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;
+    margin-top:14px;border:1.5px solid var(--roxo);background:#fff;color:var(--roxo);
+    border-radius:999px;padding:14px 18px;font-size:16px;font-weight:850;cursor:pointer;min-height:52px}
+.btn-localizacao .ic{width:20px;height:20px;flex-shrink:0}
+.btn-localizacao:hover{background:#f4effb}
+.btn-localizacao:disabled{opacity:.65;cursor:wait}
+.localizacao-status{margin-top:12px;font-size:14.5px;font-weight:750;color:var(--texto-suave)}
+.localizacao-status.ok{color:#17663a}
+.localizacao-status.fora{color:#b42318}
+.localizacao-status.negado{color:#8a5a00}
+.faixa-localizacao{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;
+    background:#f3edfb;border-bottom:1.5px solid #d9c8f5;color:#4c356e;
+    padding:11px 16px;font-size:14.5px;font-weight:750;text-align:center;line-height:1.45}
+.faixa-localizacao .ic{width:19px;height:19px;flex-shrink:0;color:var(--roxo)}
+.faixa-localizacao button{border:1.5px solid var(--roxo);background:#fff;color:var(--roxo);
+    border-radius:999px;padding:9px 16px;font-size:14px;font-weight:850;cursor:pointer;min-height:42px}
+.portao-localizacao{position:fixed;inset:0;z-index:90;background:rgba(46,26,79,.55);
+    display:flex;align-items:center;justify-content:center;padding:18px}
+.portao-localizacao[hidden]{display:none}
+.portao-cartao{background:#fff;border-radius:24px;max-width:430px;width:100%;padding:30px 26px;
+    text-align:center;box-shadow:0 24px 60px rgba(46,26,79,.35);line-height:1.55}
+.portao-cartao .portao-icone{display:flex;justify-content:center;margin-bottom:12px}
+.portao-cartao .portao-icone .ic{width:46px;height:46px;color:var(--roxo)}
+.portao-cartao h2{font-size:23px;font-weight:850;color:var(--texto);margin-bottom:8px}
+.portao-cartao p{font-size:15px;color:var(--texto-suave)}
+.portao-cartao .btn-localizacao{margin-top:20px;background:var(--roxo);color:#fff}
+.portao-cartao .btn-localizacao:hover{filter:brightness(1.08);background:var(--roxo)}
+.btn-portao-vitrine{margin-top:12px;border:0;background:none;color:var(--roxo);
+    font-size:15px;font-weight:800;cursor:pointer;padding:10px 14px;min-height:44px}
+.portao-status{margin-top:14px;font-size:14.5px;font-weight:750;color:var(--texto-suave)}
+.portao-status.ok{color:#17663a}
+.portao-status.fora{color:#b42318}
+.portao-status.negado{color:#8a5a00}
 .pagamentos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
 .pagamentos button{display:flex;flex-direction:column;align-items:center;gap:7px;background:#fff;
     border:1.5px solid var(--borda);border-radius:16px;color:var(--texto-suave);
@@ -529,6 +568,8 @@
   </nav>
 </header>
 
+<div class="faixa-localizacao" id="faixa-localizacao" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg><span id="faixa-localizacao-texto">Entregamos somente em Bezerros/PE. Confirme sua localização para fazer pedido.</span><button type="button" id="faixa-localizacao-botao">Confirmar localização</button></div>
+
 <div class="banner oculto" id="banner">
   <div class="banner-interno" id="banner-interno">
     <div class="banner-texto">
@@ -615,6 +656,15 @@
         <label for="referencia">Ponto de referência (opcional)</label>
         <input id="referencia" type="text" placeholder="Ex.: perto da praça">
       </div>
+    </div>
+
+    <div class="localizacao-box" id="localizacao-box">
+      <div class="localizacao-cabecalho"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg><div>
+        <strong>Área de entrega: Bezerros/PE</strong>
+        <p>Para fazer pedido, sua localização precisa estar confirmada na área de entrega. Ela ajuda na conferência, mas o endereço continua sendo confirmado pela loja no WhatsApp.</p>
+      </div></div>
+      <button type="button" class="btn-localizacao" id="btn-localizacao"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>Usar minha localização</button>
+      <p class="localizacao-status" id="localizacao-status" role="status" aria-live="polite">Confirme sua localização para liberar o envio do pedido.</p>
     </div>
 
     <label id="rotulo-pagamento">Forma de pagamento</label>
@@ -794,6 +844,16 @@
   </div>
 </div>
 
+<div class="portao-localizacao" id="portao-localizacao" role="dialog" aria-modal="true" aria-labelledby="portao-titulo" hidden>
+  <div class="portao-cartao">
+    <div class="portao-icone"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
+    <h2 id="portao-titulo">Entregamos somente em Bezerros/PE</h2>
+    <p id="portao-texto">Para fazer pedido, confirme sua localização. Você pode ver a vitrine, mas só consegue pedir estando na área de entrega.</p>
+    <button type="button" class="btn-localizacao" id="btn-portao-localizacao"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>Usar minha localização</button>
+    <p class="portao-status" id="portao-status" role="status" aria-live="polite"></p>
+    <button type="button" class="btn-portao-vitrine" id="btn-portao-vitrine">Ver a vitrine sem pedir</button>
+  </div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="so-leitor" id="anuncio" aria-live="polite"></div>
 <button type="button" class="barra-pedido oculto" id="barra-pedido"></button>
@@ -1153,6 +1213,7 @@ function criarCardProduto(p, indice){
       <div class="ref">${esgotado ? "esgotado no momento" : (p.promoAtiva ? "pre\u00e7o promocional por tempo limitado" : (p.precoAlterado ? "pre\u00e7o atualizado pela loja" : "pre\u00e7o de refer\u00eancia \u2014 confirme no pedido"))}</div>
       <button type="button" aria-label="Adicionar ${escapar(p.nome)} ao pedido" ${esgotado ? "disabled" : ""}>${esgotado ? "Esgotado" : "Adicionar"}</button>`;
     if(!esgotado) card.querySelector("button").addEventListener("click",()=>{
+      if(!exigirLocalizacao()) return;
       const atual = carrinho.get(p.id)||0;
       if(atual >= est.q){
         alert(`Voc\u00ea j\u00e1 colocou todas as ${est.q} unidade(s) de "${p.nome}" que temos em estoque.`);
@@ -1440,7 +1501,7 @@ document.getElementById("hero-ver-produtos").addEventListener("click",()=>{
   if(alvo) alvo.scrollIntoView({behavior:"smooth"});
 });
 aplicarFiltro();
-document.getElementById("topo-pedido").addEventListener("click",()=>abrirAba("pedido"));
+document.getElementById("topo-pedido").addEventListener("click",()=>{ if(exigirLocalizacao()) abrirAba("pedido"); });
 document.getElementById("voltar-inicio-pedido").addEventListener("click",()=>abrirAba("inicio"));
 let toquesLogo = 0, ultimoToqueLogo = 0;
 document.getElementById("logo-inicio").addEventListener("click",e=>{
@@ -1547,7 +1608,7 @@ function atualizarPendenciasPix(){
 }
 ["nome","bairro","rua","numero"].forEach(id=>
   document.getElementById(id).addEventListener("input", atualizarPendenciasPix));
-document.getElementById("barra-pedido").addEventListener("click", ()=>abrirAba("pedido"));
+document.getElementById("barra-pedido").addEventListener("click", ()=>{ if(exigirLocalizacao()) abrirAba("pedido"); });
 document.getElementById("ver-produtos-vazio").addEventListener("click", ()=>abrirAba("inicio"));
 let pagamentoSelecionado = "Pix";
 let trocoSelecionado = 0; // 0 = nao precisa; numero = troco para; "outro" = campo livre
@@ -1612,6 +1673,141 @@ document.querySelectorAll("#opcoes-troco button").forEach(btn=>{
 document.getElementById("troco-valor").addEventListener("input", atualizarAvisosPagamento);
 formatarCampoAoSair(document.getElementById("troco-valor"));
 
+// ===== Verificação de área de entrega por localização =====
+// Centro de Bezerros/PE e raio que cobre a área urbana e os distritos do
+// município. Sem localização confirmada dentro da área, não faz pedido:
+// Adicionar, Meu Pedido e o envio ficam bloqueados. A vitrine pode ser vista.
+// O resultado fica guardado na sessão para não pedir permissão a cada clique.
+const CENTRO_BEZERROS = {lat:-8.233, lng:-35.746};
+const RAIO_ENTREGA_KM = 15;
+const CHAVE_LOCALIZACAO_SESSAO = "lotus-localizacao-entrega";
+let localizacaoEntrega = {estado:"nao-compartilhada", lat:null, lng:null, distanciaKm:null};
+function distanciaKm(lat1,lng1,lat2,lng2){
+  const rad = g => g*Math.PI/180;
+  const dLat = rad(lat2-lat1), dLng = rad(lng2-lng1);
+  const a = Math.sin(dLat/2)**2 + Math.cos(rad(lat1))*Math.cos(rad(lat2))*Math.sin(dLng/2)**2;
+  return 6371*2*Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+}
+function localizacaoLiberada(){ return localizacaoEntrega.estado === "dentro"; }
+function exigirLocalizacao(){
+  if(localizacaoLiberada()) return true;
+  abrirPortaoLocalizacao();
+  return false;
+}
+function salvarLocalizacaoSessao(){
+  try{ sessionStorage.setItem(CHAVE_LOCALIZACAO_SESSAO, JSON.stringify(localizacaoEntrega)); }catch(e){}
+}
+function textosLocalizacao(){
+  if(localizacaoEntrega.estado === "dentro") return {
+    classe:"ok",
+    status:"Localização confirmada: você está na área de entrega em Bezerros/PE. O endereço acima continua sendo conferido pela loja.",
+    botao:"Localização confirmada — atualizar",
+    faixa:null
+  };
+  if(localizacaoEntrega.estado === "fora") return {
+    classe:"fora",
+    status:"Parece que você está fora de Bezerros/PE. Entregamos somente em Bezerros/PE, então não é possível fazer pedido desta localização. Se você está na cidade, toque em tentar de novo.",
+    botao:"Tentar novamente",
+    faixa:"Parece que você está fora de Bezerros/PE. Entregamos somente em Bezerros/PE — pedidos bloqueados nesta localização."
+  };
+  if(localizacaoEntrega.estado === "negada") return {
+    classe:"negado",
+    status:"Localização não compartilhada. Para fazer pedido, ative a localização do aparelho e toque em tentar de novo — sem ela não conseguimos confirmar que você está em Bezerros/PE.",
+    botao:"Tentar usar minha localização",
+    faixa:"Entregamos somente em Bezerros/PE. Ative sua localização para fazer pedido."
+  };
+  return {
+    classe:"",
+    status:"Confirme sua localização para liberar o envio do pedido.",
+    botao:"Usar minha localização",
+    faixa:"Entregamos somente em Bezerros/PE. Confirme sua localização para fazer pedido."
+  };
+}
+function aplicarEstadoLocalizacao(){
+  const t = textosLocalizacao();
+  const status = document.getElementById("localizacao-status");
+  status.className = "localizacao-status" + (t.classe ? " "+t.classe : "");
+  status.textContent = t.status;
+  document.getElementById("btn-localizacao").innerHTML = icone("pin") + t.botao;
+  const portaoStatus = document.getElementById("portao-status");
+  portaoStatus.className = "portao-status" + (t.classe ? " "+t.classe : "");
+  portaoStatus.textContent = localizacaoEntrega.estado === "nao-compartilhada" ? "" : t.status;
+  document.getElementById("btn-portao-localizacao").innerHTML = icone("pin") + t.botao;
+  const faixa = document.getElementById("faixa-localizacao");
+  faixa.hidden = !t.faixa;
+  if(t.faixa) document.getElementById("faixa-localizacao-texto").textContent = t.faixa;
+  if(localizacaoLiberada()) fecharPortaoLocalizacao();
+}
+function abrirPortaoLocalizacao(){
+  const titulo = document.getElementById("portao-titulo");
+  const texto = document.getElementById("portao-texto");
+  if(localizacaoEntrega.estado === "fora"){
+    titulo.textContent = "Entregamos somente em Bezerros/PE";
+    texto.textContent = "Parece que você está fora da nossa área de entrega, então não é possível fazer pedido desta localização. Você pode ver a vitrine — e, se estiver na cidade, tentar de novo.";
+  } else if(localizacaoEntrega.estado === "negada"){
+    titulo.textContent = "Ative a localização para pedir";
+    texto.textContent = "Sem sua localização não conseguimos confirmar que você está em Bezerros/PE, e entregamos somente na cidade. Ative a localização do aparelho e tente de novo para liberar o pedido.";
+  } else {
+    titulo.textContent = "Entregamos somente em Bezerros/PE";
+    texto.textContent = "Para fazer pedido, confirme sua localização. Você pode ver a vitrine, mas só consegue pedir estando na área de entrega.";
+  }
+  aplicarEstadoLocalizacao();
+  document.getElementById("portao-localizacao").hidden = false;
+}
+function fecharPortaoLocalizacao(){
+  document.getElementById("portao-localizacao").hidden = true;
+}
+function pedirLocalizacao(){
+  const botoes = [document.getElementById("btn-localizacao"), document.getElementById("btn-portao-localizacao")];
+  if(!("geolocation" in navigator)){
+    localizacaoEntrega = {estado:"negada", lat:null, lng:null, distanciaKm:null};
+    salvarLocalizacaoSessao();
+    aplicarEstadoLocalizacao();
+    return;
+  }
+  botoes.forEach(b=>{ b.disabled = true; b.innerHTML = icone("pin") + "Localizando..."; });
+  navigator.geolocation.getCurrentPosition(
+    posicao => {
+      botoes.forEach(b=>{ b.disabled = false; });
+      const lat = posicao.coords.latitude, lng = posicao.coords.longitude;
+      const dist = distanciaKm(lat, lng, CENTRO_BEZERROS.lat, CENTRO_BEZERROS.lng);
+      localizacaoEntrega = {estado: dist <= RAIO_ENTREGA_KM ? "dentro" : "fora", lat, lng, distanciaKm:dist};
+      salvarLocalizacaoSessao();
+      aplicarEstadoLocalizacao();
+      if(localizacaoLiberada()) mostrarToast("Localização confirmada: você está na área de entrega em Bezerros/PE.");
+    },
+    () => {
+      botoes.forEach(b=>{ b.disabled = false; });
+      localizacaoEntrega = {estado:"negada", lat:null, lng:null, distanciaKm:null};
+      salvarLocalizacaoSessao();
+      aplicarEstadoLocalizacao();
+    },
+    {enableHighAccuracy:true, timeout:15000, maximumAge:60000}
+  );
+}
+document.getElementById("btn-localizacao").addEventListener("click", pedirLocalizacao);
+document.getElementById("btn-portao-localizacao").addEventListener("click", pedirLocalizacao);
+document.getElementById("btn-portao-vitrine").addEventListener("click", ()=>{
+  fecharPortaoLocalizacao();
+  if(localizacaoEntrega.estado === "nao-compartilhada"){
+    localizacaoEntrega = {estado:"vitrine", lat:null, lng:null, distanciaKm:null};
+    salvarLocalizacaoSessao();
+  }
+  aplicarEstadoLocalizacao();
+});
+document.getElementById("faixa-localizacao-botao").addEventListener("click", abrirPortaoLocalizacao);
+// Entrada no site: restaura o resultado da sessão; sem resultado, abre o aviso.
+(function iniciarLocalizacao(){
+  let salvo = null;
+  try{ salvo = JSON.parse(sessionStorage.getItem(CHAVE_LOCALIZACAO_SESSAO) || "null"); }catch(e){}
+  if(salvo && ["dentro","fora","negada","vitrine"].includes(salvo.estado)){
+    localizacaoEntrega = salvo;
+    aplicarEstadoLocalizacao();
+  } else {
+    abrirPortaoLocalizacao();
+  }
+})();
+
 function zerarCarrinhoAposEnvio(foiPix){
   // A mensagem já foi montada e o WhatsApp já foi aberto antes desta limpeza.
   // Mantemos nome/endereço preenchidos para facilitar uma próxima compra.
@@ -1645,6 +1841,14 @@ function enviarPedidoWhatsApp(){
     const campo = document.getElementById(faltando[0]);
     campo.scrollIntoView({behavior:"smooth", block:"center"});
     setTimeout(()=>campo.focus(), 350);
+    return;
+  }
+
+  if(localizacaoEntrega.estado !== "dentro"){
+    alert(localizacaoEntrega.estado === "fora"
+      ? "Parece que você está fora de Bezerros/PE. Entregamos somente em Bezerros/PE. Se você está na cidade, toque em \u201cTentar novamente\u201d na área de localização."
+      : "Para enviar o pedido, confirme sua localização na área de entrega em Bezerros/PE.");
+    document.getElementById("localizacao-box").scrollIntoView({behavior:"smooth", block:"center"});
     return;
   }
 
@@ -1682,6 +1886,12 @@ function enviarPedidoWhatsApp(){
   linhas.push(`Rua: ${rua}`);
   linhas.push(`Nº da casa: ${numero}`);
   if(referencia) linhas.push(`Ponto de referência: ${referencia}`);
+  if(localizacaoEntrega.estado === "dentro"){
+    linhas.push(`Localização: confirmada em Bezerros/PE (a cerca de ${localizacaoEntrega.distanciaKm.toFixed(1).replace(".",",")} km do centro).`);
+    linhas.push(`Mapa: https://www.google.com/maps?q=${localizacaoEntrega.lat.toFixed(6)},${localizacaoEntrega.lng.toFixed(6)}`);
+  } else {
+    linhas.push("Localização: não compartilhada — confirmar endereço.");
+  }
   if(pagamentoSelecionado === "Pix"){
     linhas.push("Pagamento: Pix — já paguei pelo código gerado no site.");
     linhas.push("Vou anexar o comprovante aqui na conversa.");
