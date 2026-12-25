@@ -259,6 +259,29 @@
     section.pedido{padding:22px 18px}
   }
   @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none !important}}
+
+  /* ===== Administrador escondido (acesso por codigo) ===== */
+  .faixa-adm{background:#2e1065;color:#fff;border-radius:14px;padding:13px 16px;font-weight:850;
+    font-size:16px;margin-bottom:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .faixa-adm span{font-weight:600;font-size:13.5px;opacity:.85}
+  .acoes-adm-topo{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+  .acoes-adm-topo button{border:0;border-radius:999px;padding:12px 20px;font-size:14.5px;font-weight:800;cursor:pointer}
+  .btn-voltar-loja{background:var(--laranja);color:#fff}
+  .btn-sair-adm{background:#fff;color:#c62828;border:1.5px solid #efb3b3 !important}
+  .adm-codigo-fundo{position:fixed;inset:0;background:rgba(46,16,101,.55);z-index:60;
+    display:flex;align-items:center;justify-content:center;padding:18px}
+  .adm-codigo-caixa{background:#fff;border-radius:22px;padding:28px 24px;max-width:360px;width:100%;
+    text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.3)}
+  .adm-codigo-caixa .cadeado{font-size:40px}
+  .adm-codigo-caixa h3{font-size:21px;font-weight:850;margin:6px 0 4px}
+  .adm-codigo-caixa p{color:var(--texto-suave);font-size:14.5px;line-height:1.5;margin-bottom:14px}
+  .adm-codigo-caixa input{width:100%;padding:14px;border:1.5px solid var(--borda);border-radius:14px;
+    font-size:24px;letter-spacing:8px;text-align:center;font-family:inherit}
+  .adm-codigo-erro{color:#c62828;font-weight:800;font-size:14px;margin-top:10px}
+  .adm-codigo-botoes{display:flex;gap:10px;margin-top:18px}
+  .adm-codigo-botoes button{flex:1;border:0;border-radius:999px;padding:13px;font-size:15px;font-weight:800;cursor:pointer}
+  .adm-codigo-botoes .entrar{background:var(--laranja);color:#fff}
+  .adm-codigo-botoes .cancelar{background:var(--creme);color:var(--dourado-escuro);border:1px solid var(--borda)}
 </style>
 </head>
 <body>
@@ -403,7 +426,101 @@
     <p>Por enquanto, essa área está fechada. Fique de olho — quando abrir, avisamos por aqui! 🪷</p>
     <div class="flor"><img src="logo-lotus-horizontal.svg" alt="Lótus Cosméticos"></div>
   </section>
+  <section class="admin oculto" id="admin">
+    <div class="faixa-adm">🔐 Modo administrador <span>área escondida da loja — a cliente não vê isto</span></div>
+    <h3>Administrador da loja</h3>
+    <p class="sub">Cadastre aqui o material que você tem em estoque. Ele entra na vitrine da página, na marca correspondente, com preço, desconto e quantidade.</p>
+    <p class="aviso-admin">🔐 <strong>Esta área é escondida e protegida por código.</strong> Não compartilhe o código nem o jeito de abrir com as clientes — para elas, existe só a loja.</p>
+    <div class="acoes-adm-topo">
+      <button type="button" class="btn-voltar-loja" id="adm-voltar-loja">🛍️ Voltar para a loja</button>
+      <button type="button" class="btn-sair-adm" id="adm-sair">🔒 Sair do administrador (trancar)</button>
+    </div>
+    <p class="aviso-admin">📱 <strong>Importante:</strong> os produtos cadastrados ficam salvos <strong>neste aparelho</strong> e aparecem na loja aqui mesmo. Para aparecerem para <strong>todas as clientes</strong>, toque em <strong>“Exportar produtos”</strong> e envie o arquivo baixado para publicar no site.</p>
+
+    <form id="form-admin">
+      <label for="adm-nome">Nome do material *</label>
+      <input id="adm-nome" type="text" placeholder="Ex.: Kaiak Aventura Feminino" required>
+      <div class="grade-campos">
+        <div>
+          <label for="adm-marca">Marca *</label>
+          <select id="adm-marca">
+            <option>Natura</option>
+            <option>O Boticário</option>
+            <option>Avon</option>
+            <option>Outra</option>
+          </select>
+        </div>
+        <div>
+          <label for="adm-valor">Valor (R$) *</label>
+          <input id="adm-valor" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Ex.: 149,90" required>
+        </div>
+        <div>
+          <label for="adm-ml">ML (tamanho)</label>
+          <input id="adm-ml" type="text" inputmode="decimal" placeholder="Ex.: 100ml">
+        </div>
+        <div>
+          <label for="adm-peso">Peso</label>
+          <input id="adm-peso" type="text" placeholder="Ex.: 400g">
+        </div>
+        <div>
+          <label for="adm-estoque">Quantidade em estoque *</label>
+          <input id="adm-estoque" type="number" min="0" step="1" inputmode="numeric" value="1" required>
+        </div>
+        <div>
+          <label for="adm-desconto">Desconto (%)</label>
+          <input id="adm-desconto" type="number" min="0" max="100" step="1" inputmode="numeric" value="0" placeholder="0 = sem desconto">
+        </div>
+      </div>
+      <label for="adm-foto">Foto do produto (opcional)</label>
+      <input id="adm-foto" type="file" accept="image/*">
+      <div class="botoes-admin">
+        <button type="submit" class="btn-salvar" id="adm-salvar">Adicionar produto à página</button>
+        <button type="button" class="btn-claro oculto" id="adm-cancelar">Cancelar edição</button>
+      </div>
+    </form>
+
+
+    <h3 style="margin-top:34px;font-size:20px">💲 Edição de preços e promoções</h3>
+    <p class="sub">Altere o preço de qualquer material ou coloque em <strong>promoção por tempo limitado</strong>. Ao salvar, a alteração <strong>reflete na loja imediatamente neste aparelho</strong> — promoção vencida volta sozinha ao preço normal.</p>
+    <p class="aviso-admin">📱 <strong>Importante:</strong> como o site ainda não tem banco de dados online, as alterações de preço aparecem na loja <strong>neste mesmo aparelho</strong>. Para <strong>todas as clientes</strong> receberem a alteração, toque em <strong>“Exportar produtos”</strong> (o arquivo já leva os preços junto) e envie para publicar no site.</p>
+    <label for="preco-busca">Buscar material para editar o preço</label>
+    <input id="preco-busca" type="text" placeholder="Ex.: Kaiak, Malbec, Renew...">
+    <div id="lista-precos"></div>
+
+    <h3 style="margin-top:30px;font-size:20px">Produtos cadastrados por você</h3>
+    <p class="sub" id="adm-vazio">Nenhum produto cadastrado ainda neste aparelho.</p>
+    <ul class="lista-admin" id="lista-admin"></ul>
+
+    <div class="botoes-admin">
+      <button type="button" class="btn-claro" id="adm-exportar">⬇️ Exportar produtos</button>
+      <label class="botao btn-claro" for="adm-importar-arquivo">⬆️ Importar produtos</label>
+      <input id="adm-importar-arquivo" type="file" accept="application/json,.json" class="oculto">
+    </div>
+    <p class="sub" style="margin-top:12px">Exportar baixa um arquivo com seus produtos (serve de cópia de segurança e para publicar no site). Importar carrega esse arquivo em outro aparelho.</p>
+    <div class="acoes-adm-topo">
+      <button type="button" class="btn-voltar-loja" id="adm-voltar-loja-2">🛍️ Voltar para a loja</button>
+      <button type="button" class="btn-sair-adm" id="adm-sair-2">🔒 Sair do administrador (trancar)</button>
+    </div>
+  </section>
 </main>
+
+
+<div class="adm-codigo-fundo oculto" id="adm-codigo-fundo" role="dialog" aria-modal="true" aria-labelledby="adm-codigo-titulo">
+  <div class="adm-codigo-caixa">
+    <div class="cadeado" aria-hidden="true">🔐</div>
+    <h3 id="adm-codigo-titulo">Área restrita</h3>
+    <p>Digite o código de acesso de 6 dígitos para abrir o administrador.</p>
+    <form id="form-codigo-adm">
+      <input id="campo-codigo-adm" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6"
+             autocomplete="off" placeholder="••••••" aria-label="Código de acesso">
+      <p class="adm-codigo-erro" id="erro-codigo-adm" hidden>Código incorreto. Tente de novo.</p>
+      <div class="adm-codigo-botoes">
+        <button type="button" class="cancelar" id="adm-codigo-cancelar">Cancelar</button>
+        <button type="submit" class="entrar">Entrar</button>
+      </div>
+    </form>
+  </div>
+</div>
 
 <footer>
   Lótus Cosméticos — Bezerros/PE<br>
@@ -699,11 +816,14 @@ function abrirAba(aba){
     b.classList.toggle("ativo", b.dataset.aba===aba));
   const ehPedido = aba==="pedido";
   const ehAfiliados = aba==="afiliados";
-  document.getElementById("vitrine").classList.toggle("oculto", ehPedido || ehAfiliados);
+  const ehAdmin = aba==="admin" && admLiberado();
+  if(aba==="admin" && !ehAdmin) return;
+  document.getElementById("vitrine").classList.toggle("oculto", ehPedido || ehAfiliados || ehAdmin);
   document.getElementById("pedido").classList.toggle("oculto", !ehPedido);
   document.getElementById("afiliados").classList.toggle("oculto", !ehAfiliados);
-  document.getElementById("banner").classList.toggle("oculto", ehPedido || ehAfiliados);
-  if(!ehPedido && !ehAfiliados){
+  document.getElementById("admin").classList.toggle("oculto", !ehAdmin);
+  document.getElementById("banner").classList.toggle("oculto", ehPedido || ehAfiliados || ehAdmin);
+  if(!ehPedido && !ehAfiliados && !ehAdmin){
     const [titulo,sub,logo] = TITULOS[aba];
     const tituloEl = document.getElementById("titulo-vitrine");
     const subEl = document.getElementById("sub-vitrine");
@@ -733,14 +853,22 @@ document.querySelectorAll(".categorias button").forEach(btn=>
   btn.addEventListener("click",()=>abrirAba(btn.dataset.aba)));
 document.getElementById("ver-promos").addEventListener("click",()=>abrirAba("promocoes"));
 document.getElementById("topo-pedido").addEventListener("click",()=>abrirAba("pedido"));
-document.getElementById("logo-inicio").addEventListener("click",e=>{e.preventDefault();abrirAba("inicio");});
+let toquesLogo = 0, ultimoToqueLogo = 0;
+document.getElementById("logo-inicio").addEventListener("click",e=>{
+  e.preventDefault();
+  const agora = Date.now();
+  toquesLogo = (agora - ultimoToqueLogo <= 2500) ? toquesLogo + 1 : 1;
+  ultimoToqueLogo = agora;
+  if(toquesLogo >= 5){ toquesLogo = 0; tentarAbrirAdmin(); return; }
+  abrirAba("inicio");
+});
 document.getElementById("form-busca").addEventListener("submit",e=>{
   e.preventDefault();
-  if(abaAtual==="pedido" || abaAtual==="afiliados") abrirAba("inicio"); else aplicarFiltro();
+  if(abaAtual==="pedido" || abaAtual==="afiliados" || abaAtual==="admin") abrirAba("inicio"); else aplicarFiltro();
   document.getElementById("vitrine").scrollIntoView({behavior:"smooth"});
 });
 document.getElementById("busca").addEventListener("input",()=>{
-  if(abaAtual==="pedido" || abaAtual==="afiliados") abrirAba("inicio"); else aplicarFiltro();
+  if(abaAtual==="pedido" || abaAtual==="afiliados" || abaAtual==="admin") abrirAba("inicio"); else aplicarFiltro();
 });
 
 // Taxa de entrega fixa para entregas em Bezerros/PE.
@@ -887,6 +1015,280 @@ window.addEventListener("storage", e=>{
   }
 });
 
+
+// ===== Aba do administrador =====
+let editandoId = null;
+let fotoAtual = "";
+function salvarAdmin(){
+  try{ localStorage.setItem(CHAVE_ADMIN, JSON.stringify(produtosAdmin)); }
+  catch(e){ alert("Não foi possível salvar neste aparelho (memória cheia?). Tente uma foto menor ou exporte e apague produtos antigos."); }
+}
+function depoisDeMudarAdmin(){
+  salvarAdmin();
+  construirCards();
+  aplicarFiltro();
+  atualizar();
+  renderListaAdmin();
+  renderPrecosAdmin();
+}
+function renderListaAdmin(){
+  const lista = document.getElementById("lista-admin");
+  lista.innerHTML = "";
+  document.getElementById("adm-vazio").hidden = produtosAdmin.length > 0;
+  produtosAdmin.forEach(p=>{
+    const li = document.createElement("li");
+    const det = [p.ml,p.peso].filter(Boolean).join(" • ");
+    li.innerHTML = `
+      ${p.img ? `<img src="${escapar(p.img)}" alt="">` : `<span class="mini-vazia">🪷</span>`}
+      <span class="info"><strong>${escapar(p.nome)}</strong><br>
+      <small>${escapar(p.marca)}${det ? " • "+escapar(det) : ""} • ${fmt(precoFinal(p))}${p.desconto>0 ? " (-"+p.desconto+"%, de "+fmt(p.preco)+")" : ""} • estoque: ${p.estoque}${p.estoque<=0 ? " (esgotado)" : ""}</small></span>
+      <span class="acoes">
+        <button type="button" class="editar">Editar</button>
+        <button type="button" class="excluir">Excluir</button>
+      </span>`;
+    li.querySelector(".editar").addEventListener("click",()=>{
+      editandoId = p.id; fotoAtual = p.img || "";
+      document.getElementById("adm-nome").value = p.nome;
+      document.getElementById("adm-marca").value = ["Natura","O Boticário","Avon"].includes(p.marca) ? p.marca : "Outra";
+      document.getElementById("adm-valor").value = p.preco;
+      document.getElementById("adm-ml").value = p.ml || "";
+      document.getElementById("adm-peso").value = p.peso || "";
+      document.getElementById("adm-estoque").value = p.estoque;
+      document.getElementById("adm-desconto").value = p.desconto || 0;
+      document.getElementById("adm-foto").value = "";
+      document.getElementById("adm-salvar").textContent = "Salvar alterações";
+      document.getElementById("adm-cancelar").classList.remove("oculto");
+      document.getElementById("form-admin").scrollIntoView({behavior:"smooth"});
+    });
+    li.querySelector(".excluir").addEventListener("click",()=>{
+      if(!confirm(`Excluir "${p.nome}" da página?`)) return;
+      produtosAdmin = produtosAdmin.filter(x=>x.id!==p.id);
+      depoisDeMudarAdmin();
+    });
+    lista.appendChild(li);
+  });
+}
+function limparFormularioAdmin(){
+  editandoId = null; fotoAtual = "";
+  document.getElementById("form-admin").reset();
+  document.getElementById("adm-estoque").value = 1;
+  document.getElementById("adm-desconto").value = 0;
+  document.getElementById("adm-salvar").textContent = "Adicionar produto à página";
+  document.getElementById("adm-cancelar").classList.add("oculto");
+}
+document.getElementById("adm-cancelar").addEventListener("click", limparFormularioAdmin);
+document.getElementById("adm-foto").addEventListener("change", e=>{
+  const arquivo = e.target.files[0];
+  if(!arquivo) return;
+  const img = new Image();
+  img.onload = ()=>{
+    const max = 600;
+    const escala = Math.min(1, max / Math.max(img.width, img.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(img.width*escala);
+    canvas.height = Math.round(img.height*escala);
+    canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+    fotoAtual = canvas.toDataURL("image/jpeg", .82);
+    URL.revokeObjectURL(img.src);
+  };
+  img.src = URL.createObjectURL(arquivo);
+});
+document.getElementById("form-admin").addEventListener("submit", e=>{
+  e.preventDefault();
+  const nome = document.getElementById("adm-nome").value.trim();
+  const marca = document.getElementById("adm-marca").value;
+  const preco = parseFloat(String(document.getElementById("adm-valor").value).replace(",","."));
+  const ml = document.getElementById("adm-ml").value.trim();
+  const peso = document.getElementById("adm-peso").value.trim();
+  const estoque = Math.max(0, parseInt(document.getElementById("adm-estoque").value,10) || 0);
+  const desconto = Math.min(100, Math.max(0, parseFloat(document.getElementById("adm-desconto").value) || 0));
+  if(!nome){ alert("Informe o nome do material."); return; }
+  if(!(preco > 0)){ alert("Informe um valor válido, maior que zero."); return; }
+  const dados = {nome, marca, preco, ml, peso, estoque, desconto, img: fotoAtual, icone:"🪷"};
+  if(editandoId){
+    const i = produtosAdmin.findIndex(x=>x.id===editandoId);
+    if(i>=0) produtosAdmin[i] = {...produtosAdmin[i], ...dados};
+  } else {
+    produtosAdmin.push({id: Date.now().toString(36) + Math.random().toString(36).slice(2,7), ...dados});
+  }
+  depoisDeMudarAdmin();
+  limparFormularioAdmin();
+  alert("Produto salvo! Ele já aparece na vitrine neste aparelho. 🪷");
+});
+document.getElementById("adm-exportar").addEventListener("click",()=>{
+  if(produtosAdmin.length===0 && Object.keys(ajustesPrecos).length===0){ alert("Nenhum produto cadastrado nem alteração de preço para exportar ainda."); return; }
+  const blob = new Blob([JSON.stringify({loja:"Lótus Cosméticos", produtos:produtosAdmin, precos:ajustesPrecos}, null, 2)], {type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "produtos-lotus.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+document.getElementById("adm-importar-arquivo").addEventListener("change", e=>{
+  const arquivo = e.target.files[0];
+  if(!arquivo) return;
+  arquivo.text().then(texto=>{
+    const dados = JSON.parse(texto);
+    const lista = Array.isArray(dados) ? dados : (dados.produtos || []);
+    if(!Array.isArray(lista)) throw new Error("formato");
+    const validos = lista.filter(p=>p && p.nome && p.marca && Number(p.preco)>0).map(p=>({
+      id: p.id || (Date.now().toString(36)+Math.random().toString(36).slice(2,7)),
+      nome:String(p.nome), marca:String(p.marca), preco:Number(p.preco),
+      ml:String(p.ml||""), peso:String(p.peso||""),
+      estoque:Math.max(0,parseInt(p.estoque,10)||0),
+      desconto:Math.min(100,Math.max(0,Number(p.desconto)||0)),
+      img: typeof p.img==="string" && p.img.startsWith("data:image/") ? p.img : "",
+      icone:"🪷"
+    }));
+    const precosImportados = (dados && dados.precos && typeof dados.precos==="object" && !Array.isArray(dados.precos)) ? dados.precos : null;
+    if(validos.length===0 && !precosImportados) throw new Error("vazio");
+    if(!confirm(`Importar ${validos.length} produto(s)${precosImportados ? " e as alterações de preço" : ""}? Isso substitui os produtos cadastrados neste aparelho.`)) return;
+    produtosAdmin = validos;
+    if(precosImportados){ ajustesPrecos = precosImportados; salvarPrecos(); }
+    depoisDeMudarAdmin();
+    alert("Produtos importados! 🪷");
+  }).catch(()=>alert("Não consegui ler esse arquivo. Confira se é o arquivo exportado da Lótus (produtos-lotus.json)."));
+  e.target.value = "";
+});
+
+
+// ===== Edição de preços e promoções =====
+function valorInputPreco(v){
+  const n = parseFloat(String(v ?? "").trim().replace(/\./g,"").replace(",","."));
+  return isNaN(n) ? null : n;
+}
+function paraInputDataHora(iso){
+  const d = new Date(iso);
+  if(isNaN(d)) return "";
+  const pad = n => String(n).padStart(2,"0");
+  return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+function renderPrecosAdmin(){
+  const caixa = document.getElementById("lista-precos");
+  if(!caixa) return;
+  const termo = normalizar(document.getElementById("preco-busca").value.trim());
+  caixa.innerHTML = "";
+  let mostrados = 0;
+  todosProdutos().forEach(p=>{
+    if(termo && !normalizar(p.nome + " " + p.marca).includes(termo)) return;
+    mostrados++;
+    const aj = ajustesPrecos[p.id] || {};
+    const linha = document.createElement("div");
+    linha.className = "preco-linha";
+    linha.innerHTML = `
+      <div class="cab">
+        <span><strong>${escapar(p.nome)}</strong><br><small>${escapar(p.marca)} • preço do catálogo: ${fmt(p.precoCatalogo)}</small></span>
+        <span class="atual">${fmt(precoFinal(p))}</span>
+      </div>
+      ${p.promoAtiva ? `<div class="promo-ativa">🔥 Em promoção (-${p.descontoPct}%) até ${formatarDataHora(p.promoFim)}</div>` :
+        (aj.promoPreco && aj.promoFim ? `<div class="promo-ativa" style="color:var(--texto-suave)">Promoção encerrada em ${formatarDataHora(aj.promoFim)} — preço já voltou ao normal.</div>` : "")}
+      ${p.precoAlterado ? `<div><small>Preço alterado por você: ${fmt(p.precoBase)} (catálogo: ${fmt(p.precoCatalogo)})</small></div>` : ""}
+      <div class="campos">
+        <div><label>Novo preço permanente (R$)</label>
+          <input type="number" min="0" step="0.01" inputmode="decimal" class="campo-novo" placeholder="Ex.: 149,90" value="${aj.precoNovo ?? ""}"></div>
+        <div><label>Preço promocional (R$)</label>
+          <input type="number" min="0" step="0.01" inputmode="decimal" class="campo-promo" placeholder="Ex.: 119,90" value="${aj.promoPreco ?? ""}"></div>
+        <div><label>Promoção até (data e hora)</label>
+          <input type="datetime-local" class="campo-fim" value="${aj.promoFim ? paraInputDataHora(aj.promoFim) : ""}"></div>
+      </div>
+      <div class="botoes">
+        <button type="button" class="btn-salvar salvar-preco">Salvar preço</button>
+        <button type="button" class="btn-claro restaurar-preco">Restaurar preço original</button>
+      </div>`;
+    linha.querySelector(".salvar-preco").addEventListener("click",()=>{
+      const novo = valorInputPreco(linha.querySelector(".campo-novo").value);
+      const promo = valorInputPreco(linha.querySelector(".campo-promo").value);
+      const fimTxt = linha.querySelector(".campo-fim").value;
+      if(novo !== null && !(novo > 0)){ alert("O novo preço precisa ser maior que zero."); return; }
+      if(promo !== null && !(promo > 0)){ alert("O preço promocional precisa ser maior que zero."); return; }
+      if(promo !== null && !fimTxt){ alert("Informe até quando vai a promoção (data e hora)."); return; }
+      if(promo !== null && new Date(fimTxt).getTime() <= Date.now()){ alert("O fim da promoção precisa ser uma data/hora futura."); return; }
+      if(novo === null && promo === null){ alert("Preencha o novo preço ou o preço promocional para salvar."); return; }
+      const registro = {};
+      if(novo !== null) registro.precoNovo = Math.round(novo*100)/100;
+      if(promo !== null){ registro.promoPreco = Math.round(promo*100)/100; registro.promoFim = new Date(fimTxt).toISOString(); }
+      ajustesPrecos[p.id] = registro;
+      salvarPrecos();
+      construirCards(); aplicarFiltro(); atualizar(); renderPrecosAdmin();
+      alert(`Preço de "${p.nome}" salvo! Já aparece na loja, aqui mesmo neste aparelho. 🪷`);
+    });
+    linha.querySelector(".restaurar-preco").addEventListener("click",()=>{
+      if(!ajustesPrecos[p.id]){ alert("Este produto já está com o preço original."); return; }
+      delete ajustesPrecos[p.id];
+      salvarPrecos();
+      construirCards(); aplicarFiltro(); atualizar(); renderPrecosAdmin();
+      alert(`"${p.nome}" voltou ao preço original. 🪷`);
+    });
+    caixa.appendChild(linha);
+  });
+  if(mostrados===0) caixa.innerHTML = `<p class="sub">Nenhum material encontrado para essa busca. 🙂</p>`;
+}
+document.getElementById("preco-busca").addEventListener("input", renderPrecosAdmin);
+
+
+// ===== Administrador escondido: 5 toques no logo + codigo de 6 digitos =====
+// O codigo nao fica escrito na pagina, so um hash dele. Pagina estatica nao e
+// cofre: e uma trava contra curiosos, nao contra quem entende de codigo.
+const CHAVE_ADM_LIBERADO = "lotus-adm-liberado";
+const ADM_HASH = "06142e5ec3725e5a";
+function hashAdm(texto){
+  let h1 = 0xdeadbeef ^ 7, h2 = 0x41c6ce57 ^ 7;
+  for(let i=0;i<texto.length;i++){
+    const c = texto.charCodeAt(i);
+    h1 = Math.imul(h1 ^ c, 2654435761);
+    h2 = Math.imul(h2 ^ c, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1>>>16), 2246822507) ^ Math.imul(h2 ^ (h2>>>13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2>>>16), 2246822507) ^ Math.imul(h1 ^ (h1>>>13), 3266489909);
+  return (h2>>>0).toString(16).padStart(8,"0") + (h1>>>0).toString(16).padStart(8,"0");
+}
+function admLiberado(){
+  try{ return localStorage.getItem(CHAVE_ADM_LIBERADO) === ADM_HASH; }catch(e){ return false; }
+}
+function abrirModoAdmin(){
+  renderListaAdmin();
+  renderPrecosAdmin();
+  abrirAba("admin");
+}
+function tentarAbrirAdmin(){
+  if(admLiberado()){ abrirModoAdmin(); return; }
+  const fundo = document.getElementById("adm-codigo-fundo");
+  document.getElementById("erro-codigo-adm").hidden = true;
+  document.getElementById("campo-codigo-adm").value = "";
+  fundo.classList.remove("oculto");
+  setTimeout(()=>document.getElementById("campo-codigo-adm").focus(), 60);
+}
+function fecharCodigoAdmin(){
+  document.getElementById("adm-codigo-fundo").classList.add("oculto");
+  document.getElementById("campo-codigo-adm").value = "";
+}
+document.getElementById("form-codigo-adm").addEventListener("submit", e=>{
+  e.preventDefault();
+  const campo = document.getElementById("campo-codigo-adm");
+  if(hashAdm("lotus-adm::" + campo.value.trim()) === ADM_HASH){
+    try{ localStorage.setItem(CHAVE_ADM_LIBERADO, ADM_HASH); }catch(err){}
+    fecharCodigoAdmin();
+    abrirModoAdmin();
+  } else {
+    document.getElementById("erro-codigo-adm").hidden = false;
+    campo.select();
+  }
+});
+document.getElementById("adm-codigo-cancelar").addEventListener("click", fecharCodigoAdmin);
+document.getElementById("adm-codigo-fundo").addEventListener("click", e=>{
+  if(e.target === e.currentTarget) fecharCodigoAdmin();
+});
+document.addEventListener("keydown", e=>{
+  if(e.key === "Escape") fecharCodigoAdmin();
+});
+["adm-voltar-loja","adm-voltar-loja-2"].forEach(id=>
+  document.getElementById(id).addEventListener("click", ()=>abrirAba("inicio")));
+["adm-sair","adm-sair-2"].forEach(id=>
+  document.getElementById(id).addEventListener("click", ()=>{
+    try{ localStorage.removeItem(CHAVE_ADM_LIBERADO); }catch(e){}
+    abrirAba("inicio");
+    alert("Administrador trancado. 🔒 Para abrir de novo: 5 toques no logo + o código.");
+  }));
 
 // QR Code generator — Kazuhiko Arase (MIT license), embutido na pagina
 var QRMode = {
