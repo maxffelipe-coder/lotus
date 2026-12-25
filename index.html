@@ -2133,10 +2133,10 @@ function paraInputDataHora(iso){
   return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 // Fluxo reduzido: escolher a marca -> buscar -> tocar no item -> colocar o valor.
-let precoMarcaSel = "Todas";
+let precoMarcaSel = "Natura";
 let precoFiltroSel = "todos";
 let precoItemSel = null;
-const PRECO_MARCAS = ["Todas","Natura","O Boticário","Avon","Eudora","Cadastrados"];
+const PRECO_MARCAS = ["Natura","O Boticário","Avon","Eudora","Cadastrados"];
 function promoErradaDe(p){
   const aj = ajustesPrecos[p.id] || {};
   const promoSalva = Number(aj.promoPreco) || 0;
@@ -2168,7 +2168,7 @@ function renderDashboardAdmin(produtos){
     `<button type="button" class="adm-cartao${alerta ? " alerta" : ""}" data-dash-filtro="${filtro}"><strong>${n}</strong><span>${rot}</span></button>`).join("");
   caixa.querySelectorAll("[data-dash-filtro]").forEach(b=>b.addEventListener("click",()=>{
     if(b.dataset.dashFiltro === "cadastrados"){ precoMarcaSel = "Cadastrados"; precoFiltroSel = "todos"; }
-    else { precoMarcaSel = "Todas"; precoFiltroSel = b.dataset.dashFiltro; }
+    else { precoFiltroSel = b.dataset.dashFiltro; }
     precoItemSel = null;
     renderPrecosAdmin();
     document.getElementById("adm-precos").scrollIntoView({behavior:"smooth"});
@@ -2204,8 +2204,7 @@ function renderResumoPromosAdmin(produtos){
 function renderMarcasPreco(produtos){
   const caixa = document.getElementById("preco-marcas");
   if(!caixa) return;
-  const conta = m => m==="Todas" ? produtos.length
-    : m==="Cadastrados" ? produtos.filter(p=>p.id.startsWith("adm-")).length
+  const conta = m => m==="Cadastrados" ? produtos.filter(p=>p.id.startsWith("adm-")).length
     : produtos.filter(p=>p.marca===m).length;
   caixa.innerHTML = PRECO_MARCAS.map(m=>
     `<button type="button" data-preco-marca="${escapar(m)}" class="${precoMarcaSel===m ? "ativo" : ""}">${escapar(m)} <span class="qtd">(${conta(m)})</span></button>`).join("");
@@ -2428,7 +2427,7 @@ function renderPrecosAdmin(){
   const termo = normalizar(document.getElementById("preco-busca").value.trim());
   const filtrados = produtos.filter(p=>{
     if(precoMarcaSel === "Cadastrados" &&!p.id.startsWith("adm-")) return false;
-    if(precoMarcaSel!== "Todas" && precoMarcaSel!== "Cadastrados" && p.marca!== precoMarcaSel) return false;
+    if(precoMarcaSel!== "Cadastrados" && p.marca!== precoMarcaSel) return false;
     if(termo &&!termo.split(/\s+/).every(w=>normalizar(p.nome + " " + p.marca).includes(w))) return false;
     if(precoFiltroSel === "promocoes" &&!(p.promoAtiva || promoErradaDe(p)>0)) return false;
     if(precoFiltroSel === "baixo" &&!(estoqueDoProduto(p)>0 && estoqueDoProduto(p)<=2)) return false;
@@ -2438,7 +2437,7 @@ function renderPrecosAdmin(){
     return true;
   });
   caixa.innerHTML = filtrados.length===0
-    ? `<p class="sub">Nenhum item encontrado${precoMarcaSel!=="Todas" ? " em " + escapar(precoMarcaSel) : ""}${termo ? " para essa busca" : ""}.</p>`
+    ? `<p class="sub">Nenhum item encontrado em ${escapar(precoMarcaSel)}${termo ? " para essa busca" : ""}.</p>`
     : `<p class="sub" style="margin:4px 0 2px">${filtrados.length} item(ns):</p>`;
   filtrados.forEach(p=>{
     const promoSalva = promoErradaDe(p);
