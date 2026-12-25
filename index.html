@@ -436,7 +436,6 @@
     <button type="button" data-aba="Avon" aria-pressed="false">Avon</button>
     <button type="button" data-aba="Eudora" aria-pressed="false">Eudora</button>
     <button type="button" data-aba="promocoes" aria-pressed="false">🔥 Promoções<span class="conta-promo" id="conta-promo" hidden>0</span></button>
-    <button type="button" data-aba="pedido" aria-pressed="false">Meu Pedido</button>
     <button type="button" data-aba="afiliados" aria-pressed="false">🔒 Afiliados</button>
   </nav>
 </header>
@@ -1032,6 +1031,12 @@ function textoTempoRestante(fim, agora=Date.now()){
   const relogio = [horas,minutos,segundos].map(n=>String(n).padStart(2,"0")).join(":");
   return dias > 0 ? `Termina em ${dias}d ${relogio}` : `Termina em ${relogio}`;
 }
+// Parte promocional (banner + faixa): SO na aba Inicio, navegando sem busca.
+// Nas marcas, na busca, em Meu Pedido, Afiliados e ADM, nao aparece.
+function partePromocionalVisivel(){
+  const campoBusca = document.getElementById("busca");
+  return abaAtual==="inicio" && !(campoBusca && campoBusca.value.trim());
+}
 function atualizarBannerPromos(){
   const promos = promocoesDoBanner();
   const banner = document.getElementById("banner");
@@ -1046,7 +1051,7 @@ function atualizarBannerPromos(){
     area.innerHTML = "";
     return;
   }
-  banner.classList.toggle("oculto", ["pedido","afiliados","admin"].includes(abaAtual));
+  banner.classList.toggle("oculto", !partePromocionalVisivel());
 
   interno.classList.add("com-promo");
   document.getElementById("banner-chapeu").textContent = "🔥 Promoções por tempo limitado";
@@ -1096,7 +1101,7 @@ function atualizarFaixaPromos(){
   conta.hidden = promos.length===0;
   conta.textContent = promos.length;
   const faixa = document.getElementById("faixa-promos");
-  const mostrar = promos.length>0 && abaAtual==="inicio";
+  const mostrar = promos.length>0 && partePromocionalVisivel();
   faixa.classList.toggle("oculto", !mostrar);
   if(mostrar){
     const nomes = promos.slice(0,3).map(p=>escapar(p.nome)).join(" • ");
@@ -1134,6 +1139,9 @@ function aplicarFiltro(){
     const acao = document.getElementById("sem-resultado-acao");
     if(acao) acao.addEventListener("click", ()=>{ document.getElementById("busca").value=""; abrirAba("inicio"); });
   }
+  // Buscar esconde a parte promocional; limpar a busca no Inicio traz de volta.
+  atualizarBannerPromos();
+  atualizarFaixaPromos();
 }
 function abrirAba(aba){
   if(aba === "admin" && !admLiberado()) return;
