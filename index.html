@@ -108,6 +108,44 @@
 .banner-promo-item .nome{min-height:0}
   }
 
+
+  /* ===== Início: vitrine, marcas e prateleiras ===== */
+.hero-inicio{border-radius:26px;overflow:hidden;position:relative;text-align:center;
+    background:radial-gradient(640px 300px at 85% 0%,rgba(255,255,255,.7),transparent 60%),
+               linear-gradient(120deg,#f3ebfc,#e0cdf5 55%,#c9aee9);
+    padding:34px 24px 30px;margin-bottom:22px}
+.hero-inicio img.logo-hero{height:64px;width:auto;max-width:min(320px,80vw);object-fit:contain;display:block;margin:0 auto}
+.hero-inicio h2{font-size:clamp(28px,5vw,44px);line-height:1.1;font-weight:850;color:#3d285e;margin:14px 0 8px}
+.hero-inicio p{font-size:16px;line-height:1.55;color:#4f3a70;max-width:520px;margin:0 auto}
+.hero-inicio .btn-hero{margin-top:18px;background:var(--roxo);color:#fff;border:0;border-radius:999px;
+    padding:14px 34px;font-size:16px;font-weight:800;box-shadow:0 10px 22px rgba(118,82,173,.35);min-height:50px}
+.hero-inicio .btn-hero:hover{background:var(--lavanda-escura)}
+.marcas-destaque{margin-bottom:8px}
+.marcas-destaque h3,.prateleira h3{font-size:22px;font-weight:800}
+.marcas-destaque .sub,.prateleira .sub{color:var(--texto-suave);font-size:14px;margin-top:2px}
+.grade-marcas{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:14px 0 24px}
+.marca-cartao{background:#fff;border:1px solid var(--borda);border-radius:20px;padding:20px 10px 14px;
+    display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--texto);
+    box-shadow:0 3px 12px rgba(93,64,140,.08);transition:transform.18s,box-shadow.18s,border-color.15s;min-height:118px}
+.marca-cartao:hover{transform:translateY(-3px);border-color:#cbb6ec;box-shadow:0 10px 24px rgba(93,64,140,.16)}
+.marca-cartao img{display:block;height:48px;width:auto;max-width:min(200px,100%);object-fit:contain}
+.marca-cartao span{font-size:13px;font-weight:750;color:var(--lavanda-escura)}
+.prateleira{margin:22px 0 6px;scroll-margin-top:180px}
+.prateleira .cabecalho-prateleira{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.fileira{display:flex;gap:14px;overflow-x:auto;padding:14px 2px 16px;scroll-snap-type:x proximity;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.fileira::-webkit-scrollbar{display:none}
+.fileira .card{flex:0 0 205px;scroll-snap-align:start}
+  @media(max-width:760px){
+.hero-inicio{padding:26px 18px 24px}
+.hero-inicio img.logo-hero{height:52px}
+.grade-marcas{grid-template-columns:repeat(2,1fr);gap:11px}
+.marca-cartao{padding:16px 8px 12px;min-height:106px}
+.fileira .card{flex-basis:168px}
+.fileira .card .foto{height:140px}
+.prateleira{scroll-margin-top:158px}
+  }
+
   main{max-width:1180px;margin:0 auto;padding:28px 20px 40px}
 .titulo-secao{display:flex;align-items:center;gap:14px;margin:6px 0 18px;flex-wrap:wrap}
 .titulo-secao h3{font-size:25px;font-weight:800}
@@ -480,12 +518,41 @@
 </div>
 
 <main>
-  <section id="vitrine">
-    <div class="titulo-secao"><img class="logo-marca" id="logo-vitrine" alt="" hidden><h3 id="titulo-vitrine">Destaques da loja</h3><span id="sub-vitrine">todas as marcas</span></div>
+  <section id="inicio-extra" aria-label="Vitrine da loja">
+    <div class="hero-inicio" id="hero-inicio">
+      <img class="logo-hero" src="logo-lotus-horizontal-otimizada.svg" alt="Lótus Cosméticos" width="770" height="180">
+      <h2>Beleza que chega até você</h2>
+      <p>Natura, O Boticário, Avon e Eudora com entregas em Bezerros/PE. Escolha seus produtos e finalize pelo WhatsApp.</p>
+      <button type="button" class="btn-hero" id="hero-ver-produtos">Ver produtos</button>
+    </div>
+
+    <div class="marcas-destaque">
+      <h3>Compre por marca</h3>
+      <p class="sub">Toque numa marca para ver todos os produtos dela</p>
+      <div class="grade-marcas">
+        <button type="button" class="marca-cartao" data-marca-inicio="Natura" aria-label="Ver produtos Natura">
+          <img src="logo-natura-escura-otimizada.svg" alt="" loading="lazy" decoding="async"><span>Natura</span>
+        </button>
+        <button type="button" class="marca-cartao" data-marca-inicio="O Boticário" aria-label="Ver produtos O Boticário">
+          <img src="logo-boticario-escura-otimizada.svg" alt="" loading="lazy" decoding="async"><span>O Boticário</span>
+        </button>
+        <button type="button" class="marca-cartao" data-marca-inicio="Avon" aria-label="Ver produtos Avon">
+          <img src="logo-avon-escura-otimizada.svg" alt="" loading="lazy" decoding="async"><span>Avon</span>
+        </button>
+        <button type="button" class="marca-cartao" data-marca-inicio="Eudora" aria-label="Ver produtos Eudora">
+          <img src="logo-eudora-escura-otimizada.svg" alt="" loading="lazy" decoding="async"><span>Eudora</span>
+        </button>
+      </div>
+    </div>
+
     <div class="faixa-promos oculto" id="faixa-promos">
       <span id="faixa-promos-texto"></span>
       <button type="button" id="ver-promos">Ver promoções</button>
     </div>
+    <div id="prateleiras"></div>
+  </section>
+  <section id="vitrine">
+    <div class="titulo-secao" id="titulo-secao-vitrine"><img class="logo-marca" id="logo-vitrine" alt="" hidden><h3 id="titulo-vitrine">Destaques da loja</h3><span id="sub-vitrine">todas as marcas</span></div>
     <div class="grade" id="grade"></div>
     <p class="sem-resultado oculto" id="sem-resultado"></p>
   </section>
@@ -1003,16 +1070,14 @@ function todosProdutos(){
 }
 function produtoPorId(id){ return todosProdutos().find(p=>p.id===id); }
 
-function construirCards(){
-  grade.innerHTML = "";
-  const fragmento = document.createDocumentFragment();
-  todosProdutos().forEach((p, indice)=>{
+function criarCardProduto(p, indice){
     const est = textoEstoque(p);
     const esgotado = est.q <= 0;
-    const detalhes = [p.ml, p.peso].filter(Boolean).join(" • ");
+    const detalhes = [p.ml, p.peso].filter(Boolean).join(" \u2022 ");
     const card = document.createElement("article");
     card.className = "card";
     card.dataset.marca = p.marca;
+    card.dataset.id = p.id;
     card.dataset.busca = normalizar([p.nome, p.marca, p.ml, p.peso].filter(Boolean).join(" "));
     card.dataset.promo = ((p.promoAtiva || p.desconto > 0) &&!esgotado) ? "1" : "0";
     card.innerHTML = `
@@ -1024,21 +1089,21 @@ function construirCards(){
       ${p.promoAtiva && p.descontoPct>0 ? `<div><span class="selo-desconto">-${p.descontoPct}%</span></div>
       <div class="preco-antigo">${fmt(p.precoAntigo)}</div>` : (p.desconto > 0 ? `<div><span class="selo-desconto">-${p.desconto}%</span></div>
       <div class="preco-antigo">${fmt(p.precoBase)}</div>` : "")}
-      <div class="preco">${(p.id.startsWith("adm-") || p.precoAlterado || p.promoAtiva) ? "" : "≈ "}${fmt(precoFinal(p))}</div>
-      ${p.promoAtiva ? `<div class="promo-ate">${icone("etiqueta")} Promoção até ${formatarDataHora(p.promoFim)}</div>` : ""}
+      <div class="preco">${(p.id.startsWith("adm-") || p.precoAlterado || p.promoAtiva) ? "" : "\u2248 "}${fmt(precoFinal(p))}</div>
+      ${p.promoAtiva ? `<div class="promo-ate">${icone("etiqueta")} Promo\u00e7\u00e3o at\u00e9 ${formatarDataHora(p.promoFim)}</div>` : ""}
       <div class="estoque ${est.classe}">${est.texto}</div>
-      <div class="ref">${esgotado ? "esgotado no momento" : (p.promoAtiva ? "preço promocional por tempo limitado" : (p.precoAlterado ? "preço atualizado pela loja" : "preço de referência — confirme no pedido"))}</div>
+      <div class="ref">${esgotado ? "esgotado no momento" : (p.promoAtiva ? "pre\u00e7o promocional por tempo limitado" : (p.precoAlterado ? "pre\u00e7o atualizado pela loja" : "pre\u00e7o de refer\u00eancia \u2014 confirme no pedido"))}</div>
       <button type="button" aria-label="Adicionar ${escapar(p.nome)} ao pedido" ${esgotado ? "disabled" : ""}>${esgotado ? "Esgotado" : "Adicionar"}</button>`;
     if(!esgotado) card.querySelector("button").addEventListener("click",()=>{
       const atual = carrinho.get(p.id)||0;
       if(atual >= est.q){
-        alert(`Você já colocou todas as ${est.q} unidade(s) de "${p.nome}" que temos em estoque.`);
+        alert(`Voc\u00ea j\u00e1 colocou todas as ${est.q} unidade(s) de "${p.nome}" que temos em estoque.`);
         return;
       }
       carrinho.set(p.id,atual+1);
       atualizar();
       const btn = card.querySelector("button");
-      btn.textContent = `✓ Adicionado (${atual+1})`;
+      btn.textContent = `\u2713 Adicionado (${atual+1})`;
       btn.classList.add("adicionado");
       clearTimeout(btn._t);
       btn._t = setTimeout(()=>{ btn.textContent = "Adicionar"; btn.classList.remove("adicionado"); }, 1300);
@@ -1046,9 +1111,56 @@ function construirCards(){
       selo.classList.remove("pulsar"); void selo.offsetWidth; selo.classList.add("pulsar");
       document.getElementById("anuncio").textContent = `${p.nome} adicionado ao pedido. ${atual+1} no pedido.`;
     });
-    fragmento.appendChild(card);
+    return card;
+}
+// Categoria da prateleira do Inicio, pelo nome do produto.
+function categoriaPrateleira(p){
+  const n = normalizar(p.nome);
+  if(/shampoo|mascara capilar|leave-in|oleo de argan|lumina|match|siage/.test(n)) return "cabelos";
+  if(/hidratante|creme|serum|oleo corporal|manteiga|locao|luvas de silicone|chronos|renew|neo dermo|fluido|batom/.test(n)) return "pele";
+  if(/colonia|parfum|body splash|perfume|kaiak|essencial|homem essence|floratta|egeo|coffee|quasar/.test(n)) return "perfumaria";
+  return null;
+}
+const DESTAQUES_INICIO = ["base-0","base-11","base-15","base-36","base-42","base-48","base-53","base-63","base-65","base-22","base-60","base-77"];
+function construirPrateleiras(produtos){
+  const area = document.getElementById("prateleiras");
+  if(!area) return;
+  area.innerHTML = "";
+  const porId = new Map(produtos.map(p=>[p.id,p]));
+  const promos = produtos.filter(p=>(p.promoAtiva || p.desconto > 0) && estoqueDoProduto(p) > 0);
+  const idsDestaque = [...new Set([...promos.map(p=>p.id), ...DESTAQUES_INICIO,
+    ...produtos.filter(p=>p.id.startsWith("adm-")).map(p=>p.id)])].slice(0,14);
+  const prateleiras = [
+    ["Destaques", "os favoritos da loja", idsDestaque.map(id=>porId.get(id)).filter(Boolean)],
+    ["Perfumaria", "col\u00f4nias e perfumes de todas as marcas", produtos.filter(p=>categoriaPrateleira(p)==="perfumaria")],
+    ["Cuidados com a pele", "hidratantes, s\u00e9runs e tratamento", produtos.filter(p=>categoriaPrateleira(p)==="pele")],
+    ["Cabelos", "shampoos, m\u00e1scaras e finalizadores", produtos.filter(p=>categoriaPrateleira(p)==="cabelos")]
+  ];
+  const fragmento = document.createDocumentFragment();
+  prateleiras.forEach(([titulo, sub, itens], ordem)=>{
+    if(!itens.length) return;
+    const secao = document.createElement("section");
+    secao.className = "prateleira";
+    if(ordem===0) secao.id = "prateleira-destaques";
+    secao.setAttribute("aria-label", titulo);
+    secao.innerHTML = `<div class="cabecalho-prateleira"><div><h3>${titulo}</h3><p class="sub">${sub}</p></div></div>`;
+    const fileira = document.createElement("div");
+    fileira.className = "fileira";
+    const fragFileira = document.createDocumentFragment();
+    itens.forEach((p,i)=>fragFileira.appendChild(criarCardProduto(p, 99+i)));
+    fileira.appendChild(fragFileira);
+    secao.appendChild(fileira);
+    fragmento.appendChild(secao);
   });
+  area.appendChild(fragmento);
+}
+function construirCards(){
+  const produtos = todosProdutos();
+  grade.innerHTML = "";
+  const fragmento = document.createDocumentFragment();
+  produtos.forEach((p, indice)=>fragmento.appendChild(criarCardProduto(p, indice)));
   grade.appendChild(fragmento);
+  construirPrateleiras(produtos);
   atualizarFaixaPromos();
   atualizarBannerPromos();
 }
@@ -1178,7 +1290,7 @@ function aplicarFiltro(){
   const termo = normalizar(document.getElementById("busca").value.trim());
   const palavras = termo.split(/\s+/).filter(Boolean);
   let visiveis = 0;
-  document.querySelectorAll(".card").forEach(card=>{
+  document.querySelectorAll("#grade .card").forEach(card=>{
     const okMarca = abaAtual==="inicio" || (abaAtual==="promocoes" ? card.dataset.promo==="1" : card.dataset.marca===abaAtual);
     const okBusca = palavras.every(w=>card.dataset.busca.includes(w));
     const mostrar = okMarca && okBusca;
@@ -1194,6 +1306,18 @@ function aplicarFiltro(){
     const acao = document.getElementById("sem-resultado-acao");
     if(acao) acao.addEventListener("click", ()=>{ document.getElementById("busca").value=""; abrirAba("inicio"); });
   }
+  // Inicio sem busca: vitrine com topo, marcas e prateleiras no lugar da grade.
+  const modoInicio = abaAtual==="inicio" &&!termo;
+  const inicioExtra = document.getElementById("inicio-extra");
+  if(inicioExtra) inicioExtra.classList.toggle("oculto",!modoInicio);
+  grade.classList.toggle("oculto", modoInicio);
+  const tituloSecao = document.getElementById("titulo-secao-vitrine");
+  if(tituloSecao) tituloSecao.classList.toggle("oculto", modoInicio);
+  if(modoInicio) semResultado.classList.add("oculto");
+  // Com promocao ativa, o banner promocional abre a pagina e o topo de
+  // vitrine sai de cena para nao competir com a oferta.
+  const hero = document.getElementById("hero-inicio");
+  if(hero) hero.classList.toggle("oculto", produtosEmPromocao().length>0);
   // Buscar esconde a parte promocional; limpar a busca no Inicio traz de volta.
   atualizarBannerPromos();
   atualizarFaixaPromos();
@@ -1212,6 +1336,8 @@ function abrirAba(aba){
   const ehAdmin = aba==="admin" && admLiberado();
   if(aba==="admin" &&!ehAdmin) return;
   document.getElementById("vitrine").classList.toggle("oculto", ehPedido || ehAfiliados || ehAdmin);
+  const inicioExtraAba = document.getElementById("inicio-extra");
+  if(inicioExtraAba) inicioExtraAba.classList.toggle("oculto", aba!== "inicio");
   document.getElementById("pedido").classList.toggle("oculto",!ehPedido);
   document.getElementById("afiliados").classList.toggle("oculto",!ehAfiliados);
   document.getElementById("admin").classList.toggle("oculto",!ehAdmin);
@@ -1246,6 +1372,13 @@ function abrirAba(aba){
 document.querySelectorAll(".categorias button").forEach(btn=>
   btn.addEventListener("click",()=>abrirAba(btn.dataset.aba)));
 document.getElementById("ver-promos").addEventListener("click",()=>abrirAba("promocoes"));
+document.querySelectorAll("[data-marca-inicio]").forEach(btn=>
+  btn.addEventListener("click",()=>{ document.getElementById("busca").value=""; abrirAba(btn.dataset.marcaInicio); }));
+document.getElementById("hero-ver-produtos").addEventListener("click",()=>{
+  const alvo = document.getElementById("prateleira-destaques") || document.getElementById("prateleiras");
+  if(alvo) alvo.scrollIntoView({behavior:"smooth"});
+});
+aplicarFiltro();
 document.getElementById("topo-pedido").addEventListener("click",()=>abrirAba("pedido"));
 let toquesLogo = 0, ultimoToqueLogo = 0;
 document.getElementById("logo-inicio").addEventListener("click",e=>{
